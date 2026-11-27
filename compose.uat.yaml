@@ -1,0 +1,24 @@
+services:
+    sf-php:
+        build:
+            args:
+                CADDYFILE: docker/caddy/Caddyfile.uat
+                PHP_INI: production
+        env_file:
+            - .env.uat
+        ports:
+            - "8180:8180"
+        volumes:
+            - ./:/app
+        restart: unless-stopped
+
+    sf-node:
+        env_file:
+            - .env.uat
+        volumes:
+            - ./:/app
+
+    sf-db:
+        env_file:
+            - .env.uat
+        restart: unless-stopped

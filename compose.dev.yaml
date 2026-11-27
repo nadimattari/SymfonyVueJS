@@ -1,0 +1,11 @@
+services:
+    sf-php:
+        ports:
+            - "8180:8180"
+        volumes:
+            - ./:/app
+        tty: true
+
+    sf-node:
+        volumes:
+            - ./:/app

@@ -1,0 +1,23 @@
+services:
+    sf-php:
+        build:
+            args:
+                CADDYFILE: docker/caddy/Caddyfile.prod
+                PHP_INI: production
+        env_file:
+            - .env.prod
+        ports:
+            - "80:80"
+            - "443:443"
+        restart: unless-stopped
+
+    sf-node:
+        env_file:
+            - .env.prod
+        profiles:
+            - tools
+
+    sf-db:
+        env_file:
+            - .env.prod
+        restart: unless-stopped

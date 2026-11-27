@@ -1,0 +1,54 @@
+{
+	servers {
+		enable_full_duplex
+	}
+
+	# Symfony 7.4 supports FrankenPHP worker mode natively.
+	# https://frankenphp.dev/docs/symfony/#symfony-worker-mode-with-frankenphp
+	frankenphp {
+		worker public/index.php 2
+	}
+}
+
+{$SERVER_NAME} {
+	root {$SERVER_ROOT}
+
+	@compressible {
+		not path /.well-known/mercure*
+	}
+	encode @compressible zstd br gzip
+
+	request_body {
+		max_size 1MB
+	}
+
+	handle /.well-known/mercure* {
+		mercure {
+			issuer "{$MERCURE_TRUSTED_ISSUER}" {
+				publisher {
+					jwt "{$MERCURE_PUBLISHER_JWT_KEY}"
+				}
+				subscriber {
+					jwt "{$MERCURE_SUBSCRIBER_JWT_KEY}"
+				}
+			}
+			anonymous
+		}
+	}
+
+	handle /api/* {
+		php_server
+	}
+
+	handle /build/* {
+		file_server
+	}
+
+	handle /assets/* {
+		file_server
+	}
+
+	handle {
+		php_server
+	}
+}
