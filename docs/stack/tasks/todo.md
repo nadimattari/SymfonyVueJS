@@ -100,7 +100,7 @@ Implementation plan: [`plan.md`](plan.md)
 - [x] `make dev-up` starts all services; DB healthy; Mercure reachable.
 - [x] PHP 8.4 and Node 22 verified from inside their containers.
 - [x] All three `make <env>-config` commands validate.
-- [ ] Human review before API work begins.
+- [x] Human review before API work begins.
 
 ## Phase 2 — API and contracts
 
@@ -123,7 +123,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Dependencies:** T3
 
-**Files:** `composer.json`, `config/packages/api_platform.yaml`, `config/packages/doctrine.yaml`, `src/Controller/HealthController.php`, `tests/php/HealthTest.php`
+**Files:** `.env`, `.env.test`, `.gitignore`, `Makefile`, `composer.json`, `composer.lock`, `docker/php/Dockerfile`, `bin/*`, `config/**`, `phpunit.dist.xml`, `public/index.php`, `src/**`, `symfony.lock`, `tests/**`
 
 **Scope:** M
 

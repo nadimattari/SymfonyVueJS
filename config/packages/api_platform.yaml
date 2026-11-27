@@ -1,0 +1,13 @@
+api_platform:
+    title: SymfonyVueJS API
+    version: 1.0.0
+    docs_formats:
+        jsonld: ['application/ld+json']
+        jsonopenapi: ['application/vnd.openapi+json']
+        json: ['application/json']
+        yamlopenapi: ['application/vnd.openapi+yaml']
+        html: ['text/html']
+    defaults:
+        stateless: true
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

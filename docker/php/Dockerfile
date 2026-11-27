@@ -13,5 +13,6 @@ RUN install-php-extensions \
     && cp "$PHP_INI_DIR/php.ini-${PHP_INI}" "$PHP_INI_DIR/php.ini"
 
 COPY ${CADDYFILE} /etc/frankenphp/Caddyfile
+COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
 
 WORKDIR /app

@@ -40,7 +40,7 @@ dev-down: ## Stops the development stack
 	@$(DEV_COMP) down --remove-orphans
 
 dev-test: ## Runs PHPUnit in sf-php
-	@$(DEV_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/simple-phpunit
+	@$(DEV_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 dev-sh: ## Connects to the development FrankenPHP container
 	@$(DEV_COMP) exec sf-php sh
@@ -70,7 +70,7 @@ uat-down: ## Stops the UAT stack
 	@$(UAT_COMP) down --remove-orphans
 
 uat-test: ## Runs PHPUnit in the UAT stack
-	@$(UAT_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/simple-phpunit
+	@$(UAT_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 uat-sh: ## Connects to the UAT FrankenPHP container
 	@$(UAT_COMP) exec sf-php sh
@@ -93,7 +93,7 @@ prod-down: ## Stops the production stack
 	@$(PROD_COMP) down --remove-orphans
 
 prod-test: ## Runs PHPUnit in the production stack
-	@$(PROD_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/simple-phpunit
+	@$(PROD_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 prod-sh: ## Connects to the production FrankenPHP container
 	@$(PROD_COMP) exec sf-php sh
