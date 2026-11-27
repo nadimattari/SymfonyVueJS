@@ -1,0 +1,59 @@
+name: symfonyvuejs
+
+services:
+    sf-php:
+        build:
+            context: .
+            dockerfile: docker/php/Dockerfile
+            args:
+                CADDYFILE: docker/caddy/Caddyfile
+        env_file:
+            - .env
+        environment:
+            APP_ENV: ${APP_ENV:-dev}
+            APP_DEBUG: ${APP_DEBUG:-1}
+            SERVER_NAME: ${SERVER_NAME:-:8180}
+            SERVER_ROOT: ${SERVER_ROOT:-public/}
+            MERCURE_TRUSTED_ISSUER: ${MERCURE_TRUSTED_ISSUER:-http://localhost:8180}
+            MERCURE_PUBLISHER_JWT_KEY: ${MERCURE_PUBLISHER_JWT_KEY:-!ChangeThisMercureHubJWTSecretKey!}
+            MERCURE_SUBSCRIBER_JWT_KEY: ${MERCURE_SUBSCRIBER_JWT_KEY:-!ChangeThisMercureHubJWTSecretKey!}
+        depends_on:
+            sf-db:
+                condition: service_healthy
+        volumes:
+            - caddy_data:/data
+            - caddy_config:/config
+
+    sf-node:
+        build:
+            context: .
+            dockerfile: docker/node/Dockerfile
+        env_file:
+            - .env
+        working_dir: /app
+        command: ["tail", "-f", "/dev/null"]
+        tty: true
+
+    sf-db:
+        image: postgres:19.0-trixie
+        env_file:
+            - .env
+        environment:
+            POSTGRES_DB: ${POSTGRES_DB:-app}
+            POSTGRES_USER: ${POSTGRES_USER:-app}
+            POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+            PGDATA: /var/lib/postgresql/19/docker
+        shm_size: 128mb
+        healthcheck:
+            test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-app} -d ${POSTGRES_DB:-app}"]
+            interval: 5s
+            timeout: 5s
+            retries: 10
+            start_period: 10s
+        volumes:
+            - db_data:/var/lib/postgresql
+
+volumes:
+    caddy_data:
+    caddy_config:
+    db_data:
