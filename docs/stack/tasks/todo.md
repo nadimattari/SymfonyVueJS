@@ -1,0 +1,407 @@
+# Task List: SymfonyVueJS Starter V1
+
+Source spec: [`../plan/SPEC-v1.md`](../plan/SPEC-v1.md)
+Implementation plan: [`plan.md`](plan.md)
+
+## Phase 1 — Foundation
+
+### T1a — Base compose and env templates
+
+**Description:** Define the single base Compose file and env templates for dev/test/prod.
+
+**Acceptance criteria:**
+- `compose.yaml` defines `sf-php` (FrankenPHP 8.4), `sf-node` (Node 22), `sf-db` (PostgreSQL 19.0), and a shared network/volume.
+- Mercure hub is configured in the Caddy config referenced by `sf-php`.
+- `.env`, `.env.test`, `.env.uat`, `.env.prod` contain non-secret defaults only; `.env*.local` remain ignored.
+- No Apache, Node, or npm installed in the PHP service definition.
+
+**Verification:**
+- `docker compose -f compose.yaml config --quiet`
+- `git check-ignore .env.local .env.uat.local .env.prod.local`
+
+**Dependencies:** None
+
+**Files:** `compose.yaml`, `.env`, `.env.test`, `.env.uat`, `.env.prod`
+
+**Scope:** S
+
+---
+
+### T1b — Repo config baseline
+
+**Description:** Align editor, ignore, and humans metadata with the approved decisions.
+
+**Acceptance criteria:**
+- `.editorconfig` uses 4 spaces for JS/Vue/TS/JSON/CSS/MD and 4 spaces elsewhere except Makefile tabs.
+- `.gitignore` ignores `.idea/`, `.env*.local`, `vendor/`, `node_modules/`, `var/`, `public/build/`, OS files.
+- `humans.txt` lists the planned stack and the humanstxt.org spec link.
+
+**Verification:**
+- `grep -A4 '*.{js' .editorconfig` shows `indent_size = 4`
+- `git check-ignore -v .idea/ .env.local node_modules/`
+
+**Dependencies:** None
+
+**Files:** `.editorconfig`, `.gitignore`, `humans.txt`
+
+**Scope:** S
+
+---
+
+### T2 — Environment overlays and Makefile
+
+**Description:** Add thin dev/uat/prod overlays and Makefile entry points for all three environments.
+
+**Acceptance criteria:**
+- `compose.dev.yaml` mounts source, exposes local ports, uses dev Caddy config.
+- `compose.uat.yaml` targets ARM64 RPi, plain HTTP on LAN port 8180, uses UAT Caddy config.
+- `compose.prod.yaml` uses HTTPS, worker mode, restart policy, prod Caddy config.
+- `Makefile` provides `dev-*`, `uat-*`, `prod-*` targets for `config`, `build`, `up`, `down`, `test`, and npm operations where relevant.
+- `make help` documents all targets.
+
+**Verification:**
+- `make dev-config && make uat-config && make prod-config`
+- `make help | grep -E 'dev-|uat-|prod-'`
+
+**Dependencies:** T1a, T1b
+
+**Files:** `compose.dev.yaml`, `compose.uat.yaml`, `compose.prod.yaml`, `Makefile`
+
+**Scope:** M
+
+---
+
+### T3 — Images, Caddy/Mercure, PostgreSQL init
+
+**Description:** Implement the container images and Caddy configurations referenced by Compose.
+
+**Acceptance criteria:**
+- `docker/php/Dockerfile` uses `dunglas/frankenphp` with PHP 8.4 extensions; no Apache, Node, or npm.
+- `docker/node/Dockerfile` uses Node 22.
+- `docker/caddy/Caddyfile` and `Caddyfile.uat` enable Mercure and rewrite extensionless client routes to the Twig shell while excluding `/api/*`, `/build/*`, and `/.well-known/mercure*`.
+- `Caddyfile.prod` adds FrankenPHP worker mode and HTTPS.
+
+**Verification:**
+- `make dev-build`
+- `docker compose ... run --rm sf-php php -v` reports PHP 8.4
+- `docker compose ... run --rm sf-node node -v` reports Node 22
+- `curl -I http://localhost:8180/.well-known/mercure` reaches the hub
+
+**Dependencies:** T1a
+
+**Files:** `docker/php/Dockerfile`, `docker/node/Dockerfile`, `docker/caddy/Caddyfile`, `docker/caddy/Caddyfile.uat`, `docker/caddy/Caddyfile.prod`
+
+**Scope:** M
+
+---
+
+**Checkpoint A — Foundation**
+- [ ] `make dev-up` starts all services; DB healthy; Mercure reachable.
+- [ ] PHP 8.4 and Node 22 verified from inside their containers.
+- [ ] All three `make <env>-config` commands validate.
+- [ ] Human review before API work begins.
+
+## Phase 2 — API and contracts
+
+### T4 — Symfony/API Platform skeleton and health endpoint
+
+**Description:** Establish the Symfony 7.4 backend with API Platform, Doctrine, OpenAPI, and a health endpoint.
+
+**Acceptance criteria:**
+- `composer.json` pins PHP 8.4, Symfony `7.4.*`, API Platform `^4.2`, Doctrine ORM `^3.2`; no Encore bundle.
+- `/api` exposes OpenAPI in dev.
+- `/health` returns 200 JSON.
+- Functional test covers both endpoints.
+
+**Verification:**
+- `make dev-test`
+- `curl -fsS http://localhost:8180/health`
+- `curl -fsS http://localhost:8180/api/docs.json`
+
+**Dependencies:** T3
+
+**Files:** `composer.json`, `config/packages/api_platform.yaml`, `config/packages/doctrine.yaml`, `src/Controller/HealthController.php`, `tests/php/HealthTest.php`
+
+**Scope:** M
+
+---
+
+### T5 — Demo entity, migration, fixtures, API resource
+
+**Description:** Add the minimal demo slice that exercises Doctrine and API Platform.
+
+**Acceptance criteria:**
+- `Demo` entity with a few scalar fields is exposed as an API Platform resource.
+- One initial Doctrine migration and one fixture set exist.
+- Fixtures load cleanly and `/api/demos` returns the seeded records.
+- Functional test asserts collection and item endpoints.
+
+**Verification:**
+- `make dev-test`
+- `docker compose ... exec sf-php php bin/console doctrine:migrations:migrate --no-interaction`
+- `curl -fsS http://localhost:8180/api/demos`
+
+**Dependencies:** T4
+
+**Files:** `src/Entity/Demo.php`, `src/Repository/DemoRepository.php`, `fixtures/DemoFixtures.php`, `migrations/VersionDemo.php`, `tests/php/DemoApiTest.php`
+
+**Scope:** M
+
+---
+
+### T6 — JS API client and contract docs
+
+**Description:** Define the frontend contract against OpenAPI without introducing TypeScript in V1.
+
+**Acceptance criteria:**
+- `assets/service/api.js` provides typed-by-JSDoc fetch methods for the demo endpoints.
+- Shared error envelope documented in `docs/stack/contracts.md`.
+- `node:test` covers success and failure paths.
+
+**Verification:**
+- `npm run test:js` inside `sf-node`
+- `npm run lint` inside `sf-node`
+
+**Dependencies:** T5
+
+**Files:** `assets/service/api.js`, `assets/types/contracts.js`, `tests/frontend/api.test.js`, `docs/stack/contracts.md`
+
+**Scope:** S
+
+---
+
+**Checkpoint B — API slice**
+- [ ] `/api/demos` works through the JS client.
+- [ ] PHPUnit and `node:test` pass.
+- [ ] OpenAPI is available and no hand-written schema duplicates it.
+
+## Phase 3 — Web
+
+### T7 — Reprise, Vite, Twig shell, license key
+
+**Description:** Replace Encore with Reprise/Vite and render the SPA shell from Symfony.
+
+**Acceptance criteria:**
+- Composer and npm manifests include Reprise; Encore is absent.
+- `vite.config.js` defines the `app` entry using the Reprise plugin.
+- `templates/base.html.twig` uses `reprise_entry_link_tags('app')` and `reprise_entry_script_tags('app')`.
+- `PRIMEUI_LICENSE_KEY` flows env → Symfony parameter → Twig global → `window.PRIMEUI_LICENSE_KEY` with a CSP nonce.
+- Vite build emits `entrypoints.json`.
+
+**Verification:**
+- `npm run build` inside `sf-node`
+- Rendered shell contains Reprise tags; no key value committed.
+- Empty key shows the expected PrimeUI license banner.
+
+**Dependencies:** T3, T6
+
+**Files:** `composer.json`, `package.json`, `vite.config.js`, `templates/base.html.twig`, `assets/app.js`
+
+**Scope:** M
+
+---
+
+### T8 — Sakai app shell and PrimeVue theme
+
+**Description:** Bootstrap Vue, router, PrimeVue 5, Tailwind 4, and the Sakai shell entry.
+
+**Acceptance criteria:**
+- `App.vue` mounts the Sakai shell.
+- Router handles history-mode routes covered by the Caddy fallback.
+- PrimeVue 5 with `@primeuix/themes` and PrimeIcons is registered.
+- Tailwind 4 + `tailwindcss-primeui` generate utilities; no PrimeFlex.
+- All files use JavaScript only.
+
+**Verification:**
+- `npm run build`
+- Open `/` and a client-side route; no console errors.
+
+**Dependencies:** T7
+
+**Files:** `assets/App.vue`, `assets/router/index.js`, `assets/styles/app.css`, `assets/styles/tailwind.css`, `postcss.config.cjs`
+
+**Scope:** M
+
+---
+
+### T9 — Sakai layout chrome
+
+**Description:** Port the Sakai topbar, menu, sidebar, footer, and layout wrapper.
+
+**Acceptance criteria:**
+- Layout renders consistently across routes.
+- Navigation uses Vue Router with no full-page reloads.
+- Dark mode and responsive behavior follow the reference port.
+
+**Verification:**
+- Browser check of three routes with menu/sidebar/footer visible.
+- `npm run lint`
+
+**Dependencies:** T8
+
+**Files:** `assets/layout/AppLayout.vue`, `AppTopbar.vue`, `AppMenu.vue`, `AppSidebar.vue`, `AppFooter.vue`
+
+**Scope:** M
+
+---
+
+### T10 — Sakai demo pages A
+
+**Description:** Port the first batch of upstream Sakai demo views and supporting components.
+
+**Acceptance criteria:**
+- Dashboard and CRUD-style demo pages render with the layout chrome.
+- Demo data comes from the JS API client where applicable.
+- Route guards from `assets/router` work.
+
+**Verification:**
+- `npm run test:js`
+- Browser check each covered route.
+
+**Dependencies:** T9
+
+**Files:** `assets/views/Dashboard.vue`, `assets/views/CrudDemo.vue`, `assets/components/DemoTable.vue`, `assets/router/routes-demo-a.js`, `tests/frontend/routes-a.test.js`
+
+**Scope:** M
+
+---
+
+### T11 — Sakai demo pages B (repeatable batches)
+
+**Description:** Port all remaining upstream Sakai demo views/components. Repeat this task pattern until the upstream inventory is exhausted; each batch stays at ≤5 files.
+
+**Acceptance criteria:**
+- Every upstream Sakai demo route is reachable.
+- No missing imports, removed PrimeVue 3 APIs, or PrimeFlex dependencies.
+- A route inventory doc lists covered routes and any deliberate deviations.
+
+**Verification:**
+- Browser check every route with zero console errors.
+- `npm run build && npm run lint`
+
+**Dependencies:** T9
+
+**Files:** Up to 5 files per batch, plus `docs/stack/sakai-inventory.md`
+
+**Scope:** M per batch
+
+---
+
+**Checkpoint C — Web**
+- [ ] Full Sakai demo navigable with JavaScript only.
+- [ ] Reprise build and Twig shell verified.
+- [ ] PrimeUI key handling verified with empty and real values.
+
+## Phase 4 — Quality and docs
+
+### T12 — PHP quality gates
+
+**Description:** Add PHPStan level 6, PHP-CS-Fixer/ECS, and composer validation.
+
+**Acceptance criteria:**
+- `phpstan.neon` configured at level 6.
+- Formatter config committed.
+- `make dev-test` runs PHPUnit, PHPStan, formatter check, and `composer validate`.
+
+**Verification:**
+- `make dev-test` passes with no suppressed errors.
+
+**Dependencies:** T4
+
+**Files:** `phpstan.neon`, `.php-cs-fixer.dist.php` (or `ecs.php`), `composer.json`, `Makefile`
+
+**Scope:** S
+
+---
+
+### T13 — JS quality gates
+
+**Description:** Finalize ESLint flat config and Prettier with 4-space JS/Vue indentation.
+
+**Acceptance criteria:**
+- `.prettierrc` sets `tabWidth: 4`.
+- `eslint.config.mjs` covers `assets/**/*.js`, `*.vue`, and `vite.config.js`.
+- `npm run lint` and `npm run test:js` are green.
+
+**Verification:**
+- `npm run lint && npm run test:js` in `sf-node`
+- `grep tabWidth .prettierrc`
+
+**Dependencies:** T6
+
+**Files:** `eslint.config.mjs`, `.prettierrc`, `package.json`
+
+**Scope:** S
+
+---
+
+### T14 — GitHub Actions CI
+
+**Description:** Run all gates on pull requests to `main`.
+
+**Acceptance criteria:**
+- Workflow triggers on PR/push to `main`.
+- Uses Compose services for PHP tests with PostgreSQL 19.0.
+- Runs `composer validate`, PHPStan, PHPUnit, formatter check, ESLint, `node:test`, and Vite build.
+- No secrets required for CI to pass.
+
+**Verification:**
+- Open a test PR and confirm green checks.
+
+**Dependencies:** T12, T13
+
+**Files:** `.github/workflows/ci.yml`, `docs/stack/ci.md`
+
+**Scope:** S
+
+---
+
+### T15 — README, ADRs, docs layout
+
+**Description:** Document the starter and record the non-obvious decisions.
+
+**Acceptance criteria:**
+- `README.md` describes the stack, three environments, commands, and PrimeUI license handling.
+- ADRs cover: Reprise now vs deferral, PostgreSQL 19.0, JS→TS plan, PrimeVue 5 Community license, three-env matrix.
+- `docs/stack/`, `docs/stack/plan/`, `docs/stack/tasks/`, `docs/app/`, `docs/app/plan/`, `docs/app/tasks/` exist with placeholders.
+- All internal links resolve.
+
+**Verification:**
+- Link check over `README.md` and `docs/**`
+- `make help` output matches README command table
+
+**Dependencies:** T1b, T14
+
+**Files:** `README.md`, `docs/stack/adr/0001-reprise-now.md`, `docs/stack/adr/0002-postgres-19.md`, `docs/stack/adr/0003-js-to-ts.md`, `docs/app/README.md`
+
+**Scope:** M
+
+---
+
+### T16 — Spec, capability map, plan, task files
+
+**Description:** Commit the approved planning artifacts under the project docs layout.
+
+**Acceptance criteria:**
+- `SPEC-v1.md` and `capability-map.md` live in `docs/stack/plan/`.
+- `PLAN-v1.md` and `TODO-v1.md` live in `docs/stack/tasks/`.
+- Task status checkboxes match actual progress; no stale unchecked items.
+
+**Verification:**
+- All four files render on GitHub with no broken relative links.
+- Task checkboxes match the final state at Checkpoint D.
+
+**Dependencies:** None (write during implementation; update status as work completes)
+
+**Files:** `docs/stack/plan/SPEC-v1.md`, `docs/stack/plan/capability-map.md`, `docs/stack/tasks/plan.md`, `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+**Checkpoint D — Complete**
+- [ ] All gates green locally and in CI.
+- [ ] `make prod-config` validates and the prod image builds with worker mode.
+- [ ] Full Sakai demo renders without console errors.
+- [ ] Docs, ADRs, spec, plan, and task files match the implementation.
+- [ ] Ready for code review and merge.
