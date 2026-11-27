@@ -49,9 +49,11 @@ Symfony renders the SPA shell. Caddy serves extensionless client routes through 
 | --- | --- | --- |
 | `dev` | Local Docker | Plain HTTP on port 8180 |
 | `test/uat` | ARM64 Raspberry Pi | Plain HTTP on LAN port 8180 |
-| `prod` | VPS | HTTPS, FrankenPHP worker mode |
+| `prod` | VPS | HTTPS terminated by the shared Caddy proxy; FrankenPHP worker mode on port 8180 |
 
-The planned command surface is a Makefile with `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds.
+In prod, a shared Caddy proxy on the VPS terminates TLS and forwards to `sf-php:8180` over the shared `internal-public-net` network. Only `sf-php` joins that network; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
+
+The Makefile provides `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds. `make prod-up` creates `internal-public-net` if it does not already exist.
 
 ## V1 scope
 

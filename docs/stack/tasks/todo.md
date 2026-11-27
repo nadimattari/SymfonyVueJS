@@ -55,13 +55,14 @@ Implementation plan: [`plan.md`](plan.md)
 **Acceptance criteria:**
 - `compose.dev.yaml` mounts source, exposes local ports, uses dev Caddy config.
 - `compose.uat.yaml` targets ARM64 RPi, plain HTTP on LAN port 8180, uses UAT Caddy config.
-- `compose.prod.yaml` uses HTTPS, worker mode, restart policy, prod Caddy config.
-- `Makefile` provides `dev-*`, `uat-*`, `prod-*` targets for `config`, `build`, `up`, `down`, `test`, and npm operations where relevant.
+- `compose.prod.yaml` uses the shared external `internal-public-net` for `sf-php`, a private `symfonyvuejs-internal` network for `sf-db`/`sf-node`, worker mode, restart policy, and prod Caddy config; TLS is terminated by the external Caddy proxy.
+- `Makefile` provides `dev-*`, `uat-*`, `prod-*` targets for `config`, `build`, `up`, `down`, `test`, and npm operations where relevant, plus an idempotent `prod-network` target.
 - `make help` documents all targets.
 
 **Verification:**
 - `make dev-config && make uat-config && make prod-config`
 - `make help | grep -E 'dev-|uat-|prod-'`
+- `docker compose -f compose.yaml -f compose.prod.yaml config` shows `sf-php` on both networks and `sf-db`/`sf-node` only on `symfonyvuejs-internal`
 
 **Dependencies:** T1a, T1b
 
@@ -362,7 +363,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Acceptance criteria:**
 - `README.md` describes the stack, three environments, commands, and PrimeUI license handling.
-- ADRs cover: Reprise now vs deferral, PostgreSQL 19.0, JS→TS plan, PrimeVue 5 Community license, three-env matrix.
+- ADRs cover: Reprise now vs deferral, PostgreSQL 19.0, JS→TS plan, PrimeVue 5 Community license, three-env matrix, and the prod public/private network split.
 - `docs/stack/`, `docs/stack/plan/`, `docs/stack/tasks/`, `docs/app/`, `docs/app/plan/`, `docs/app/tasks/` exist with placeholders.
 - All internal links resolve.
 
@@ -372,7 +373,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Dependencies:** T1b, T14
 
-**Files:** `README.md`, `docs/stack/adr/0001-reprise-now.md`, `docs/stack/adr/0002-postgres-19.md`, `docs/stack/adr/0003-js-to-ts.md`, `docs/app/README.md`
+**Files:** `README.md`, `docs/stack/adr/0001-reprise-now.md`, `docs/stack/adr/0002-postgres-19.md`, `docs/stack/adr/0003-js-to-ts.md`, `docs/stack/adr/0004-prod-network-split.md`, `docs/app/README.md`
 
 **Scope:** M
 

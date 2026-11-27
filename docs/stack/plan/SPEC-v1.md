@@ -29,6 +29,7 @@ Success: `docker compose up` works in all three environments, all gates pass, Op
 8. **Sakai scope:** keep the full upstream demo. Cleanup/trimming is the responsibility of the app developer building from the starter.
 9. **Code style:** JS/Vue use **4 spaces**; PHP uses 4 spaces; `.editorconfig` must be updated from the currently committed 2-space JS/Vue rule.
 10. **Environments:** `dev` local, `test/uat` on an ARM64 Raspberry Pi over plain HTTP on LAN port 8180, `prod` on a VPS over HTTPS with FrankenPHP worker mode. Makefile provides targets for all three.
+11. **Prod networking:** apps built from this starter share the external `internal-public-net` with the VPS Caddy proxy. Only `sf-php` joins it; `sf-db` and `sf-node` stay on a private Compose network. Dev and UAT keep all containers on one network.
 
 ## Capability map
 
@@ -66,7 +67,7 @@ Frontend commands run inside `sf-node`; the host does not need Node/npm.
 | Build assets | `make dev-npm-build` |
 | Watch assets | `make dev-npm-watch` |
 | UAT stack (RPi) | `make uat-up`, `make uat-config`, `make uat-test` |
-| Prod stack (VPS) | `make prod-config`, `make prod-build`, `make prod-up` |
+| Prod stack (VPS) | `make prod-config`, `make prod-build`, `make prod-network`, `make prod-up` |
 
 Underlying compose pattern:
 
