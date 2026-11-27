@@ -20,7 +20,7 @@ The V1 specification and implementation plan are approved, but the stack itself 
 | Layer | Choice |
 | --- | --- |
 | PHP / framework | PHP 8.4, Symfony `7.4.*` LTS |
-| API | API Platform `^4.2`, Doctrine ORM `^3.2`, Doctrine migrations |
+| API | API Platform `^5.0`, Doctrine ORM `^3.2`, Doctrine migrations |
 | Database | PostgreSQL 19.0 |
 | Runtime | FrankenPHP with Caddy, embedded Mercure hub, worker mode in production |
 | Frontend assets | Node 22, Vite 8, Symfony Reprise, no Webpack Encore |
@@ -45,13 +45,13 @@ Symfony renders the SPA shell. Caddy serves extensionless client routes through 
 
 ## Environments
 
-| Environment | Target | Transport / port |
-| --- | --- | --- |
-| `dev` | Local Docker | Plain HTTP on port 8180 |
-| `test/uat` | ARM64 Raspberry Pi | Plain HTTP on LAN port 8180 |
-| `prod` | VPS | HTTPS terminated by the shared Caddy proxy; FrankenPHP worker mode on port 8180 |
+| Environment | Target             | Transport / port                                                                |
+|-------------|--------------------|---------------------------------------------------------------------------------|
+| `dev`       | Local Docker       | Plain HTTP on port 9180                                                         |
+| `test/uat`  | ARM64 Raspberry Pi | Plain HTTP on LAN port 9180                                                     |
+| `prod`      | VPS                | HTTPS terminated by the shared Caddy proxy; FrankenPHP worker mode on port 9180 |
 
-In prod, a shared Caddy proxy on the VPS terminates TLS and forwards to `sf-php:8180` over the shared `internal-public-net` network. Only `sf-php` joins that network; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
+In prod, a shared Caddy proxy on the VPS terminates TLS and forwards to `sf-php:9180` over the shared `internal-public-net` network. Only `sf-php` joins that network; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
 
 The Makefile provides `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds. `make prod-up` creates `internal-public-net` if it does not already exist.
 

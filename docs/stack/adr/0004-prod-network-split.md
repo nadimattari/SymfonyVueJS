@@ -22,8 +22,8 @@ In prod:
 
 - `sf-php` joins both the external `internal-public-net` network and a Compose-managed private network named `symfonyvuejs-internal`.
 - `sf-db` and `sf-node` join only `symfonyvuejs-internal`.
-- `sf-php` no longer publishes host ports. It exposes port `8180`, which the shared Caddy proxy reaches over `internal-public-net`.
-- `.env.prod` sets `SERVER_NAME=:8180`; TLS is terminated by the shared proxy, while FrankenPHP keeps worker mode enabled.
+- `sf-php` no longer publishes host ports. It exposes port `9180`, which the shared Caddy proxy reaches over `internal-public-net`.
+- `.env.prod` sets `SERVER_NAME=:9180`; TLS is terminated by the shared proxy, while FrankenPHP keeps worker mode enabled.
 - `make prod-up` creates `internal-public-net` idempotently before starting the stack.
 
 Dev and UAT keep a single default network so every container remains available to local tooling.
@@ -44,7 +44,7 @@ Rejected for V1: it would block outbound traffic from database and tooling conta
 
 ## Consequences
 
-- The shared proxy must route the application hostname to `sf-php:8180` on `internal-public-net`.
+- The shared proxy must route the application hostname to `sf-php:9180` on `internal-public-net`.
 - `make prod-network` must succeed before `docker compose up`; `make prod-up` handles this automatically.
 - `make prod-down` does not remove the external network, so other apps keep using it.
 - Dev and UAT require no external network setup.

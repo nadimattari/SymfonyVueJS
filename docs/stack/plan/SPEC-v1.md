@@ -2,6 +2,7 @@
 
 Status: approved
 Date: 2026-11-27
+Amended: 2026-11-28 — API Platform changed from `^4.2` to `^5.0`.
 Target repository: `nadimattari/SymfonyVueJS`
 
 ## Objective
@@ -28,8 +29,9 @@ Success: `docker compose up` works in all three environments, all gates pass, Op
 7. **Scope:** core stack + CI/quality gates only. No auth/JWT, mail/Mailpit, observability stack, multi-tenancy, or domain features.
 8. **Sakai scope:** keep the full upstream demo. Cleanup/trimming is the responsibility of the app developer building from the starter.
 9. **Code style:** JS/Vue use **4 spaces**; PHP uses 4 spaces; `.editorconfig` must be updated from the currently committed 2-space JS/Vue rule.
-10. **Environments:** `dev` local, `test/uat` on an ARM64 Raspberry Pi over plain HTTP on LAN port 8180, `prod` on a VPS over HTTPS with FrankenPHP worker mode. Makefile provides targets for all three.
+10. **Environments:** `dev` local, `test/uat` on an ARM64 Raspberry Pi over plain HTTP on LAN port 9180, `prod` on a VPS over HTTPS with FrankenPHP worker mode. Makefile provides targets for all three.
 11. **Prod networking:** apps built from this starter share the external `internal-public-net` with the VPS Caddy proxy. Only `sf-php` joins it; `sf-db` and `sf-node` stay on a private Compose network. Dev and UAT keep all containers on one network.
+12. **API Platform:** use the current stable 5.x line, `^5.0`. Version 5 requires Symfony 7.4+ and PHP 8.2+, so it fits the pinned Symfony `7.4.*` and PHP 8.4 stack.
 
 ## Capability map
 
@@ -38,36 +40,36 @@ Build order: `runtime → api → contracts → web → quality → docs`.
 
 ## Tech stack
 
-| Layer | Choice |
-|---|---|
-| PHP | 8.4 |
-| Symfony | `7.4.*` LTS |
-| API | API Platform `^4.2`, Doctrine ORM `^3.2`, Doctrine migrations |
-| Database | PostgreSQL 19.0 |
-| Runtime | `dunglas/frankenphp` with Caddy, Mercure hub in Caddy, worker mode in prod |
-| Frontend toolchain | Node 22, Vite 8, `symfony/reprise`, `@symfony/reprise` |
-| UI | Vue 3.5, PrimeVue 5.0.5, `@primeuix/themes`, PrimeIcons, full Sakai demo, Tailwind 4 |
-| Tests | PHPUnit (`simple-phpunit`), `node:test` |
-| Static analysis | PHPStan level 6 |
-| Formatting | PHP-CS-Fixer or ECS, ESLint flat config, Prettier (`tabWidth: 4`) |
-| CI | GitHub Actions |
+| Layer              | Choice                                                                               |
+|--------------------|--------------------------------------------------------------------------------------|
+| PHP                | 8.4                                                                                  |
+| Symfony            | `7.4.*` LTS                                                                          |
+| API                | API Platform `^5.0`, Doctrine ORM `^3.2`, Doctrine migrations                        |
+| Database           | PostgreSQL 19.0                                                                      |
+| Runtime            | `dunglas/frankenphp` with Caddy, Mercure hub in Caddy, worker mode in prod           |
+| Frontend toolchain | Node 22, Vite 8, `symfony/reprise`, `@symfony/reprise`                               |
+| UI                 | Vue 3.5, PrimeVue 5.0.5, `@primeuix/themes`, PrimeIcons, full Sakai demo, Tailwind 4 |
+| Tests              | PHPUnit (`simple-phpunit`), `node:test`                                              |
+| Static analysis    | PHPStan level 6                                                                      |
+| Formatting         | PHP-CS-Fixer or ECS, ESLint flat config, Prettier (`tabWidth: 4`)                    |
+| CI                 | GitHub Actions                                                                       |
 
 ## Commands
 
 Frontend commands run inside `sf-node`; the host does not need Node/npm.
 
-| Task | Command |
-|---|---|
-| Start dev stack | `make dev-up` |
-| Validate dev compose | `make dev-config` |
-| Build dev images | `make dev-build` |
-| PHP tests | `make dev-test` |
-| JS tests | `make dev-npm-test` |
-| Lint JS | `make dev-npm-lint` |
-| Build assets | `make dev-npm-build` |
-| Watch assets | `make dev-npm-watch` |
-| UAT stack (RPi) | `make uat-up`, `make uat-config`, `make uat-test` |
-| Prod stack (VPS) | `make prod-config`, `make prod-build`, `make prod-network`, `make prod-up` |
+| Task                 | Command                                                                    |
+|----------------------|----------------------------------------------------------------------------|
+| Start dev stack      | `make dev-up`                                                              |
+| Validate dev compose | `make dev-config`                                                          |
+| Build dev images     | `make dev-build`                                                           |
+| PHP tests            | `make dev-test`                                                            |
+| JS tests             | `make dev-npm-test`                                                        |
+| Lint JS              | `make dev-npm-lint`                                                        |
+| Build assets         | `make dev-npm-build`                                                       |
+| Watch assets         | `make dev-npm-watch`                                                       |
+| UAT stack (RPi)      | `make uat-up`, `make uat-config`, `make uat-test`                          |
+| Prod stack (VPS)     | `make prod-config`, `make prod-build`, `make prod-network`, `make prod-up` |
 
 Underlying compose pattern:
 
@@ -188,6 +190,10 @@ export function apiUrl(path) {
 
 ## Sources
 
+- API Platform 5 Symfony getting started (current version, Doctrine ORM bridge): https://api-platform.com/docs/symfony/
+- API Platform 4.4 → 5.0 upgrade guide (breaking changes, `api-platform/test` move): https://api-platform.com/docs/core/upgrade-guide/#api-platform-44-to-50
+- `api-platform/core` v5.0.9 manifest (PHP `>=8.2`, Symfony `^7.4 || ^8.0`, serializer `^7.4.9`): https://github.com/api-platform/core/blob/v5.0.9/composer.json
+- Symfony 7.4 skeleton manifest (`extra.symfony.require: 7.4.*`): https://github.com/symfony/skeleton/blob/7.4/composer.json
 - Symfony Reprise docs (requirements, Twig tags): https://symfony.com/bundles/reprise/current/index.html
 - PostgreSQL versioning policy and current stable release: https://www.postgresql.org/support/versioning/
 - PrimeVue 5 license terms: https://unpkg.com/primevue@5.0.5/LICENSE.md

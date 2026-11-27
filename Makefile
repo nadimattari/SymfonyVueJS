@@ -63,7 +63,7 @@ uat-config: ## Validates the UAT compose stack
 uat-build: ## Builds the UAT images
 	@$(UAT_COMP) build
 
-uat-up: ## Starts the UAT stack on port 8180
+uat-up: ## Starts the UAT stack on port 9180
 	@$(UAT_COMP) up --detach
 
 uat-down: ## Stops the UAT stack

@@ -54,7 +54,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Acceptance criteria:**
 - `compose.dev.yaml` mounts source, exposes local ports, uses dev Caddy config.
-- `compose.uat.yaml` targets ARM64 RPi, plain HTTP on LAN port 8180, uses UAT Caddy config.
+- `compose.uat.yaml` targets ARM64 RPi, plain HTTP on LAN port 9180, uses UAT Caddy config.
 - `compose.prod.yaml` uses the shared external `internal-public-net` for `sf-php`, a private `symfonyvuejs-internal` network for `sf-db`/`sf-node`, worker mode, restart policy, and prod Caddy config; TLS is terminated by the external Caddy proxy.
 - `Makefile` provides `dev-*`, `uat-*`, `prod-*` targets for `config`, `build`, `up`, `down`, `test`, and npm operations where relevant, plus an idempotent `prod-network` target.
 - `make help` documents all targets.
@@ -86,7 +86,7 @@ Implementation plan: [`plan.md`](plan.md)
 - `make dev-build`
 - `docker compose ... run --rm sf-php php -v` reports PHP 8.4
 - `docker compose ... run --rm sf-node node -v` reports Node 22
-- `curl -I 'http://localhost:8180/.well-known/mercure?match=test'` returns 200 from the hub (Mercure 1.0 uses `match`, not `topic`)
+- `curl -I 'http://localhost:9180/.well-known/mercure?match=test'` returns 200 from the hub (Mercure 1.0 uses `match`, not `topic`)
 
 **Dependencies:** T1a
 
@@ -109,15 +109,17 @@ Implementation plan: [`plan.md`](plan.md)
 **Description:** Establish the Symfony 7.4 backend with API Platform, Doctrine, OpenAPI, and a health endpoint.
 
 **Acceptance criteria:**
-- `composer.json` pins PHP 8.4, Symfony `7.4.*`, API Platform `^4.2`, Doctrine ORM `^3.2`; no Encore bundle.
+- `composer.json` pins PHP 8.4, Symfony `7.4.*`, API Platform `^5.0`, Doctrine ORM `^3.2`; no Encore bundle.
+- `extra.symfony.require` is `7.4.*` so Symfony components stay on the LTS line even though API Platform 5 also allows Symfony 8.
+- API Platform test utilities come from `api-platform/test:^5.0@beta` using `ApiPlatform\Test\ApiTestCase`; the deprecated `ApiPlatform\Symfony\Bundle\Test\ApiTestCase` shim is not used.
 - `/api` exposes OpenAPI in dev.
 - `/health` returns 200 JSON.
 - Functional test covers both endpoints.
 
 **Verification:**
 - `make dev-test`
-- `curl -fsS http://localhost:8180/health`
-- `curl -fsS http://localhost:8180/api/docs.json`
+- `curl -fsS http://localhost:9180/health`
+- `curl -fsS http://localhost:9180/api/docs.json`
 
 **Dependencies:** T3
 
@@ -140,7 +142,7 @@ Implementation plan: [`plan.md`](plan.md)
 **Verification:**
 - `make dev-test`
 - `docker compose ... exec sf-php php bin/console doctrine:migrations:migrate --no-interaction`
-- `curl -fsS http://localhost:8180/api/demos`
+- `curl -fsS http://localhost:9180/api/demos`
 
 **Dependencies:** T4
 

@@ -67,14 +67,14 @@ Detailed tasks and acceptance criteria are in `TODO-v1.md`.
 
 ## Risks and mitigations
 
-| Risk | Impact | Mitigation |
-|---|---|---|
-| PostgreSQL 19.0 released 2026-11-19, only 8 days old | High | Pin 19.0 as approved; early driver/migration gate at Checkpoint A/B; ask before falling back to 18.7 |
-| Reprise requires PHP 8.4/Node 22 but reference repo uses 8.2/20 | High | Verify `php -v` and `node -v` in Checkpoint A |
-| RPi ARM64 builds slow or images unavailable | Medium | Prefer multi-arch official images, pre-pull, document slow builds |
-| Sakai upstream targets PrimeVue 4.x | Medium | Reuse the already-ported PrimeVue 5 code from `nadimattari/symfony-frankenphp`; browser-check every route |
-| PrimeUI key appears in built JS | Low | Expected by license; document it; never commit the key |
-| Compose overlay drift | Medium | Thin overlays only; `make <env>-config` gate |
+| Risk                                                            | Impact | Mitigation                                                                                                |
+|-----------------------------------------------------------------|--------|-----------------------------------------------------------------------------------------------------------|
+| PostgreSQL 19.0 released 2026-11-19, only 8 days old            | High   | Pin 19.0 as approved; early driver/migration gate at Checkpoint A/B; ask before falling back to 18.7      |
+| Reprise requires PHP 8.4/Node 22 but reference repo uses 8.2/20 | High   | Verify `php -v` and `node -v` in Checkpoint A                                                             |
+| RPi ARM64 builds slow or images unavailable                     | Medium | Prefer multi-arch official images, pre-pull, document slow builds                                         |
+| Sakai upstream targets PrimeVue 4.x                             | Medium | Reuse the already-ported PrimeVue 5 code from `nadimattari/symfony-frankenphp`; browser-check every route |
+| PrimeUI key appears in built JS                                 | Low    | Expected by license; document it; never commit the key                                                    |
+| Compose overlay drift                                           | Medium | Thin overlays only; `make <env>-config` gate                                                              |
 
 ## Open questions
 

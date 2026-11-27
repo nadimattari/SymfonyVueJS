@@ -1,7 +1,7 @@
 services:
     sf-php:
         ports:
-            - "8180:8180"
+            - "9180:9180"
         volumes:
             - ./:/app
         tty: true
