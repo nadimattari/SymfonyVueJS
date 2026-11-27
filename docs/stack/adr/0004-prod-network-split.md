@@ -26,6 +26,14 @@ In prod:
 - `.env.prod` sets `SERVER_NAME=:9180`; TLS is terminated by the shared proxy, while FrankenPHP keeps worker mode enabled.
 - `make prod-up` creates `internal-public-net` idempotently before starting the stack.
 
+```mermaid
+flowchart LR
+    Client["Public client"] -->|HTTPS| Proxy["Shared Caddy proxy<br/>TLS termination"]
+    Proxy -->|internal-public-net, port 9180| PHP["sf-php:9180<br/>FrankenPHP worker"]
+    PHP -->|symfonyvuejs-internal| DB["sf-db<br/>PostgreSQL 19.0"]
+    PHP -->|symfonyvuejs-internal| Node["sf-node<br/>Node 22 tooling"]
+```
+
 Dev and UAT keep a single default network so every container remains available to local tooling.
 
 ## Alternatives considered

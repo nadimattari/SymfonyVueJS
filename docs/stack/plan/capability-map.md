@@ -13,8 +13,9 @@ Stable module ids are chosen once and used by specs, plans, and tasks.
 
 Build order:
 
-```text
-runtime → api → contracts → web → quality → docs
+```mermaid
+flowchart LR
+    runtime --> api --> contracts --> web --> quality --> docs
 ```
 
 Interfaces live at the boundary: `contracts` is owned by `api` and consumed by `web`. `web` does not redefine API response shapes.

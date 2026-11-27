@@ -36,7 +36,12 @@ Success: `docker compose up` works in all three environments, all gates pass, Op
 ## Capability map
 
 See `capability-map.md`. Module ids: `runtime`, `api`, `contracts`, `web`, `quality`, `docs`.
-Build order: `runtime → api → contracts → web → quality → docs`.
+Build order:
+
+```mermaid
+flowchart LR
+    runtime --> api --> contracts --> web --> quality --> docs
+```
 
 ## Tech stack
 

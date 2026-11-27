@@ -30,15 +30,18 @@ The V1 specification and implementation plan are approved, but the stack itself 
 
 ## Architecture
 
-```text
-Browser
-  │
-  ▼
-Caddy / FrankenPHP ── Twig SPA shell ── Reprise/Vite assets ── Vue + PrimeVue/Sakai
-  │
-  ├── /api/* and /health ── Symfony 7.4 + API Platform
-  ├── /.well-known/mercure ── embedded Mercure hub
-  └── /build/*, /assets/* ── built frontend files
+```mermaid
+flowchart TD
+    Browser["Browser"] --> Caddy["Caddy / FrankenPHP"]
+    Caddy --> Shell["Twig SPA shell"]
+    Shell --> Assets["Reprise/Vite assets"]
+    Assets --> Vue["Vue + PrimeVue/Sakai"]
+    Caddy --> API["/api/* and /health"]
+    API --> Symfony["Symfony 7.4 + API Platform"]
+    Caddy --> MercurePath["/.well-known/mercure"]
+    MercurePath --> Mercure["Embedded Mercure hub"]
+    Caddy --> Static["/build/*, /assets/*"]
+    Static --> Files["Built frontend files"]
 ```
 
 Symfony renders the SPA shell. Caddy serves extensionless client routes through that shell while leaving API, asset, and Mercure paths untouched. The PrimeVue license key is read only from the environment and injected through Twig into `window.PRIMEUI_LICENSE_KEY`; it is never committed.
@@ -51,7 +54,17 @@ Symfony renders the SPA shell. Caddy serves extensionless client routes through 
 | `test/uat`  | ARM64 Raspberry Pi | Plain HTTP on LAN port 9180                                                     |
 | `prod`      | VPS                | HTTPS terminated by the shared Caddy proxy; FrankenPHP worker mode on port 9180 |
 
-In prod, a shared Caddy proxy on the VPS terminates TLS and forwards to `sf-php:9180` over the shared `internal-public-net` network. Only `sf-php` joins that network; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
+Prod traffic flows through the VPS's shared Caddy proxy:
+
+```mermaid
+flowchart LR
+    Client["Public client"] -->|HTTPS| Proxy["Shared Caddy proxy<br/>TLS termination"]
+    Proxy -->|internal-public-net| PHP["sf-php:9180<br/>FrankenPHP worker"]
+    PHP -->|symfonyvuejs-internal| DB["sf-db<br/>PostgreSQL"]
+    PHP -->|symfonyvuejs-internal| Node["sf-node<br/>Node 22 tooling"]
+```
+
+Only `sf-php` joins `internal-public-net`; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
 
 The Makefile provides `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds. `make prod-up` creates `internal-public-net` if it does not already exist.
 

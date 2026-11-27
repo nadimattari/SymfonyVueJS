@@ -6,7 +6,20 @@ Task list: [`todo.md`](todo.md)
 
 ## Overview
 
-Build the starter in dependency order: runtime foundation, API/contract slice, Twig-shelled Reprise/Vite web slice with the full Sakai demo, then quality gates and docs. Each checkpoint leaves the repository in a working, verifiable state.
+Build the starter in dependency order: runtime foundation, API/contract slice, Twig-shelled Reprise/Vite web slice with the full Sakai demo, then quality gates and docs.
+
+```mermaid
+flowchart LR
+    P1["Phase 1 — Foundation"] --> A["Checkpoint A"]
+    A --> P2["Phase 2 — API and contracts"]
+    P2 --> B["Checkpoint B"]
+    B --> P3["Phase 3 — Web"]
+    P3 --> C["Checkpoint C"]
+    C --> P4["Phase 4 — Quality and docs"]
+    P4 --> D["Checkpoint D"]
+```
+
+Each checkpoint leaves the repository in a working, verifiable state.
 
 ## Architecture decisions
 
@@ -15,8 +28,18 @@ Build the starter in dependency order: runtime foundation, API/contract slice, T
 - Symfony Reprise fully replaces Webpack Encore. Twig uses `reprise_entry_link_tags('app')` and `reprise_entry_script_tags('app')`.
 - `dev` is local Docker; `test/uat` is plain HTTP on an ARM64 Raspberry Pi; `prod` is HTTPS on a VPS with FrankenPHP worker mode.
 - JavaScript V1; strict TypeScript is a later delta spec.
-- PrimeUI license key flows env → Symfony parameter → Twig global → `window.PRIMEUI_LICENSE_KEY`; never committed.
 - No auth, mail, or observability in V1.
+
+PrimeUI license key flow:
+
+```mermaid
+flowchart LR
+    Env["PRIMEUI_LICENSE_KEY env"] --> Parameter["Symfony parameter"]
+    Parameter --> Twig["Twig global"]
+    Twig --> Window["window.PRIMEUI_LICENSE_KEY"]
+```
+
+The key is never committed.
 
 ## Task index
 
@@ -61,9 +84,15 @@ Detailed tasks and acceptance criteria are in `TODO-v1.md`.
 
 ## Parallelization
 
-- Safe in parallel after their dependencies: T12 + T13, then T14; T15 documentation can be drafted alongside T12–T14.
-- Sequential: T4 → T5 → T6; T7 → T8 → T9 → T10 → T11.
-- Never parallelize migrations or changes to shared compose/env files.
+```mermaid
+flowchart LR
+    T4["T4"] --> T5["T5"] --> T6["T6"]
+    T7["T7"] --> T8["T8"] --> T9["T9"] --> T10["T10"] --> T11["T11"]
+    T12["T12 PHP gates"] --> T14["T14 CI"]
+    T13["T13 JS gates"] --> T14
+```
+
+T15 documentation can be drafted alongside T12–T14. Never parallelize migrations or changes to shared compose/env files.
 
 ## Risks and mitigations
 
