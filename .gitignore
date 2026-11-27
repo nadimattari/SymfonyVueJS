@@ -1,0 +1,17 @@
+# Editors / IDEs
+.idea/
+
+# Dependencies
+/vendor/
+/node_modules/
+
+# Symfony local state
+/.env.local
+/.env.*.local
+/var/
+/public/assets/
+/public/build/
+
+# OS files
+.DS_Store
+Thumbs.db

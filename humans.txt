@@ -1,0 +1,18 @@
+/* humans.txt */
+This starter is made by humans.
+Specification: https://humanstxt.org/
+
+/* TEAM */
+Developer: Nadim Attari
+GitHub: https://github.com/nadimattari
+
+/* THANKS */
+Agent skills and personas: https://github.com/addyosmani/agent-skills
+UI reference: https://github.com/primefaces/sakai-vue
+
+/* SITE */
+Last update: 2026-11-27
+Language: English
+Encoding: UTF-8
+Line endings: LF
+Planned stack: Symfony 7.4 LTS, API Platform, PostgreSQL, FrankenPHP, Mercure, PrimeVue 5 Community, Sakai
