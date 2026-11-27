@@ -6,6 +6,9 @@ DEV_COMP = $(DOCKER_COMP) -f compose.yaml -f compose.dev.yaml
 UAT_COMP = $(DOCKER_COMP) -f compose.yaml -f compose.uat.yaml
 PROD_COMP = $(DOCKER_COMP) -f compose.yaml -f compose.prod.yaml
 
+# Shared networks
+PUBLIC_NETWORK = internal-public-net
+
 # Dev containers
 PHP_CONT = $(DEV_COMP) exec -T sf-php
 NODE_CONT = $(DEV_COMP) exec -T sf-node
@@ -17,7 +20,7 @@ SYMFONY  = $(PHP) bin/console
 NPM      = $(NODE_CONT) npm
 
 .DEFAULT_GOAL = help
-.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-up prod-down prod-test prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
+.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-network prod-up prod-down prod-test prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
 
 ## —— 🎵 🐳 The SymfonyVueJS Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -79,7 +82,11 @@ prod-config: ## Validates the production compose stack
 prod-build: ## Builds the production images
 	@$(PROD_COMP) build
 
-prod-up: ## Starts the production stack
+prod-network: ## Creates the shared public network if missing
+	@docker network inspect $(PUBLIC_NETWORK) >/dev/null 2>&1 || \
+		docker network create $(PUBLIC_NETWORK)
+
+prod-up: prod-config prod-network ## Starts the production stack
 	@$(PROD_COMP) up --detach
 
 prod-down: ## Stops the production stack

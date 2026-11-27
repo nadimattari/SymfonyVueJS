@@ -6,18 +6,32 @@ services:
                 PHP_INI: production
         env_file:
             - .env.prod
-        ports:
-            - "80:80"
-            - "443:443"
+        expose:
+            - "8180"
         restart: unless-stopped
+        networks:
+            - public
+            - internal
 
     sf-node:
         env_file:
             - .env.prod
         profiles:
             - tools
+        networks:
+            - internal
 
     sf-db:
         env_file:
             - .env.prod
         restart: unless-stopped
+        networks:
+            - internal
+
+networks:
+    public:
+        name: internal-public-net
+        external: true
+    internal:
+        name: symfonyvuejs-internal
+        driver: bridge
