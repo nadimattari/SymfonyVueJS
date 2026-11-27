@@ -17,7 +17,7 @@ SYMFONY  = $(PHP) bin/console
 NPM      = $(NODE_CONT) npm
 
 .DEFAULT_GOAL = help
-.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-up prod-down prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
+.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-up prod-down prod-test prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
 
 ## —— 🎵 🐳 The SymfonyVueJS Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -84,6 +84,9 @@ prod-up: ## Starts the production stack
 
 prod-down: ## Stops the production stack
 	@$(PROD_COMP) down --remove-orphans
+
+prod-test: ## Runs PHPUnit in the production stack
+	@$(PROD_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/simple-phpunit
 
 prod-sh: ## Connects to the production FrankenPHP container
 	@$(PROD_COMP) exec sf-php sh
