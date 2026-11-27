@@ -134,7 +134,7 @@ Implementation plan: [`plan.md`](plan.md)
 **Description:** Add the minimal demo slice that exercises Doctrine and API Platform.
 
 **Acceptance criteria:**
-- `Demo` entity with a few scalar fields is exposed as an API Platform resource.
+- `Demo` entity with a few scalar fields is exposed as a read-only API Platform resource.
 - One initial Doctrine migration and one fixture set exist.
 - Fixtures load cleanly and `/api/demos` returns the seeded records.
 - Functional test asserts collection and item endpoints.
@@ -142,11 +142,12 @@ Implementation plan: [`plan.md`](plan.md)
 **Verification:**
 - `make dev-test`
 - `docker compose ... exec sf-php php bin/console doctrine:migrations:migrate --no-interaction`
+- `docker compose ... exec sf-php php bin/console doctrine:fixtures:load --no-interaction`
 - `curl -fsS http://localhost:9180/api/demos`
 
 **Dependencies:** T4
 
-**Files:** `src/Entity/Demo.php`, `src/Repository/DemoRepository.php`, `fixtures/DemoFixtures.php`, `migrations/VersionDemo.php`, `tests/php/DemoApiTest.php`
+**Files:** `README.md`, `composer.json`, `composer.lock`, `symfony.lock`, `Makefile`, `config/bundles.php`, `config/packages/doctrine.yaml`, `config/packages/doctrine_migrations.yaml`, `config/reference.php`, `config/services.yaml`, `src/Entity/Demo.php`, `src/Repository/DemoRepository.php`, `fixtures/DemoFixtures.php`, `migrations/Version20261127210348.php`, `tests/php/Api/DemoApiTest.php`
 
 **Scope:** M
 

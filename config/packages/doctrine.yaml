@@ -25,6 +25,9 @@ when@test:
         dbal:
             # "TEST_TOKEN" is typically set by ParaTest
             dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        orm:
+            # Required by SchemaTool in tests under Doctrine ORM 3.8.
+            use_schema_editor_api: true
 
 when@prod:
     doctrine:

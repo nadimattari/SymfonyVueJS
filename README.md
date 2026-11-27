@@ -17,16 +17,16 @@ The V1 specification and implementation plan are approved, but the stack itself 
 
 ## Planned stack
 
-| Layer | Choice |
-| --- | --- |
-| PHP / framework | PHP 8.4, Symfony `7.4.*` LTS |
-| API | API Platform `^5.0`, Doctrine ORM `^3.2`, Doctrine migrations |
-| Database | PostgreSQL 19.0 |
-| Runtime | FrankenPHP with Caddy, embedded Mercure hub, worker mode in production |
-| Frontend assets | Node 22, Vite 8, Symfony Reprise, no Webpack Encore |
-| UI | Vue 3.5, PrimeVue 5.0.5 Community, `@primeuix/themes`, PrimeIcons, Tailwind 4, full Sakai demo |
-| Language style | JavaScript for V1; PHP and JS/Vue use 4-space indentation |
-| Quality gates | PHPUnit, PHPStan level 6, ESLint, Prettier, `node:test`, GitHub Actions |
+| Layer           | Choice                                                                                         |
+|-----------------|------------------------------------------------------------------------------------------------|
+| PHP / framework | PHP 8.4, Symfony `7.4.*` LTS                                                                   |
+| API             | API Platform `^5.0`, Doctrine ORM `^3.2`, Doctrine migrations                                  |
+| Database        | PostgreSQL 19.0                                                                                |
+| Runtime         | FrankenPHP with Caddy, embedded Mercure hub, worker mode in production                         |
+| Frontend assets | Node 22, Vite 8, Symfony Reprise, no Webpack Encore                                            |
+| UI              | Vue 3.5, PrimeVue 5.0.5 Community, `@primeuix/themes`, PrimeIcons, Tailwind 4, full Sakai demo |
+| Language style  | JavaScript for V1; PHP and JS/Vue use 4-space indentation                                      |
+| Quality gates   | PHPUnit, PHPStan level 6, ESLint, Prettier, `node:test`, GitHub Actions                        |
 
 ## Architecture
 
@@ -93,5 +93,8 @@ The `.opencode/` directory is reserved for the vendored upstream pack. Project d
 - Mercure: https://mercure.rocks/docs/
 - PostgreSQL versioning: https://www.postgresql.org/support/versioning/
 - PrimeVue 5 license: https://unpkg.com/primevue@5.0.5/LICENSE.md
+- Doctrine migrations: https://symfony.com/bundles/DoctrineMigrationsBundle
+- Doctrine fixtures: https://symfony.com/bundles/DoctrineFixturesBundle
+- API Platform operations: https://api-platform.com/docs/core/operations/
 - Upstream Sakai: https://github.com/primefaces/sakai-vue
 - Vendored agent skills: https://github.com/addyosmani/agent-skills

@@ -40,6 +40,7 @@ dev-down: ## Stops the development stack
 	@$(DEV_COMP) down --remove-orphans
 
 dev-test: ## Runs PHPUnit in sf-php
+	@$(DEV_COMP) exec -T sf-php php bin/console doctrine:database:create --env=test --if-not-exists
 	@$(DEV_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 dev-sh: ## Connects to the development FrankenPHP container
@@ -70,6 +71,7 @@ uat-down: ## Stops the UAT stack
 	@$(UAT_COMP) down --remove-orphans
 
 uat-test: ## Runs PHPUnit in the UAT stack
+	@$(UAT_COMP) exec -T sf-php php bin/console doctrine:database:create --env=test --if-not-exists
 	@$(UAT_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 uat-sh: ## Connects to the UAT FrankenPHP container
@@ -93,6 +95,7 @@ prod-down: ## Stops the production stack
 	@$(PROD_COMP) down --remove-orphans
 
 prod-test: ## Runs PHPUnit in the production stack
+	@$(PROD_COMP) exec -T sf-php php bin/console doctrine:database:create --env=test --if-not-exists
 	@$(PROD_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
 
 prod-sh: ## Connects to the production FrankenPHP container
