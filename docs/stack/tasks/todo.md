@@ -85,7 +85,7 @@ Implementation plan: [`plan.md`](plan.md)
 - `make dev-build`
 - `docker compose ... run --rm sf-php php -v` reports PHP 8.4
 - `docker compose ... run --rm sf-node node -v` reports Node 22
-- `curl -I http://localhost:8180/.well-known/mercure` reaches the hub
+- `curl -I 'http://localhost:8180/.well-known/mercure?match=test'` returns 200 from the hub (Mercure 1.0 uses `match`, not `topic`)
 
 **Dependencies:** T1a
 
@@ -96,9 +96,9 @@ Implementation plan: [`plan.md`](plan.md)
 ---
 
 **Checkpoint A — Foundation**
-- [ ] `make dev-up` starts all services; DB healthy; Mercure reachable.
-- [ ] PHP 8.4 and Node 22 verified from inside their containers.
-- [ ] All three `make <env>-config` commands validate.
+- [x] `make dev-up` starts all services; DB healthy; Mercure reachable.
+- [x] PHP 8.4 and Node 22 verified from inside their containers.
+- [x] All three `make <env>-config` commands validate.
 - [ ] Human review before API work begins.
 
 ## Phase 2 — API and contracts
