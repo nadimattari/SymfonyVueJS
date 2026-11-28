@@ -298,6 +298,18 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Scope:** M per batch
 
+#### T11 batch 6 — static auth pages
+
+Plan: `docs/stack/plan/t11-batch6-auth.md`
+
+- [x] RED route tests for `/auth/login`, `/auth/access`, `/auth/error`.
+- [x] Lazy records in `routes-demo-g.js`, wired before the catch-all.
+- [x] Static `Login.vue` with local validation and `role="status"` feedback.
+- [x] Static `Access.vue` and `Error.vue` with named icon badges and dashboard links.
+- [x] Inventory/ledger updated; gates, reviews, and one batch commit complete.
+
+**Checkpoint:** `make npm-lint npm-build npm-test`, axe/pa11y, keyboard/focus, 320/768/1024/1440 viewports, zero console errors.
+
 ---
 
 **Checkpoint C — Web**

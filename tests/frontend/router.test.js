@@ -110,6 +110,36 @@ describe("application routes", () => {
         assert.equal(typeof route.matched[1].components.default, "function");
     });
 
+    it("routes the static login demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/auth/login");
+
+        assert.equal(route.name, "login");
+        assert.equal(route.meta.title, "Login");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the static access denied demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/auth/access");
+
+        assert.equal(route.name, "accessDenied");
+        assert.equal(route.meta.title, "Access Denied");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the static error demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/auth/error");
+
+        assert.equal(route.name, "error");
+        assert.equal(route.meta.title, "Error");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
     it("routes the empty page demo behind the Sakai layout", () => {
         const route = routerForTests().resolve("/pages/empty");
 

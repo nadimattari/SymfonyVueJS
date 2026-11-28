@@ -14,14 +14,15 @@ imports are verified against <https://primevue.org/vite/#verify>.
 
 ```mermaid
 flowchart LR
-    Upstream["28 primary upstream routes"] --> Covered["12 covered"]
+    Upstream["28 primary upstream routes"] --> Covered["15 covered"]
     Upstream --> Partial["1 partial"]
-    Upstream --> Pending["15 pending"]
+    Upstream --> Pending["12 pending"]
     Covered --> Batch1["T10 + T11 batch 1"]
     Covered --> Batch2["T11 batch 2"]
     Covered --> Batch3["T11 batch 3"]
     Covered --> Batch4["T11 batch 4"]
     Covered --> Batch5["T11 batch 5"]
+    Covered --> Batch6["T11 batch 6"]
     Partial --> CatchAll["local catch-all"]
     Pending --> Batches["later T11 batches"]
 ```
@@ -63,9 +64,9 @@ reference router nests four paths under one unnamed parent record.
 | 23 | `/documentation` | `documentation` | `views/utilities/Documentation.vue` | Covered | `documentation` in `routes-demo-b.js`; rewritten for this stack, no legacy `app-code` SCSS. |
 | 24 | `/landing` | `landing` | `views/pages/Landing.vue` | Pending | Top-level upstream page; needs six local widgets and landing images. |
 | 25 | `/pages/notfound` | `notfound` | `views/pages/NotFound.vue` | Partial | Local catch-all named `not-found`, nested inside `AppLayout`; upstream is a top-level named route. |
-| 26 | `/auth/login` | `login` | `views/pages/auth/Login.vue` | Pending | Will be static demo UI only; no auth store, query handling, or guards in V1. |
-| 27 | `/auth/access` | `accessDenied` | `views/pages/auth/Access.vue` | Pending | Will be static demo UI only; no role checks. |
-| 28 | `/auth/error` | `error` | `views/pages/auth/Error.vue` | Pending | Will be static demo UI only; no login flow. |
+| 26 | `/auth/login` | `login` | `views/pages/auth/Login.vue` | Covered | `login` in `routes-demo-g.js`; static form with local validation and `role="status"` feedback, no store, query handling, guard, or network call. |
+| 27 | `/auth/access` | `accessDenied` | `views/pages/auth/Access.vue` | Covered | `accessDenied` in `routes-demo-g.js`; static demo page with a dashboard link, no role checks. |
+| 28 | `/auth/error` | `error` | `views/pages/auth/Error.vue` | Covered | `error` in `routes-demo-g.js`; static demo page with a dashboard link, no login or recovery flow. |
 
 ## Nested menu routes
 
@@ -98,6 +99,7 @@ reference router nests four paths under one unnamed parent record.
 | Batch-4 fixtures | Input and Invalid State use inline country, city, and tree-node arrays instead of `CountryService` / `NodeService` demo endpoints. | The V1 starter has no demo-data controller or `/demo/images/**` asset tree; inline data keeps both routes self-contained. |
 | Batch-5 tree fixtures | Tree and TreeTable share one inline file-node hierarchy instead of `NodeService` endpoints. Node toggles and checkboxes get explicit names through the Tree/TreeTable passthrough APIs, both widgets declare `aria-multiselectable`, TreeTable rows null PrimeVue's invalid `aria-checked`, and the fixed-width table container is a named keyboard-scrollable region. | Keeps the route self-contained, makes off-screen columns reachable at 320px, and avoids axe `button-name`, `label`, and `aria-allowed-attr` violations. See <https://primevue.dev/llms/components/tree.md> and <https://primevue.dev/llms/components/treetable.md>. |
 | Batch-5 panels | Toolbar, Accordion, Tabs, Panel, Fieldset, Card, Divider, and Splitter use PrimeVue 5 slots/variants and Tailwind, with no `p-button-*` or `p-toolbar-separator`. Buttons update a visible `role="status"` region; the Panel toggle gets an explicit id while Fieldset keeps PrimeVue's generated IDREF and visible "Legend" name; Menu and SplitButton null item `aria-level`; splitter gutters are named. | Replaces removed v3 classes, keeps actions observably local, avoids duplicate ids and dangling IDREFs, names focusable separators, and prevents `aria-allowed-attr` in open popups. See <https://primevue.dev/llms/components/toolbar.md>, <https://primevue.dev/llms/components/menu.md>, <https://primevue.dev/llms/components/splitbutton.md>, and <https://primevue.dev/llms/components/splitter.md>. |
+| Batch-6 auth pages | The three auth routes nest under `AppLayout` instead of reproducing upstream's full-screen `AppConfig simple` shell; missing `/demo/images/**` SVGs become `aria-hidden` PrimeIcons; copy fixes "permisions"/"Occured"; the login form has local validation, an id-linked `role="alert"` per field, an in-`<main>` `role="status"` result, `autocomplete` through Password `inputProps`, keyboard-accessible show/hide buttons that restore focus after the slot swaps, `tabindex="-1"` headings that accept the SPA route focus hook, AA-safe severity colors applied to the `asChild` RouterLink, and no store, guard, redirect, or submission. | Preserves the skip link, `<main>`, route focus management, and dark-mode toggle on every route; keeps the starter self-contained, WCAG 2.5.8-compliant, and free of an accidental auth flow in V1. See <https://primevue.dev/llms/components/button.md> and <https://primevue.dev/llms/components/password.md>. |
 | Popup landmarks | AutoComplete, DatePicker, Select, and TreeSelect overlays use `append-to="#main-content"`. | Their default `appendTo="body"` places visible content outside every landmark, which axe reports as `region`. Keeping popups in `<main>` also preserves screen-reader landmark navigation. See <https://primevue.dev/llms/components/select.md>. |
 | TreeSelect node toggles | `pcTree.nodeToggleButton` supplies `Expand <label>` / `Collapse <label>` names through the Tree passthrough API. | PrimeVue renders icon-only toggle buttons with no accessible name; axe reports `button-name` when the panel opens. See <https://primevue.dev/llms/components/treeselect.md> and <https://primevue.dev/llms/components/tree.md>. |
 | Input focus/contrast | The global focus rule now also covers `[role="listbox"]` and `[role="tree"]`. Light-mode addons, placeholders, and unselected toggle labels use `slate-700`; the InputGroup Search button uses `emerald-700`. | PrimeVue programmatically focuses list/tree containers with `tabindex="-1"`, and Aura's muted tokens fall below 4.5:1 on light surfaces. |
@@ -116,4 +118,5 @@ reference router nests four paths under one unnamed parent record.
 | T11 batch 3 | `/uikit/floatlabel`, `/uikit/button` | `FloatLabel.vue`, `Button.vue`, `routes-demo-d.js`, `routes.js`, `app.css`, `router.test.js` | `node --test` (RED → GREEN), `npm run lint`, `npm run build`, `npm test`, browser, static + dynamic axe/pa11y, keyboard, focus visibility, SplitButton Escape, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, and forced colors remain manual/untested |
 | T11 batch 4 | `/uikit/input`, `/uikit/invalidstate` | `Input.vue`, `InvalidState.vue`, `routes-demo-e.js`, `routes.js`, `app.css`, `router.test.js` | `node --test` (RED → GREEN), `npm run lint`, `npm run build`, `make npm-test`, browser, static + dynamic axe/pa11y (filled, tag entry, selected AutoComplete chip, and open overlays), keyboard/ARIA checks including direct error linkage and independent fields, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
 | T11 batch 5 | `/uikit/tree`, `/uikit/panel` | `AppMenu.vue`, `Tree.vue`, `Panels.vue`, `routes-demo-f.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `make npm-lint npm-build npm-test`, browser, static + dynamic axe/pa11y (expanded/selected tree nodes, toggled panels, and both open menus), targeted runtime assertions for sidebar reachability, multi-select semantics, Fieldset IDREF/name, splitter gutter names, and keyboard scrolling of the TreeTable region, keyboard/ARIA checks including Tree/TreeTable selection, Tab activation, Panel toggle, and SplitButton Escape focus, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
+| T11 batch 6 | `/auth/login`, `/auth/access`, `/auth/error` | `Login.vue`, `Access.vue`, `Error.vue`, `routes-demo-g.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `make npm-lint npm-build npm-test`, browser, static + dynamic axe/pa11y in light and dark themes (invalid/valid login, revealed password, both dashboard links), targeted runtime assertions for id-linked errors, `role="status"` text, keyboard toggle focus retention, link navigation, and SPA router push/forward focus landing on each `h1[tabindex="-1"]`, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
 | Later | Remaining rows above | ≤5 files per batch | Same gates, repeated per batch |
