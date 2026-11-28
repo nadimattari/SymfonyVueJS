@@ -46,6 +46,12 @@ flowchart TD
 
 Symfony renders the SPA shell. Caddy serves extensionless client routes through that shell while leaving API, asset, and Mercure paths untouched. The PrimeVue license key is read only from the environment and injected through Twig into `window.PRIMEUI_LICENSE_KEY`; it is never committed.
 
+### PrimeUI license key
+
+Set `PRIMEUI_LICENSE_KEY` in git-ignored `.env.local` where the source tree is mounted (`dev`/`uat`), or inject it into the container environment from your secret store in `prod`. Leave it unset in committed `.env*` files: Docker Compose passes those files into containers as real environment variables, which would otherwise override `.env.local` and mask the key. Symfony falls back to an empty string when the variable is absent, so an unconfigured app still boots and shows the expected license notice.
+
+PrimeUI licenses are per developer, not per project: one licensed developer may build unlimited applications with the same key. Community keys renew annually; never publish or distribute the key for others to use. Sources: [Community License](https://primeui.dev/licenses/community), [Commercial License](https://primeui.dev/licenses/commercial), [PrimeVue configuration](https://primevue.org/configuration/#license).
+
 ## Environments
 
 | Environment | Target             | Transport / port                                                                |
