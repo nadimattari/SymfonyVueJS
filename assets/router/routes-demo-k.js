@@ -23,5 +23,17 @@ export function createDemoKRoutes() {
             meta: { title: "Misc" },
             component: () => import("../views/uikit/Misc.vue"),
         },
+        {
+            path: "blocks",
+            name: "blocks",
+            meta: { title: "Blocks" },
+            component: () => import("../views/utilities/Blocks.vue"),
+        },
+        {
+            path: "utilities/icons",
+            name: "icons",
+            meta: { title: "Icons" },
+            component: () => import("../views/utilities/Icons.vue"),
+        },
     ];
 }

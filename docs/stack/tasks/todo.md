@@ -919,7 +919,7 @@ exist.
 
 **Verification:**
 - [x] `make npm-lint npm-build` passes with no package manifest change. The full `make npm-test`
-      suite is expected to fail only on the two pending batch K cases until B12 (63 pass / 2
+      suite is expected to fail only on the two pending batch K cases until B12 (68 pass / 2
       fail).
 - [x] Browser smoke of `/uikit/charts` and `/uikit/misc` renders with zero console errors; the
       chart exposes its SVG title/description and four table rows, and the Misc tag selection
@@ -943,16 +943,23 @@ exist.
 **Description:** Complete batch K with local Blocks and Icons demos.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-k.js` defines lazy `blocks` and `icons` records with titles Blocks and Icons.
-- [ ] `Blocks.vue` provides a local BlockViewer-style demo and `Icons.vue` uses a local icon
-      fixture with search; no upstream code snippets, images, or network data.
-- [ ] `AppMenu.vue` links `/blocks` and `/utilities/icons`; the focused batch K test is fully
+- [x] `routes-demo-k.js` defines lazy `blocks` and `icons` records with titles Blocks and Icons.
+- [x] `Blocks.vue` provides three local BlockViewer-style fixtures with starter snippets;
+      `Icons.vue` uses 38 locally declared PrimeIcons classes with a search filter. No upstream
+      snippets, images, or network data are used.
+- [x] `AppMenu.vue` links `/blocks` and `/utilities/icons`; the focused batch K test is fully
       GREEN.
 
 **Verification:**
-- [ ] Focused batch K test transitions GREEN.
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] Browser smoke of both routes renders with zero console errors.
+- [x] Focused batch K test transitions GREEN: five cases pass including the catch-all check.
+- [x] `make npm-lint npm-test npm-build` passes: 70 JS tests, ESLint clean, Vite build clean; no
+      package manifest change.
+- [x] Browser smoke of both routes renders with zero console errors. Block selection updates the
+      in-main snippet status; icon search narrows 38 local fixtures to the two `pi-arrow-*`
+      icons and selection updates `aria-pressed`.
+
+**Source check:** every icon class in `Icons.vue` was checked against installed
+`primeicons@8.0.2`; Blocks snippets are starter-authored rather than copied upstream.
 
 **Dependencies:** V1.1-B11
 
@@ -966,7 +973,9 @@ exist.
 
 ---
 
-**Checkpoint V1.1-B batch K:** four routes reachable from the menu; no runtime dependency added.
+**Checkpoint V1.1-B batch K:** four routes reachable from the menu; focused guard and full suite
+GREEN (70 JS tests); overlay guard green; browser sweep has zero console errors; no runtime
+dependency added.
 
 ---
 

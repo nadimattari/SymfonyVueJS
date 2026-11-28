@@ -30,6 +30,8 @@ const groups = [
             { label: "Menu", icon: "pi pi-fw pi-bars", to: "/uikit/menu" },
             { label: "Charts", icon: "pi pi-fw pi-chart-bar", to: "/uikit/charts" },
             { label: "Misc", icon: "pi pi-fw pi-th-large", to: "/uikit/misc" },
+            { label: "Blocks", icon: "pi pi-fw pi-box", to: "/blocks" },
+            { label: "Icons", icon: "pi pi-fw pi-star", to: "/utilities/icons" },
         ],
     },
     {
