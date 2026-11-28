@@ -4,10 +4,25 @@ declare(strict_types=1);
 
 namespace App\Tests\Web;
 
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\Tools\SchemaTool;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
 final class SpaShellTest extends WebTestCase
 {
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $client = static::createClient();
+        $entityManager = $client->getContainer()->get(EntityManagerInterface::class);
+        $schemaTool = new SchemaTool($entityManager);
+        $metadata = $entityManager->getMetadataFactory()->getAllMetadata();
+        $schemaTool->dropSchema($metadata);
+        $schemaTool->createSchema($metadata);
+        static::ensureKernelShutdown();
+    }
+
     public function testShellRendersRepriseTagsAndEmptyLicenseKeyWithNonce(): void
     {
         $client = static::createClient();
