@@ -751,17 +751,20 @@ portal exception is documented in B4 and carried into B16 closure.
 their records exist.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/routes-demo-j.test.js` asserts `/uikit/media` and `/uikit/menu` resolve to
-      `media` and `menu` with two matched records under `AppLayout`.
-- [ ] It asserts `/uikit/menu`, `/uikit/menu/seat`, `/uikit/menu/payment`, and
+- [x] `tests/frontend/routes-demo-j.test.js` asserts `/uikit/media` resolves to `media` with two
+      matched records under `AppLayout`.
+- [x] It asserts `/uikit/menu`, `/uikit/menu/seat`, `/uikit/menu/payment`, and
       `/uikit/menu/confirmation` resolve to `menu-personal`, `menu-seat`, `menu-payment`, and
-      `menu-confirmation` with the approved titles and three matched records.
-- [ ] The guard is RED for all six paths; unknown paths still resolve to `not-found`.
+      `menu-confirmation` with the approved titles and three matched records. The named `menu`
+      parent is checked at `matched[1]`; the exact `/uikit/menu` path resolves to its default
+      child, matching the approved spec.
+- [x] The guard is RED for the five in-scope paths; unknown paths still resolve to `not-found`.
 
 **Verification:**
-- [ ] Focused test fails:
+- [x] Focused test fails with all five in-scope paths resolving to `not-found` while the
+      catch-all case passes:
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-j.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** V1.1-B5
 
