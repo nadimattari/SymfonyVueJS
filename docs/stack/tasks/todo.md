@@ -163,21 +163,21 @@ Implementation plan: [`plan.md`](plan.md)
 - `node:test` covers success and failure paths.
 
 **Verification:**
-- `npm run test:js` inside `sf-node`
-- `npm run lint` inside `sf-node`
+- `make npm-test`
+- `make npm-lint`
 
 **Dependencies:** T5
 
-**Files:** `assets/service/api.js`, `assets/types/contracts.js`, `tests/frontend/api.test.js`, `docs/stack/contracts.md`
+**Files:** `assets/service/api.js`, `assets/types/contracts.js`, `tests/frontend/api.test.js`, `docs/stack/contracts.md`, `package.json`, `package-lock.json`, `eslint.config.js`
 
 **Scope:** S
 
 ---
 
 **Checkpoint B — API slice**
-- [ ] `/api/demos` works through the JS client.
-- [ ] PHPUnit and `node:test` pass.
-- [ ] OpenAPI is available and no hand-written schema duplicates it.
+- [x] `/api/demos` works through the JS client.
+- [x] PHPUnit and `node:test` pass.
+- [x] OpenAPI is available and no hand-written schema duplicates it.
 
 ## Phase 3 — Web
 
