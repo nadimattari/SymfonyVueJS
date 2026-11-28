@@ -251,6 +251,7 @@ function searchCountry(event) {
                     <InputTags
                         v-model="fields.tags"
                         input-id="input-tags"
+                        append-to="#overlay-target"
                         aria-labelledby="input-tags-label"
                         :pt="{ root: { role: 'group', 'aria-orientation': null } }"
                         placeholder="Add a tag"

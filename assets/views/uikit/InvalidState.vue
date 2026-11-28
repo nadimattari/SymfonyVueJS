@@ -124,6 +124,7 @@ function sanitizeNumberValue(event) {
                         <InputTags
                             v-model="fields.tags"
                             input-id="iv-tags"
+                            append-to="#overlay-target"
                             :pt="{
                                 root: {
                                     role: 'group',
@@ -157,6 +158,7 @@ function sanitizeNumberValue(event) {
                         <Password
                             v-model="fields.password"
                             input-id="iv-password"
+                            append-to="#overlay-target"
                             :feedback="false"
                             :input-props="{
                                 'aria-expanded': null,

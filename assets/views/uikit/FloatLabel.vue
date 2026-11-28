@@ -95,6 +95,7 @@ function sanitizeNumberValue(event) {
                         <AutoComplete
                             v-model="fields.country"
                             input-id="fl-autocomplete"
+                            append-to="#overlay-target"
                             :suggestions="filteredCountries"
                             option-label="name"
                             placeholder="Search"
@@ -106,7 +107,7 @@ function sanitizeNumberValue(event) {
                 </div>
                 <div class="col-span-12 md:col-span-4">
                     <FloatLabel>
-                        <DatePicker v-model="fields.date" input-id="fl-calendar" :pt="datePickerPt" show-icon fluid />
+                        <DatePicker v-model="fields.date" input-id="fl-calendar" :pt="datePickerPt" show-icon append-to="#overlay-target" fluid />
                         <label for="fl-calendar">DatePicker</label>
                     </FloatLabel>
                 </div>
@@ -115,6 +116,7 @@ function sanitizeNumberValue(event) {
                         <InputTags
                             v-model="fields.tags"
                             input-id="fl-tags"
+                            append-to="#overlay-target"
                             aria-labelledby="fl-tags-label"
                             :pt="{ root: { role: 'group', 'aria-orientation': null } }"
                             placeholder="Add a tag"
@@ -179,6 +181,7 @@ function sanitizeNumberValue(event) {
                         <Select
                             v-model="fields.city"
                             input-id="fl-select"
+                            append-to="#overlay-target"
                             :options="cities"
                             option-label="name"
                             placeholder="Select One"
@@ -193,6 +196,7 @@ function sanitizeNumberValue(event) {
                         <Select
                             v-model="fields.selectedCities"
                             input-id="fl-multiselect"
+                            append-to="#overlay-target"
                             :options="cities"
                             option-label="name"
                             multiple

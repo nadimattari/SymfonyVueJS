@@ -167,6 +167,7 @@ function submitDemo() {
                         <Select
                             id="state"
                             v-model="selectedState"
+                            append-to="#overlay-target"
                             :options="stateOptions"
                             option-label="name"
                             placeholder="Select One"

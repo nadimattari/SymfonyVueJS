@@ -87,6 +87,7 @@ async function togglePassword(callback) {
                     <Password
                         v-model="password"
                         input-id="login-password"
+                        append-to="#overlay-target"
                         placeholder="Password"
                         :feedback="false"
                         toggle-mask
