@@ -7,8 +7,9 @@ import { createAppRoutes } from "../../assets/router/routes.js";
 
 const components = {
     AppLayout: { template: "<div>layout</div>" },
-    HomeView: { template: "<div>home</div>" },
-    NotFoundView: { template: "<div>not found</div>" },
+    Dashboard: { template: "<h1>dashboard</h1>" },
+    CrudDemo: { template: "<h1>crud</h1>" },
+    NotFoundView: { template: "<h1>not found</h1>" },
 };
 
 function routerForTests() {
@@ -19,14 +20,14 @@ function routerForTests() {
 }
 
 describe("application routes", () => {
-    it("renders the home view inside the Sakai layout", () => {
+    it("renders the dashboard inside the Sakai layout", () => {
         const route = routerForTests().resolve("/");
 
-        assert.equal(route.name, "home");
-        assert.equal(route.meta.title, "Sakai shell ready");
+        assert.equal(route.name, "dashboard");
+        assert.equal(route.meta.title, "Dashboard");
         assert.equal(route.matched.length, 2);
         assert.equal(route.matched[0].components.default, components.AppLayout);
-        assert.equal(route.matched[1].components.default, components.HomeView);
+        assert.equal(route.matched[1].components.default, components.Dashboard);
     });
 
     it("renders unknown paths inside the same Sakai layout", () => {

@@ -1,17 +1,19 @@
+import { createDemoARoutes } from "./routes-demo-a.js";
+
 /**
  * Builds the route table with injected components so it can be tested without
  * loading single-file components in Node.
  *
- * @param {{ AppLayout: object, HomeView: object, NotFoundView: object }} components
+ * @param {{ AppLayout: object, Dashboard: object | (() => Promise<{ default: object }>), CrudDemo: object | (() => Promise<{ default: object }>), NotFoundView: object | (() => Promise<{ default: object }>) }} components
  * @returns {import("vue-router").RouteRecordRaw[]}
  */
-export function createAppRoutes({ AppLayout, HomeView, NotFoundView }) {
+export function createAppRoutes({ AppLayout, Dashboard, CrudDemo, NotFoundView }) {
     return [
         {
             path: "/",
             component: AppLayout,
             children: [
-                { path: "", name: "home", meta: { title: "Sakai shell ready" }, component: HomeView },
+                ...createDemoARoutes({ Dashboard, CrudDemo }),
                 { path: ":pathMatch(.*)*", name: "not-found", meta: { title: "Page not found" }, component: NotFoundView },
             ],
         },
