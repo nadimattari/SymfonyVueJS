@@ -594,17 +594,20 @@ Source spec: [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-par
 Toast and Confirmation services before the source is edited.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/primevue-services.test.js` asserts that `assets/app.js` imports
+- [x] `tests/frontend/primevue-services.test.js` asserts that `assets/app.js` imports
       `ToastService` from `primevue/toastservice` and `ConfirmationService` from
       `primevue/confirmationservice` and calls `app.use(...)` for both.
-- [ ] The focused test is RED against the current `app.js` for the expected missing service
+- [x] The focused test is RED against the current `app.js` for the expected missing service
       wiring.
-- [ ] The guard uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
+- [x] The guard uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
 
 **Verification:**
-- [ ] Focused test fails: `make dev-up` then
+- [x] Focused test fails: `make dev-up` then
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/primevue-services.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
+
+**Source check:** installed `primevue@5.0.5` ships both `primevue/toastservice` and
+`primevue/confirmationservice`; official PrimeVue docs require each service as an app plugin.
 
 **Dependencies:** V1.1-A4 (module order; no code dependency)
 
