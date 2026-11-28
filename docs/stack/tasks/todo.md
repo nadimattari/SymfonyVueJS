@@ -336,12 +336,12 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 **Description:** Add PHPStan level 6, PHP-CS-Fixer/ECS, and composer validation.
 
 **Acceptance criteria:**
-- `phpstan.neon` configured at level 6.
-- Formatter config committed.
-- `make dev-test` runs PHPUnit, PHPStan, formatter check, and `composer validate`.
+- [x] `phpstan.neon` configured at level 6.
+- [x] Formatter config committed.
+- [x] `make dev-test` runs PHPUnit, PHPStan, formatter check, and `composer validate`.
 
 **Verification:**
-- `make dev-test` passes with no suppressed errors.
+- [x] `make dev-test` passes with no suppressed errors.
 
 **Dependencies:** T4
 

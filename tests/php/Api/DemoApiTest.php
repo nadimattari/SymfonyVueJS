@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Tests\Api;
 
 use ApiPlatform\Test\ApiTestCase;
-use DataFixtures\DemoFixtures;
 use App\Entity\Demo;
+use DataFixtures\DemoFixtures;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Tools\SchemaTool;
 

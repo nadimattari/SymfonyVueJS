@@ -39,9 +39,12 @@ dev-up: ## Starts the development stack in detached mode
 dev-down: ## Stops the development stack
 	@$(DEV_COMP) down --remove-orphans
 
-dev-test: ## Runs PHPUnit in sf-php
+dev-test: ## Runs PHPUnit, PHPStan, formatter check, and Composer validation in sf-php
 	@$(DEV_COMP) exec -T sf-php php bin/console doctrine:database:create --env=test --if-not-exists
 	@$(DEV_COMP) exec -e APP_ENV=test -T sf-php vendor/bin/phpunit
+	@$(COMPOSER) validate --strict
+	@$(PHP) vendor/bin/phpstan analyse --no-progress
+	@$(PHP) vendor/bin/php-cs-fixer fix --dry-run --diff
 
 dev-sh: ## Connects to the development FrankenPHP container
 	@$(DEV_COMP) exec sf-php sh

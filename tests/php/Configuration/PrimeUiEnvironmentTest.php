@@ -33,12 +33,12 @@ final class PrimeUiEnvironmentTest extends TestCase
         $nonPlaceholderAssignments = [];
 
         foreach ($lines as $index => $line) {
-            if (preg_match('/^\s*(?:export\s+)?PRIMEUI_LICENSE_KEY\s*=/', $line) === 1) {
+            if (1 === preg_match('/^\s*(?:export\s+)?PRIMEUI_LICENSE_KEY\s*=/', $line)) {
                 $activeAssignments[] = $index + 1;
                 continue;
             }
 
-            if (preg_match('/^\s*#\s*PRIMEUI_LICENSE_KEY\s*=\s*(.*)$/', $line, $matches) !== 1) {
+            if (1 !== preg_match('/^\s*#\s*PRIMEUI_LICENSE_KEY\s*=\s*(.*)$/', $line, $matches)) {
                 continue;
             }
 
