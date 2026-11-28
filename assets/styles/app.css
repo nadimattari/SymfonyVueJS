@@ -19,6 +19,24 @@ body {
     outline-color: var(--color-emerald-400) !important;
 }
 
+/* PrimeVue's overlay click bus can keep a stale listener during the 0.3s enter/leave
+   animation, which calls `closest()` on a cleared internal overlay reference. Removing
+   the animation makes the overlay lifecycle synchronous for these dialogs. */
+.p-datatable-filter-overlay {
+    animation: none !important;
+}
+
+/* DataTable filter dialogs are portalled to BODY, so the #main-content rule above does not reach them. */
+.p-datatable-filter-overlay :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-emerald-700) !important;
+    outline-offset: 2px !important;
+    transition-property: none !important;
+}
+
+.p-dark .p-datatable-filter-overlay :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: var(--color-emerald-400) !important;
+}
+
 /* Aura's floated-label tokens fall below 4.5:1 on light surfaces. */
 .p-floatlabel > label {
     color: var(--color-emerald-800) !important;

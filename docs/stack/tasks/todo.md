@@ -310,6 +310,18 @@ Plan: `docs/stack/plan/t11-batch6-auth.md`
 
 **Checkpoint:** `make npm-lint npm-build npm-test`, axe/pa11y, keyboard/focus, 320/768/1024/1440 viewports, zero console errors.
 
+#### T11 batch 7 — Table and List demos
+
+Plan: `docs/stack/plan/t11-batch7-table-list.md`
+
+- [x] RED route tests for `/uikit/table` and `/uikit/list`.
+- [x] Lazy records in `routes-demo-h.js`, wired before the catch-all.
+- [x] `Table.vue` with global/column filters, sorting, selection, and expansion backed by inline fixtures.
+- [x] `List.vue` with DataView list/grid layouts, sorting, pagination, and local cart feedback.
+- [x] Inventory/ledger updated; gates, reviews, and one batch commit complete.
+
+**Checkpoint:** `make npm-lint npm-build npm-test`, axe/pa11y (including open filter menus), keyboard/focus, 320/768/1024/1440 viewports, zero console errors.
+
 ---
 
 **Checkpoint C — Web**
