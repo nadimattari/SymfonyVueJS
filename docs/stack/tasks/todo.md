@@ -219,12 +219,19 @@ Implementation plan: [`plan.md`](plan.md)
 - All files use JavaScript only.
 
 **Verification:**
-- `npm run build`
-- Open `/` and a client-side route; no console errors.
+- `make npm-build`
+- `make npm-lint`
+- `make npm-test`
+- `make dev-test`
+- Open `/` and a client-side route in the browser; no console errors.
+- Empty key shows PrimeUI's license banner; no key value is committed.
+- Link text meets WCAG AA contrast; route changes update the document title, announce through a polite live region, and move focus into the new view.
+
+**CSP note:** PrimeVue's license banner and overlays set inline `style` attributes. The SPA response adds `style-src-attr 'unsafe-inline'` while `style-src` still requires the per-request nonce for style elements. Revisit this relaxation before adding origins or user-controlled styles in later tasks.
 
 **Dependencies:** T7
 
-**Files:** `assets/App.vue`, `assets/router/index.js`, `assets/styles/app.css`, `assets/styles/tailwind.css`, `postcss.config.cjs`
+**Files:** `package.json`, `package-lock.json`, `eslint.config.js`, `vite.config.js`, `postcss.config.cjs`, `assets/app.js`, `assets/App.vue`, `assets/layout/AppLayout.vue`, `assets/views/HomeView.vue`, `assets/views/NotFoundView.vue`, `assets/router/index.js`, `assets/router/routes.js`, `assets/router/accessibility.js`, `assets/styles/app.css`, `assets/styles/tailwind.css`, `src/Controller/SpaController.php`, `templates/base.html.twig`, `tests/frontend/router.test.js`, `tests/frontend/router-accessibility.test.js`, `tests/php/Web/SpaShellTest.php`
 
 **Scope:** M
 

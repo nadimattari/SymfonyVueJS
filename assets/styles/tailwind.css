@@ -1,0 +1,12 @@
+/* PrimeVue 5 + Tailwind CSS 4 integration: https://primevue.org/tailwind/ */
+@import "tailwindcss";
+@import "tailwindcss-primeui";
+@import "primeicons/primeicons.css";
+
+/* Tailwind theme variables: https://tailwindcss.com/docs/theme */
+@theme {
+    --color-link: #047857;
+    --color-link-hover: #065f46;
+}
+
+@custom-variant dark (&:where(.p-dark, .p-dark *));

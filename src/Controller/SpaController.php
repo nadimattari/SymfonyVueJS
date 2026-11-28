@@ -20,8 +20,10 @@ final class SpaController extends AbstractController
             'csp_nonce' => $nonce,
         ]);
 
+        // PrimeVue's license banner and overlays use inline style attributes. CSP3's
+        // style-src-attr permits only those attributes; style elements still need the nonce.
         $policy = sprintf(
-            "default-src 'self'; script-src 'self' 'nonce-%s'; style-src 'self' 'nonce-%s'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'",
+            "default-src 'self'; script-src 'self' 'nonce-%s'; style-src 'self' 'nonce-%s'; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'",
             $nonce,
             $nonce,
         );

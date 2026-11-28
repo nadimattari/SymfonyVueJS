@@ -25,10 +25,12 @@ final class SpaShellTest extends WebTestCase
         $matched = preg_match('/<script nonce="([^"]+)">window\.PRIMEUI_LICENSE_KEY/', $html, $matches);
         self::assertSame(1, $matched, 'The license-key script must carry a nonce.');
         $nonce = $matches[1];
+        self::assertStringContainsString('window.PRIMEVUE_CSP_NONCE = "'.$nonce.'";', $html);
 
         $csp = $client->getResponse()->headers->get('Content-Security-Policy');
         self::assertIsString($csp);
         self::assertStringContainsString("'nonce-{$nonce}'", $csp);
+        self::assertStringContainsString("style-src-attr 'unsafe-inline'", $csp);
         self::assertGreaterThanOrEqual(
             3,
             substr_count($html, 'nonce="'.$nonce.'"'),
