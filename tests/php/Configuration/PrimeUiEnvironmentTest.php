@@ -14,6 +14,16 @@ final class PrimeUiEnvironmentTest extends TestCase
         self::assertGreaterThanOrEqual(4, iterator_count(self::committedEnvironmentFiles()));
     }
 
+    public function testCommittedEnvironmentFilesDoNotUseRecipeFences(): void
+    {
+        foreach (self::committedEnvironmentFiles() as [$file]) {
+            $contents = self::readProjectFile($file);
+
+            self::assertStringNotContainsString('###>', $contents, sprintf('%s must not use Flex recipe fences.', $file));
+            self::assertStringNotContainsString('###<', $contents, sprintf('%s must not use Flex recipe fences.', $file));
+        }
+    }
+
     #[DataProvider('committedEnvironmentFiles')]
     public function testCommittedEnvironmentFilesDoNotDefineTheLicenseKey(string $file): void
     {
@@ -47,11 +57,10 @@ final class PrimeUiEnvironmentTest extends TestCase
     {
         $contents = self::readProjectFile($file);
 
-        self::assertStringContainsString('###> primeui ###', $contents);
+        self::assertStringContainsString('# PrimeUI license key', $contents);
         self::assertStringContainsString('# Set the real PrimeUI license key in .env.local or as an environment variable.', $contents);
         self::assertStringContainsString('# Never commit the key itself.', $contents);
         self::assertStringContainsString('# PRIMEUI_LICENSE_KEY=<your-key>', $contents);
-        self::assertStringContainsString('###< primeui ###', $contents);
     }
 
     public function testComposeFilesDoNotInjectTheLicenseKey(): void
