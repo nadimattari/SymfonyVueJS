@@ -711,16 +711,22 @@ route record exists.
 **Description:** Complete batch I with the File demo and its menu link.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-i.js` defines the lazy `file` record with title File.
-- [ ] `File.vue` uses local fixtures and `useToast` for status feedback; overlay-capable
-      components use a stable `append-to` target.
-- [ ] `AppMenu.vue` links `/uikit/file`.
+- [x] `routes-demo-i.js` defines the lazy `file` record with title File.
+- [x] `File.vue` uses a `customUpload` FileUpload with local file metadata and `useToast` for
+      feedback; no request is made and no file is stored. No overlay-capable component is used,
+      and the PrimeVue 5 `<Toast />` exception from B4 remains recorded for B16 docs.
+- [x] `AppMenu.vue` links `/uikit/file`.
 
 **Verification:**
-- [ ] Focused batch I test transitions fully GREEN.
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] Browser smoke of `/uikit/overlay`, `/uikit/message`, and `/uikit/file` renders with zero
-      console errors.
+- [x] Focused batch I test transitions fully GREEN: four cases pass including the unchanged
+      catch-all check.
+- [x] `make npm-lint npm-test npm-build` passes: 59 JS tests, ESLint clean, Vite build clean.
+- [x] Browser smoke of `/uikit/overlay`, `/uikit/message`, and `/uikit/file` renders with the
+      expected headings and zero console errors. On `/uikit/file`, selecting a local fixture
+      updates the in-main status and a clear action resets it.
+
+**Source check:** official PrimeVue FileUpload docs confirm `customUpload`, `auto`, and the
+`uploader` event for a local-only demo; installed `primevue@5.0.5` exposes the same props.
 
 **Dependencies:** V1.1-B4
 
@@ -733,8 +739,9 @@ route record exists.
 
 ---
 
-**Checkpoint V1.1-B batch I:** three routes render from menu links; batch guard GREEN; overlay
-guard green.
+**Checkpoint V1.1-B batch I:** three routes render from menu links; batch guard GREEN (59 JS
+tests); overlay guard green; browser sweep records zero console errors. The PrimeVue 5 Toast
+portal exception is documented in B4 and carried into B16 closure.
 
 ---
 

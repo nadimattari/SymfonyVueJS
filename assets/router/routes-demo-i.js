@@ -23,5 +23,11 @@ export function createDemoIRoutes() {
             meta: { title: "Message" },
             component: () => import("../views/uikit/Messages.vue"),
         },
+        {
+            path: "uikit/file",
+            name: "file",
+            meta: { title: "File" },
+            component: () => import("../views/uikit/File.vue"),
+        },
     ];
 }
