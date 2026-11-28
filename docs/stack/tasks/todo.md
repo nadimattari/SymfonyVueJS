@@ -624,13 +624,13 @@ Toast and Confirmation services before the source is edited.
 the installed PrimeVue 5 package.
 
 **Acceptance criteria:**
-- [ ] `assets/app.js` imports and installs `ToastService` and `ConfirmationService`.
-- [ ] No package manifest, lockfile, CI workflow, or environment file changes.
-- [ ] No PrimeUI license key is read, printed, staged, or committed.
+- [x] `assets/app.js` imports and installs `ToastService` and `ConfirmationService`.
+- [x] No package manifest, lockfile, CI workflow, or environment file changes.
+- [x] No PrimeUI license key is read, printed, staged, or committed.
 
 **Verification:**
-- [ ] Focused service test transitions RED → GREEN.
-- [ ] `make npm-lint npm-test npm-build` passes.
+- [x] Focused service test transitions RED → GREEN.
+- [x] `make npm-lint npm-test npm-build` passes: 55 JS tests, ESLint clean, Vite build clean.
 
 **Dependencies:** V1.1-B1
 
@@ -641,7 +641,8 @@ the installed PrimeVue 5 package.
 
 ---
 
-**Checkpoint V1.1-B foundation:** service guard RED → GREEN; no dependency change.
+**Checkpoint V1.1-B foundation:** service guard RED → GREEN; 55 JS tests green; no dependency
+change.
 
 ---
 

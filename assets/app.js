@@ -1,5 +1,7 @@
 import Aura from "@primeuix/themes/aura";
+import ConfirmationService from "primevue/confirmationservice";
 import PrimeVue from "primevue/config";
+import ToastService from "primevue/toastservice";
 import { createApp } from "vue";
 
 import App from "./App.vue";
@@ -21,5 +23,8 @@ app.use(PrimeVue, {
         },
     },
 });
+
+app.use(ConfirmationService);
+app.use(ToastService);
 
 app.mount("#app");
