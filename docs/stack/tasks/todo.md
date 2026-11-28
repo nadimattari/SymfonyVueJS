@@ -420,13 +420,13 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 **Description:** Commit the approved planning artifacts under the project docs layout.
 
 **Acceptance criteria:**
-- `SPEC-v1.md` and `capability-map.md` live in `docs/stack/plan/`.
-- `PLAN-v1.md` and `TODO-v1.md` live in `docs/stack/tasks/`.
-- Task status checkboxes match actual progress; no stale unchecked items.
+- [x] `SPEC-v1.md` and `capability-map.md` live in `docs/stack/plan/`.
+- [x] The plan and authoritative task tracker live in `docs/stack/tasks/plan.md` and `docs/stack/tasks/todo.md`.
+- [x] Task status checkboxes match actual progress; no stale unchecked items.
 
 **Verification:**
-- All four files render on GitHub with no broken relative links.
-- Task checkboxes match the final state at Checkpoint D.
+- [x] All four files render on GitHub with no broken relative links.
+- [x] Task checkboxes match the final state at Checkpoint D; only the Checkpoint D gate remains open until final verification.
 
 **Dependencies:** None (write during implementation; update status as work completes)
 

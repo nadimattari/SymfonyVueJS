@@ -43,7 +43,7 @@ The key is never committed.
 
 ## Task index
 
-Detailed tasks and acceptance criteria are in `TODO-v1.md`.
+Detailed tasks and acceptance criteria are in [`todo.md`](todo.md), the authoritative task tracker.
 
 ### Phase 1 — Foundation
 
