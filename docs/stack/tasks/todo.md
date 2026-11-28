@@ -454,7 +454,7 @@ Resolved before sign-off:
 
 Deferred, with reasons:
 - A committed browser/E2E runtime regression suite (Playwright/Vitest) is not added: `SPEC-v1.md` explicitly defers browser/E2E testing and adding a runner would change V1 dependencies. The popup-open → navigation reproduction was run locally and is recorded above; the committed guard is static.
-- Static asset `Cache-Control` headers are not added: the finding is pre-existing, not introduced by these commits, and is not a release blocker.
+- Static asset `Cache-Control` headers were deferred in V1 because the finding was pre-existing and not a release blocker; V1.1-A now adds them.
 - Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion checks remain manual and untested. Automated axe/pa11y cleanliness is not WCAG 2.2 AA conformance.
 
 ---
@@ -552,15 +552,15 @@ quality gates.
 without rewriting the V1 spec.
 
 **Acceptance criteria:**
-- [ ] Runtime docs describe the hashed-asset policy and the `entrypoints.json` exception.
-- [ ] CI docs state that the static guard runs through `make npm-test`, with no workflow
+- [x] Runtime docs describe the hashed-asset policy and the `entrypoints.json` exception.
+- [x] CI docs state that the static guard runs through `make npm-test`, with no workflow
       change.
-- [ ] The V1.1-A tasks and checkpoint are closed in this tracker.
+- [x] The V1.1-A tasks and checkpoint are closed in this tracker.
 
 **Verification:**
-- [ ] Internal links in changed docs resolve.
-- [ ] `make help` still matches the README command table.
-- [ ] `git status` is clean after the scoped commit.
+- [x] Internal links in changed docs resolve.
+- [x] `make help` still matches the README command table.
+- [x] `git status` is clean after the scoped commit.
 
 **Dependencies:** V1.1-A3
 
@@ -575,8 +575,8 @@ without rewriting the V1 spec.
 
 ## Checkpoint V1.1-A — Static asset cache headers complete
 
-- [ ] Focused static test proven RED → GREEN.
-- [ ] Dev/UAT/prod compose configs validate.
-- [ ] Runtime headers, full gates, and zero-console-error sweep pass.
-- [ ] Docs and tracker match implementation.
+- [x] Focused static test proven RED → GREEN.
+- [x] Dev/UAT/prod compose configs validate.
+- [x] Runtime headers, full gates, and zero-console-error sweep pass.
+- [x] Docs and tracker match implementation.
 

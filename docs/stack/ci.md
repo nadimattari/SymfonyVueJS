@@ -19,7 +19,12 @@ The job installs dependencies with `composer install` and `npm ci` before starti
 | Compose validation | `make dev-config` | Compose overlays and environment file references |
 | Frontend build | `make npm-build` | Vite production build and Reprise `entrypoints.json` |
 | PHP gates | `make dev-test` | PHPUnit, strict Composer validation, PHPStan level 6, PHP-CS-Fixer dry run |
-| Frontend gates | `make npm-lint npm-test` | ESLint and `node:test` |
+| Frontend gates | `make npm-lint npm-test` | ESLint and `node:test`, including the static Caddyfile cache guard |
+
+The static cache guard reads the dev, UAT, and prod Caddyfiles from
+[`tests/frontend/static-asset-cache.test.js`](../../tests/frontend/static-asset-cache.test.js).
+It runs through `make npm-test`, so the V1.1 cache policy is covered without changing
+`.github/workflows/ci.yml` or adding dependencies.
 
 The workflow requests only `contents: read` permission and always stops the stack with `make dev-down`, including after a failed gate.
 

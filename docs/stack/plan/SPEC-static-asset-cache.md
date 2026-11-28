@@ -72,15 +72,17 @@ make dev-test
 Runtime header checks after `make dev-up` and `make npm-build`:
 
 ```bash
+asset=$(node -e 'const e=require("./public/build/entrypoints.json");const a=e.entryPoints.app;process.stdout.write((a.css[0] || a.js[0]).replace(/^build\//, ""))')
+curl -sSI "http://localhost:9180/build/$asset"
 curl -sSI http://localhost:9180/build/entrypoints.json
-curl -sSI "http://localhost:9180/build/$(node -e 'const e=require("./public/build/entrypoints.json");process.stdout.write(Object.values(e.app.css||{})[0]||Object.values(e.app.js)[0])')"
 curl -sSI http://localhost:9180/
 curl -sSI http://localhost:9180/health
 curl -sSI http://localhost:9180/api/demos
+curl -sSI http://localhost:9180/.well-known/mercure
 ```
 
-The final check in this delta uses the first hashed asset from `entrypoints.json`; the exact
-filename is build-dependent and must not be hardcoded in a test.
+The first check derives the hashed filename from `entryPoints.app` in `entrypoints.json`; the
+exact filename is build-dependent and must not be hardcoded in a test.
 
 ## Project Structure
 

@@ -3,6 +3,8 @@
 Status: approved
 Date: 2026-11-27
 Amended: 2026-11-28 — API Platform changed from `^4.2` to `^5.0`.
+Amended: 2026-11-28 — V1.1 added immutable caching for hashed `/build/*` assets and
+`no-cache` for `entrypoints.json`; see [`SPEC-static-asset-cache.md`](SPEC-static-asset-cache.md).
 Target repository: `nadimattari/SymfonyVueJS`
 
 ## Objective

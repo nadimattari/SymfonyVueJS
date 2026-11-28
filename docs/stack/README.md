@@ -8,12 +8,26 @@ This directory documents the SymfonyVueJS starter itself. Applications built fro
 - [Capability map](plan/capability-map.md)
 - [Implementation plan](tasks/plan.md)
 - [Authoritative task tracker](tasks/todo.md)
+- [V1.1 capability map](plan/capability-map-v1.1.md)
+- [Static asset cache delta spec](plan/SPEC-static-asset-cache.md)
+- [V1.1 implementation plan](tasks/plan-v1.1.md)
 
 ## Engineering guides
 
 - [API and client contracts](contracts.md)
 - [Sakai route inventory](sakai-inventory.md)
 - [Continuous integration](ci.md)
+
+## Runtime behavior
+
+Hashed Vite files under `/build/*` are served with `Cache-Control: public,
+max-age=31536000, immutable` in dev, UAT, and prod. `/build/entrypoints.json` uses
+`Cache-Control: no-cache` so the Twig shell can discover a new build immediately.
+API, Mercure, `/assets/*`, and the PHP fallback keep their V1 response behavior.
+
+The shared Caddyfile guard lives in
+[`tests/frontend/static-asset-cache.test.js`](../../tests/frontend/static-asset-cache.test.js)
+and runs through `make npm-test`.
 
 ## Decision records
 
