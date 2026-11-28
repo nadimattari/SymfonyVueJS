@@ -1,0 +1,95 @@
+# Sakai demo route inventory
+
+This is the living parity checklist for T11. It records every primary route from the
+reference Sakai router, the local route that satisfies it, and the deviations the V1
+starter keeps deliberately. Update the status column after each batch.
+
+Reference: the pinned reference commit
+[`c4896b8`](https://github.com/nadimattari/symfony-frankenphp/tree/c4896b8/assets/router)
+(`assets/router/index.ts` and `assets/views/**`). Local routes are built by
+`assets/router/routes.js` from the `routes-demo-*.js` batches. PrimeVue 5 component
+imports are verified against <https://primevue.org/vite/#verify>.
+
+## Status summary
+
+```mermaid
+flowchart LR
+    Upstream["28 primary upstream routes"] --> Covered["4 covered"]
+    Upstream --> Partial["1 partial"]
+    Upstream --> Pending["23 pending"]
+    Covered --> Batch1["T10 + T11 batch 1"]
+    Partial --> CatchAll["local catch-all"]
+    Pending --> Batches["later T11 batches"]
+```
+
+`Covered` means the path renders a local page with the same route name. Simplified
+content still counts when the route's demo purpose is preserved. `Partial` means the
+path renders but the record shape or placement differs. `Pending` means the path
+currently falls through to the local catch-all and still needs a batch.
+
+The nested `/uikit/menu/*` children are tracked separately below because the
+reference router nests four paths under one unnamed parent record.
+
+## Primary routes
+
+| # | Upstream path | Upstream name | Upstream component | Status | Local route / notes |
+|---:|---|---|---|---|---|
+| 1 | `/` | `dashboard` | `views/Dashboard.vue` | Covered | `dashboard` in `routes-demo-a.js`; simplified JS dashboard over `/api/demos`, not upstream widgets. |
+| 2 | `/uikit/formlayout` | `formlayout` | `views/uikit/FormLayout.vue` | Covered | `formlayout` in `routes-demo-b.js`; JS port with explicit PrimeVue 5 imports, no network calls. Uses the Button `contrast` severity and pinned Select colors because Aura's primary token and dark field token fail 4.5:1 in this Chrome build. |
+| 3 | `/uikit/input` | `input` | `views/uikit/Input.vue` | Pending | Needs local fixtures or inline data; clean up legacy `field-checkbox` class. |
+| 4 | `/uikit/floatlabel` | `floatlabel` | `views/uikit/FloatLabel.vue` | Pending | Needs `v-mask` replacement or explicit `Mask` directive registration; no global components in V1. |
+| 5 | `/uikit/invalidstate` | `invalidstate` | `views/uikit/InvalidState.vue` | Pending | Same `v-mask` and global-component assumptions as Float Label. |
+| 6 | `/uikit/button` | `button` | `views/uikit/Button.vue` | Pending | Remove `iconPos` and `p-button-link`; supply local logo assets or omit them. |
+| 7 | `/uikit/table` | `table` | `views/uikit/Table.vue` | Pending | Needs `FilterMatchMode` / `FilterOperator` imports, data fixtures, and local images. |
+| 8 | `/uikit/list` | `list` | `views/uikit/List.vue` | Pending | Needs product fixtures and local images. |
+| 9 | `/uikit/tree` | `tree` | `views/uikit/Tree.vue` | Pending | Needs tree-node fixtures; explicit Tree imports. |
+| 10 | `/uikit/panel` | `panel` | `views/uikit/Panels.vue` | Pending | Remove `p-button-*` and `p-toolbar-separator`; explicit PrimeVue 5 imports. |
+| 11 | `/uikit/overlay` | `overlay` | `views/uikit/Overlay.vue` | Pending | Needs local Toast/Confirmation wiring; no global services in V1. |
+| 12 | `/uikit/media` | `media` | `views/uikit/Media.vue` | Pending | Needs gallery images and PrimeVue 5 split-gallery markup. |
+| 13 | `/uikit/menu` | — | `views/uikit/Menu.vue` | Pending | Parent record; four child paths below. Needs explicit menu component imports. |
+| 14 | `/uikit/message` | `message` | `views/uikit/Messages.vue` | Pending | Needs local Toast service wiring. |
+| 15 | `/uikit/file` | `file` | `views/uikit/File.vue` | Pending | Needs local Toast service wiring. |
+| 16 | `/uikit/charts` | `charts` | `views/uikit/Chart.vue` | Pending | Needs `chart.js` and `chartjs-plugin-datalabels`, or a local no-dependency chart demo. |
+| 17 | `/uikit/misc` | `misc` | `views/uikit/Misc.vue` | Pending | Remove `badgeClass` and `p-button-warning`; local avatar images. |
+| 18 | `/blocks` | `blocks` | `views/utilities/Blocks.vue` | Pending | Needs a local `BlockViewer` implementation and block images; code snippets contain v3 residue. |
+| 19 | `/utilities/icons` | `icons` | `views/utilities/Icons.vue` | Pending | Needs a local `icons.json` fixture. |
+| 20 | `/pages/timeline` | `timeline` | `views/pages/Timeline.vue` | Pending | Remove `p-button-text`; local product image. |
+| 21 | `/pages/empty` | `empty` | `views/pages/Empty.vue` | Pending | Static page; local `.card` styling is already replaced by Tailwind utility classes. |
+| 22 | `/pages/crud` | `crud` | `views/pages/Crud.vue` | Covered | `crud` in `routes-demo-a.js`; read-only Demo API instead of ProductService, and no auth meta. |
+| 23 | `/documentation` | `documentation` | `views/utilities/Documentation.vue` | Covered | `documentation` in `routes-demo-b.js`; rewritten for this stack, no legacy `app-code` SCSS. |
+| 24 | `/landing` | `landing` | `views/pages/Landing.vue` | Pending | Top-level upstream page; needs six local widgets and landing images. |
+| 25 | `/pages/notfound` | `notfound` | `views/pages/NotFound.vue` | Partial | Local catch-all named `not-found`, nested inside `AppLayout`; upstream is a top-level named route. |
+| 26 | `/auth/login` | `login` | `views/pages/auth/Login.vue` | Pending | Will be static demo UI only; no auth store, query handling, or guards in V1. |
+| 27 | `/auth/access` | `accessDenied` | `views/pages/auth/Access.vue` | Pending | Will be static demo UI only; no role checks. |
+| 28 | `/auth/error` | `error` | `views/pages/auth/Error.vue` | Pending | Will be static demo UI only; no login flow. |
+
+## Nested menu routes
+
+| Upstream path | Upstream component | Status | Notes |
+|---|---|---|---|
+| `/uikit/menu` | `views/uikit/menu/PersonalDemo.vue` | Pending | Child of the unnamed `/uikit/menu` parent. |
+| `/uikit/menu/seat` | `views/uikit/menu/SeatDemo.vue` | Pending | Tailwind-only upstream child. |
+| `/uikit/menu/payment` | `views/uikit/menu/PaymentDemo.vue` | Pending | Tailwind-only upstream child. |
+| `/uikit/menu/confirmation` | `views/uikit/menu/ConfirmationDemo.vue` | Pending | Tailwind-only upstream child. |
+
+## Deliberate deviations
+
+| Area | V1 behavior | Reason |
+|---|---|---|
+| Auth | `/auth/*` will render static UI; `requiresAuth` and `requiresRole` are not ported. | V1 excludes authentication; T10's only guard validates demo ids. |
+| CRUD | `/pages/crud` reads `/api/demos` and is read-only. | The starter has no ProductService or domain data model. |
+| Dashboard | Simplified page over the Demo API. | Upstream widgets require `chart.js` and a separate dashboard data layer. |
+| 404 | Local catch-all named `not-found` renders `NotFoundView.vue` inside the Sakai shell. | One fallback covers every unknown path without a second top-level layout. |
+| Local-only routes | `/pages/crud/:demoId` and the `/pages/source` menu link are not in the reference router. | Demo-detail guard proof and a local source link; `/pages/source` currently resolves to the catch-all. |
+| Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. |
+| Components | PrimeVue components are imported per SFC; no global component registry, `ToastService`, `DialogService`, or `ConfirmationService`. | PrimeVue 5's plugin is configuration-only in this app. |
+| Assets/data | No `/demo/images/**`, `/demo/data/**`, or upstream demo endpoints are copied verbatim. | Keep the starter small; later batches use inline data or local fixtures. |
+| Menu | `AppMenu.vue` currently omits several upstream entries, including Invalid State, Tree, Menu, Message, File, Charts, Misc, Blocks, Icons, Landing, and Auth. | Routes and menu are ported together in later batches to avoid dead links. |
+
+## Batch ledger
+
+| Batch | Routes added | Implementation files | Verification |
+|---|---|---|---|
+| T10 | `/`, `/pages/crud`, `/pages/crud/:demoId` | `Dashboard.vue`, `CrudDemo.vue`, `DemoTable.vue`, `routes-demo-a.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, `dev-test`, browser, axe/pa11y |
+| T11 batch 1 | `/uikit/formlayout`, `/documentation` | `FormLayout.vue`, `Documentation.vue`, `routes-demo-b.js`, `routes.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, browser, axe/pa11y |
+| Later | Remaining rows above | ≤5 files per batch | Same gates, repeated per batch |

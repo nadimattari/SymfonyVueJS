@@ -30,6 +30,26 @@ describe("application routes", () => {
         assert.equal(route.matched[1].components.default, components.Dashboard);
     });
 
+    it("routes the form layout demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/uikit/formlayout");
+
+        assert.equal(route.name, "formlayout");
+        assert.equal(route.meta.title, "Form Layout");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the documentation demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/documentation");
+
+        assert.equal(route.name, "documentation");
+        assert.equal(route.meta.title, "Documentation");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
     it("renders unknown paths inside the same Sakai layout", () => {
         const route = routerForTests().resolve("/demos/5");
 
