@@ -10,15 +10,16 @@ CI uses the same Compose overlays as local development:
 - [`compose.dev.yaml`](../../compose.dev.yaml) mounts the checkout into both application services.
 - Committed development defaults in [`.env`](../../.env) are sufficient. No GitHub secrets are required, and the real PrimeUI key is never provided to CI.
 
-The job installs dependencies with `composer install` and `npm ci` before starting the stack. This avoids booting FrankenPHP before `vendor/autoload.php` exists.
+The job installs dependencies with `composer install` and `npm ci` before starting the stack. This avoids booting FrankenPHP before `vendor/autoload.php` exists. It then builds the Vite assets before PHPUnit because the Twig shell reads `public/build/entrypoints.json` during functional tests.
 
 ## Gates
 
 | Step | Command | Checks |
 | --- | --- | --- |
 | Compose validation | `make dev-config` | Compose overlays and environment file references |
+| Frontend build | `make npm-build` | Vite production build and Reprise `entrypoints.json` |
 | PHP gates | `make dev-test` | PHPUnit, strict Composer validation, PHPStan level 6, PHP-CS-Fixer dry run |
-| Frontend gates | `make npm-lint npm-test npm-build` | ESLint, `node:test`, Vite production build |
+| Frontend gates | `make npm-lint npm-test` | ESLint and `node:test` |
 
 The workflow requests only `contents: read` permission and always stops the stack with `make dev-down`, including after a failed gate.
 
@@ -29,9 +30,10 @@ make dev-config
 make dev-build
 docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-php composer install --no-interaction --prefer-dist --no-progress
 docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-node npm ci
+make npm-build
 make dev-up
 make dev-test
-make npm-lint npm-test npm-build
+make npm-lint npm-test
 make dev-down
 ```
 

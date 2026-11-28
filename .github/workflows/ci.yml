@@ -31,14 +31,17 @@ jobs:
             - name: Install frontend dependencies
               run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-node npm ci
 
+            - name: Build frontend assets before the Twig shell is tested
+              run: make npm-build
+
             - name: Start development stack
               run: make dev-up
 
             - name: PHP gates (Composer, PHPUnit, PHPStan, formatter)
               run: make dev-test
 
-            - name: Frontend gates (ESLint, node:test, Vite build)
-              run: make npm-lint npm-test npm-build
+            - name: Frontend gates (ESLint, node:test)
+              run: make npm-lint npm-test
 
             - name: Stop development stack
               if: always()
