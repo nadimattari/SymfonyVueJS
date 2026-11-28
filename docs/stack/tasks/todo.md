@@ -780,16 +780,18 @@ their records exist.
 **Description:** Add Media as a self-contained gallery route with its existing menu link.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-j.js` defines the lazy `media` record and is spread before the catch-all in
+- [x] `routes-demo-j.js` defines the lazy `media` record and is spread before the catch-all in
       `assets/router/routes.js`.
-- [ ] `Media.vue` uses local/generated visuals or decorative PrimeIcons with accessible names;
-      no upstream image or CDN request.
-- [ ] The existing `/uikit/media` menu link remains valid; the batch J guard is still RED for
-      Menu paths.
+- [x] `Media.vue` uses six local gradient visuals with descriptive `role="img"` labels and
+      decorative PrimeIcons; there is no `<img>` element, upstream asset, or CDN request.
+- [x] The existing `/uikit/media` menu link remains valid; the batch J guard is GREEN for Media
+      and RED only for the four pending Menu cases.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] Browser smoke of `/uikit/media` renders with zero console errors.
+- [x] `make npm-lint npm-build` passes. The full `make npm-test` suite is expected to fail only
+      on the four pending Menu cases until B9 (61 pass / 4 fail).
+- [x] Browser smoke of `/uikit/media` renders with zero console errors, no `<img>` elements, a
+      named selected visual, and a working local tile selection.
 
 **Dependencies:** V1.1-B6
 
