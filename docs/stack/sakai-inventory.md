@@ -84,6 +84,7 @@ reference router nests four paths under one unnamed parent record.
 | Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. |
 | Components | PrimeVue components are imported per SFC; no global component registry, `ToastService`, `DialogService`, or `ConfirmationService`. | PrimeVue 5's plugin is configuration-only in this app. |
 | Assets/data | No `/demo/images/**`, `/demo/data/**`, or upstream demo endpoints are copied verbatim. | Keep the starter small; later batches use inline data or local fixtures. |
+| Form purpose | Form Layout inputs carry WCAG 1.3.5 `autocomplete` tokens; the State control does not. | PrimeVue 5 `Select` renders a `<span role="combobox">`, not a native input, so `address-level1` cannot be exposed. The demo collects no data; the control keeps its accessible name via `aria-labelledby`. |
 | Menu | `AppMenu.vue` currently omits several upstream entries, including Invalid State, Tree, Menu, Message, File, Charts, Misc, Blocks, Icons, Landing, and Auth. | Routes and menu are ported together in later batches to avoid dead links. |
 
 ## Batch ledger

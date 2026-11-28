@@ -45,11 +45,11 @@ function submitDemo() {
                     <h2 id="vertical-form-heading" class="mb-4 text-lg font-semibold">Vertical</h2>
                     <div class="mb-4 space-y-2">
                         <label for="name1" class="block text-sm font-medium">Name</label>
-                        <InputText id="name1" type="text" fluid />
+                        <InputText id="name1" type="text" autocomplete="name" fluid />
                     </div>
                     <div class="mb-4 space-y-2">
                         <label for="email1" class="block text-sm font-medium">Email</label>
-                        <InputText id="email1" type="text" fluid />
+                        <InputText id="email1" type="email" autocomplete="email" fluid />
                     </div>
                     <div class="space-y-2">
                         <label for="age1" class="block text-sm font-medium">Age</label>
@@ -65,11 +65,11 @@ function submitDemo() {
                     <div class="grid grid-cols-12 gap-4">
                         <div class="col-span-12 space-y-2 md:col-span-6">
                             <label for="name2" class="block text-sm font-medium">Name</label>
-                            <InputText id="name2" type="text" fluid />
+                            <InputText id="name2" type="text" autocomplete="name" fluid />
                         </div>
                         <div class="col-span-12 space-y-2 md:col-span-6">
                             <label for="email2" class="block text-sm font-medium">Email</label>
-                            <InputText id="email2" type="text" fluid />
+                            <InputText id="email2" type="email" autocomplete="email" fluid />
                         </div>
                     </div>
                 </section>
@@ -84,13 +84,13 @@ function submitDemo() {
                     <div class="mb-4 grid grid-cols-12 items-center gap-2">
                         <label for="name3" class="col-span-12 text-sm font-medium md:col-span-2">Name</label>
                         <div class="col-span-12 md:col-span-10">
-                            <InputText id="name3" type="text" fluid />
+                            <InputText id="name3" type="text" autocomplete="name" fluid />
                         </div>
                     </div>
                     <div class="grid grid-cols-12 items-center gap-2">
                         <label for="email3" class="col-span-12 text-sm font-medium md:col-span-2">Email</label>
                         <div class="col-span-12 md:col-span-10">
-                            <InputText id="email3" type="text" fluid />
+                            <InputText id="email3" type="email" autocomplete="email" fluid />
                         </div>
                     </div>
                 </section>
@@ -103,11 +103,11 @@ function submitDemo() {
                     <div class="flex flex-wrap items-end gap-4">
                         <div class="space-y-2">
                             <label for="firstname1" class="sr-only">Firstname</label>
-                            <InputText id="firstname1" v-model="firstName" type="text" placeholder="Firstname" />
+                            <InputText id="firstname1" v-model="firstName" type="text" autocomplete="given-name" placeholder="Firstname" />
                         </div>
                         <div class="space-y-2">
                             <label for="lastname1" class="sr-only">Lastname</label>
-                            <InputText id="lastname1" v-model="lastName" type="text" placeholder="Lastname" />
+                            <InputText id="lastname1" v-model="lastName" type="text" autocomplete="family-name" placeholder="Lastname" />
                         </div>
                         <!-- Aura's primary token has only 2.53:1 against white, so use the contrast severity. -->
                         <Button
@@ -130,7 +130,7 @@ function submitDemo() {
                     <h2 id="help-text-heading" class="mb-4 text-lg font-semibold">Help Text</h2>
                     <div class="space-y-2">
                         <label for="username" class="block text-sm font-medium">Username</label>
-                        <InputText id="username" type="text" aria-describedby="username-help" fluid />
+                        <InputText id="username" type="text" autocomplete="username" aria-describedby="username-help" fluid />
                         <small id="username-help" class="block text-sm text-muted-color">
                             Enter your username to reset your password.
                         </small>
@@ -146,22 +146,23 @@ function submitDemo() {
                 <div class="grid grid-cols-12 gap-4">
                     <div class="col-span-12 space-y-2 md:col-span-6">
                         <label for="firstname2" class="block text-sm font-medium">Firstname</label>
-                        <InputText id="firstname2" type="text" fluid />
+                        <InputText id="firstname2" type="text" autocomplete="given-name" fluid />
                     </div>
                     <div class="col-span-12 space-y-2 md:col-span-6">
                         <label for="lastname2" class="block text-sm font-medium">Lastname</label>
-                        <InputText id="lastname2" type="text" fluid />
+                        <InputText id="lastname2" type="text" autocomplete="family-name" fluid />
                     </div>
                     <div class="col-span-12 space-y-2">
                         <label for="address" class="block text-sm font-medium">Address</label>
-                        <Textarea id="address" rows="4" fluid />
+                        <Textarea id="address" rows="4" autocomplete="street-address" fluid />
                     </div>
                     <div class="col-span-12 space-y-2 md:col-span-6">
                         <label for="city" class="block text-sm font-medium">City</label>
-                        <InputText id="city" type="text" fluid />
+                        <InputText id="city" type="text" autocomplete="address-level2" fluid />
                     </div>
                     <div class="col-span-12 space-y-2 md:col-span-3">
                         <label id="state-label" for="state" class="block text-sm font-medium">State</label>
+                        <!-- PrimeVue 5 Select renders a span combobox, so it has no native input for an autocomplete token. -->
                         <!-- PrimeVue's dark token does not resolve in this Chrome build; pin the field colors. -->
                         <Select
                             id="state"
@@ -177,7 +178,7 @@ function submitDemo() {
                     </div>
                     <div class="col-span-12 space-y-2 md:col-span-3">
                         <label for="zip" class="block text-sm font-medium">Zip</label>
-                        <InputText id="zip" type="text" inputmode="numeric" fluid />
+                        <InputText id="zip" type="text" autocomplete="postal-code" inputmode="numeric" fluid />
                     </div>
                 </div>
             </section>
