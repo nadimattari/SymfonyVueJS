@@ -14,27 +14,20 @@ imports are verified against <https://primevue.org/vite/#verify>.
 
 ```mermaid
 flowchart LR
-    Upstream["28 primary upstream routes"] --> Covered["17 covered"]
+    Upstream["28 primary upstream routes"] --> Covered["27 covered"]
     Upstream --> Partial["1 partial"]
-    Upstream --> Pending["10 pending"]
-    Covered --> Batch1["T10 + T11 batch 1"]
-    Covered --> Batch2["T11 batch 2"]
-    Covered --> Batch3["T11 batch 3"]
-    Covered --> Batch4["T11 batch 4"]
-    Covered --> Batch5["T11 batch 5"]
-    Covered --> Batch6["T11 batch 6"]
-    Covered --> Batch7["T11 batch 7"]
+    Covered --> Existing["T10 + T11 batch 1-7"]
+    Covered --> FollowUp["V1.1-B batches I-L"]
     Partial --> CatchAll["local catch-all"]
-    Pending --> Batches["later T11 batches"]
 ```
 
 `Covered` means the path renders a local page with the same route name. Simplified
 content still counts when the route's demo purpose is preserved. `Partial` means the
-path renders but the record shape or placement differs. `Pending` means the path
-currently falls through to the local catch-all and still needs a batch.
+path renders but the record shape or placement differs. No in-scope path remains
+`Pending`; the only partial primary route is the deliberately unchanged catch-all.
 
 The nested `/uikit/menu/*` children are tracked separately below because the
-reference router nests four paths under one unnamed parent record.
+reference router nests four paths under one unnamed parent record. All four are covered.
 
 ## Primary routes
 
@@ -50,20 +43,20 @@ reference router nests four paths under one unnamed parent record.
 | 8 | `/uikit/list` | `list` | `views/uikit/List.vue` | Covered | `list` in `routes-demo-h.js`; JS DataView port with inline product fixtures, list/grid layouts, sorting, pagination, and local cart status. Images become decorative PrimeIcons; the sort listbox and layout button group get explicit accessible names. |
 | 9 | `/uikit/tree` | `tree` | `views/uikit/Tree.vue` | Covered | `tree` in `routes-demo-f.js` and linked from `AppMenu.vue`; JS port with one inline file-node fixture shared by Tree and TreeTable, explicit PrimeVue 5 imports, named node toggles/checkboxes, multi-select semantics, a named keyboard-scrollable table region, and a row passthrough that removes invalid `aria-checked`. |
 | 10 | `/uikit/panel` | `panel` | `views/uikit/Panels.vue` | Covered | `panel` in `routes-demo-f.js` and linked from `AppMenu.vue`; JS port using PrimeVue 5 slots/headers, Tailwind utilities, local action status, AA-safe severity overrides, named popups/splitter gutters, a valid Fieldset IDREF, and focus restoration for the SplitButton dropdown. |
-| 11 | `/uikit/overlay` | `overlay` | `views/uikit/Overlay.vue` | Pending | Needs local Toast/Confirmation wiring; no global services in V1. |
-| 12 | `/uikit/media` | `media` | `views/uikit/Media.vue` | Pending | Needs gallery images and PrimeVue 5 split-gallery markup. |
-| 13 | `/uikit/menu` | — | `views/uikit/Menu.vue` | Pending | Parent record; four child paths below. Needs explicit menu component imports. |
-| 14 | `/uikit/message` | `message` | `views/uikit/Messages.vue` | Pending | Needs local Toast service wiring. |
-| 15 | `/uikit/file` | `file` | `views/uikit/File.vue` | Pending | Needs local Toast service wiring. |
-| 16 | `/uikit/charts` | `charts` | `views/uikit/Chart.vue` | Pending | Needs `chart.js` and `chartjs-plugin-datalabels`, or a local no-dependency chart demo. |
-| 17 | `/uikit/misc` | `misc` | `views/uikit/Misc.vue` | Pending | Remove `badgeClass` and `p-button-warning`; local avatar images. |
-| 18 | `/blocks` | `blocks` | `views/utilities/Blocks.vue` | Pending | Needs a local `BlockViewer` implementation and block images; code snippets contain v3 residue. |
-| 19 | `/utilities/icons` | `icons` | `views/utilities/Icons.vue` | Pending | Needs a local `icons.json` fixture. |
+| 11 | `/uikit/overlay` | `overlay` | `views/uikit/Overlay.vue` | Covered | `overlay` in `routes-demo-i.js`; bundled Toast/Confirmation services, dialogs in `#overlay-target`, AA-safe contrast buttons, and in-main status. |
+| 12 | `/uikit/media` | `media` | `views/uikit/Media.vue` | Covered | `media` in `routes-demo-j.js`; local gallery with PrimeIcons/CSS visuals and named controls, no upstream images. |
+| 13 | `/uikit/menu` | — | `views/uikit/Menu.vue` | Covered | Named `menu` parent in `routes-demo-j.js` with a `<RouterView />` and four named, titled children. |
+| 14 | `/uikit/message` | `message` | `views/uikit/Messages.vue` | Covered | `message` in `routes-demo-i.js`; Toast severities use the bundled service and keep in-main `role="status"` feedback. |
+| 15 | `/uikit/file` | `file` | `views/uikit/File.vue` | Covered | `file` in `routes-demo-i.js`; local picker previews names/sizes without a request, with an AA-safe Choose button. |
+| 16 | `/uikit/charts` | `charts` | `views/uikit/Chart.vue` | Covered | `charts` in `routes-demo-k.js`; no-dependency accessible CSS/SVG charts with text alternatives. |
+| 17 | `/uikit/misc` | `misc` | `views/uikit/Misc.vue` | Covered | `misc` in `routes-demo-k.js`; local badge/avatar/tag demos with no legacy classes or image assets. |
+| 18 | `/blocks` | `blocks` | `views/utilities/Blocks.vue` | Covered | `blocks` in `routes-demo-k.js`; local BlockViewer-style panels with inline snippets and generated visuals. |
+| 19 | `/utilities/icons` | `icons` | `views/utilities/Icons.vue` | Covered | `icons` in `routes-demo-k.js`; local icon fixture with search and labelled copy actions. |
 | 20 | `/pages/timeline` | `timeline` | `views/pages/Timeline.vue` | Covered | `timeline` in `routes-demo-c.js`; JS port with explicit Timeline/Card imports, static inline events, Tailwind-only markers, no product images or legacy SCSS. |
 | 21 | `/pages/empty` | `empty` | `views/pages/Empty.vue` | Covered | `empty` in `routes-demo-c.js`; minimal JS page using Tailwind surface classes. |
 | 22 | `/pages/crud` | `crud` | `views/pages/Crud.vue` | Covered | `crud` in `routes-demo-a.js`; read-only Demo API instead of ProductService, and no auth meta. |
 | 23 | `/documentation` | `documentation` | `views/utilities/Documentation.vue` | Covered | `documentation` in `routes-demo-b.js`; rewritten for this stack, no legacy `app-code` SCSS. |
-| 24 | `/landing` | `landing` | `views/pages/Landing.vue` | Pending | Top-level upstream page; needs six local widgets and landing images. |
+| 24 | `/landing` | `landing` | `views/pages/Landing.vue` | Covered | `landing` in `routes-demo-l.js`; six local widgets inside `AppLayout`, with generated visuals and no upstream images. Approved placement deviation below. |
 | 25 | `/pages/notfound` | `notfound` | `views/pages/NotFound.vue` | Partial | Local catch-all named `not-found`, nested inside `AppLayout`; upstream is a top-level named route. |
 | 26 | `/auth/login` | `login` | `views/pages/auth/Login.vue` | Covered | `login` in `routes-demo-g.js`; static form with local validation and `role="status"` feedback, no store, query handling, guard, or network call. |
 | 27 | `/auth/access` | `accessDenied` | `views/pages/auth/Access.vue` | Covered | `accessDenied` in `routes-demo-g.js`; static demo page with a dashboard link, no role checks. |
@@ -73,10 +66,10 @@ reference router nests four paths under one unnamed parent record.
 
 | Upstream path | Upstream component | Status | Notes |
 |---|---|---|---|
-| `/uikit/menu` | `views/uikit/menu/PersonalDemo.vue` | Pending | Child of the unnamed `/uikit/menu` parent. |
-| `/uikit/menu/seat` | `views/uikit/menu/SeatDemo.vue` | Pending | Tailwind-only upstream child. |
-| `/uikit/menu/payment` | `views/uikit/menu/PaymentDemo.vue` | Pending | Tailwind-only upstream child. |
-| `/uikit/menu/confirmation` | `views/uikit/menu/ConfirmationDemo.vue` | Pending | Tailwind-only upstream child. |
+| `/uikit/menu` | `views/uikit/menu/PersonalDemo.vue` | Covered | Named `menu-personal` child; the parent stays rendered. |
+| `/uikit/menu/seat` | `views/uikit/menu/SeatDemo.vue` | Covered | Named `menu-seat` child with a local seat-selection demo. |
+| `/uikit/menu/payment` | `views/uikit/menu/PaymentDemo.vue` | Covered | Named `menu-payment` child with local payment controls. |
+| `/uikit/menu/confirmation` | `views/uikit/menu/ConfirmationDemo.vue` | Covered | Named `menu-confirmation` child using the bundled ConfirmationService and AA-safe buttons. |
 
 ## Deliberate deviations
 
@@ -86,12 +79,14 @@ reference router nests four paths under one unnamed parent record.
 | CRUD | `/pages/crud` reads `/api/demos` and is read-only. | The starter has no ProductService or domain data model. |
 | Dashboard | Simplified page over the Demo API. | Upstream widgets require `chart.js` and a separate dashboard data layer. |
 | 404 | Local catch-all named `not-found` renders `NotFoundView.vue` inside the Sakai shell. | One fallback covers every unknown path without a second top-level layout. |
+| `/landing` placement | The local `landing` record stays inside `AppLayout` instead of becoming a second top-level route. | Approved in the route-parity delta open question so the skip link, `<main>`, dark-mode toggle, route focus, and menu remain on every route. |
 | Local-only routes | `/pages/crud/:demoId` and the `/pages/source` menu link are not in the reference router. | Demo-detail guard proof and a local source link; `/pages/source` currently resolves to the catch-all. |
-| Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. A global `#main-content` focus-visible rule forces an immediate emerald ring and disables PrimeVue's outline transition; floated labels use AA-safe colors. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. PrimeVue animates `outline-color`, which makes an immediate computed-style check read the ring as transparent. |
-| Components | PrimeVue components are imported per SFC; no global component registry, `ToastService`, `DialogService`, or `ConfirmationService`. | PrimeVue 5's plugin is configuration-only in this app. |
+| Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. A global `#main-content` focus-visible rule forces an immediate emerald ring and disables PrimeVue's outline transition; floated labels, success toast summaries, File Choose buttons, and confirm actions use AA-safe colors. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. PrimeVue animates `outline-color`, and Aura's primary/success tokens fall below 4.5:1 on tinted surfaces in this Chrome build. |
+| Components | PrimeVue components are imported per SFC; there is no global component registry or `DialogService`. Bundled `ToastService` and `ConfirmationService` are installed as app plugins. | PrimeVue 5's base plugin is configuration-only here; the two bundled services are needed by the local Overlay, Message, File, and Menu confirmation demos. |
 | Assets/data | No `/demo/images/**`, `/demo/data/**`, or upstream demo endpoints are copied verbatim. | Keep the starter small; later batches use inline data or local fixtures. |
 | Form purpose | Form Layout inputs carry WCAG 1.3.5 `autocomplete` tokens; the State control does not. | PrimeVue 5 `Select` renders a `<span role="combobox">`, not a native input, so `address-level1` cannot be exposed. The demo collects no data; the control keeps its accessible name via `aria-labelledby`. |
-| Menu | `AppMenu.vue` omits upstream entries for routes that are still pending: Menu, Message, File, Charts, Misc, Blocks, Icons, Landing, and Auth. Covered UI-component routes, including Invalid State, Tree, and Panel, are linked. | Pending routes would be dead links; covered routes are discoverable from the labelled Sakai menu. |
+| Menu | `AppMenu.vue` links every covered primary route, including Overlay, Message, File, Media, Menu, Charts, Misc, Blocks, Icons, and Landing. Not Found and View Source still resolve to the unchanged catch-all; auth routes remain linked only from their own demos. | Covered routes are discoverable from the labelled Sakai menu; the two catch-all links are intentionally unchanged. |
+| Nested menu names | The `/uikit/menu` parent is named `menu` at the child path, and its four children are named and titled instead of inheriting upstream's unnamed records. | Stable names and titles give route announcements and focused tests a target while preserving the nested parent view. |
 | Timeline | Static event data, Tailwind marker colors, and no "Read more" button or product image. | Starter has no demo asset tree; a no-op button would add a dead control. |
 | Button variants | Repeated severities are generated from local arrays. Aura's primary, success, warning, info, help, and danger tokens are overridden with AA-safe Tailwind classes; SplitButton dropdown triggers get `menuButtonProps.aria-label` and the fourth loading button gets `icon-only` plus a label. Upstream Templating, Rounded Text, Rounded Outlined, and ButtonGroup icon variants are omitted because they add no new component behavior. | The default tokens fail 4.5:1 on white in this Chrome build, and PrimeVue documents `menuButtonProps` as the way to name the dropdown trigger. See <https://primevue.dev/llms/components/splitbutton.md>. |
 | InputTags semantics | PrimeVue 5 renders the root as `role="listbox"` with a nested `role="combobox"`, which axe rejects. The local passthrough changes the root to `role="group"`, removes `aria-orientation`, and names it with `aria-labelledby`. A custom `#chip` slot replaces the focusable `aria-hidden` remove SVG with a labelled 24×24 button. | The official component documents the label props and root passthrough option: <https://primevue.dev/llms/components/inputtags.md>. This keeps keyboard tag entry while avoiding invalid ARIA ownership. |
@@ -122,4 +117,8 @@ reference router nests four paths under one unnamed parent record.
 | T11 batch 5 | `/uikit/tree`, `/uikit/panel` | `AppMenu.vue`, `Tree.vue`, `Panels.vue`, `routes-demo-f.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `make npm-lint npm-build npm-test`, browser, static + dynamic axe/pa11y (expanded/selected tree nodes, toggled panels, and both open menus), targeted runtime assertions for sidebar reachability, multi-select semantics, Fieldset IDREF/name, splitter gutter names, and keyboard scrolling of the TreeTable region, keyboard/ARIA checks including Tree/TreeTable selection, Tab activation, Panel toggle, and SplitButton Escape focus, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
 | T11 batch 6 | `/auth/login`, `/auth/access`, `/auth/error` | `Login.vue`, `Access.vue`, `Error.vue`, `routes-demo-g.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `make npm-lint npm-build npm-test`, browser, static + dynamic axe/pa11y in light and dark themes (invalid/valid login, revealed password, both dashboard links), targeted runtime assertions for id-linked errors, `role="status"` text, keyboard toggle focus retention, link navigation, and SPA router push/forward focus landing on each `h1[tabindex="-1"]`, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
 | T11 batch 7 | `/uikit/table`, `/uikit/list` | `Table.vue`, `List.vue`, `routes-demo-h.js`, `routes.js`, `app.css`, `router.test.js` | `node --test` (RED → GREEN), `make npm-lint npm-build npm-test`, browser, static + dynamic axe/pa11y in light and dark themes (all seven filter popovers, global/column filtering, sorting, row expansion, paginator, DataView sort/layout/cart/paginator), targeted keyboard and `role="status"` assertions (including full-result counts with expansion/paging and singular grammar), activity Clear → retype and non-UTC date reproductions, filter-overlay focus/focus-ring and stale-overlay-event checks, SPA router push/forward and sidebar-link focus landing on each `h1[tabindex="-1"]`, focus visibility, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, forced colors, and reduced motion remain manual/untested |
-| Later | Remaining rows above | ≤5 files per batch | Same gates, repeated per batch |
+| V1.1-B batch I | `/uikit/overlay`, `/uikit/message`, `/uikit/file` | `app.js`, `routes-demo-i.js`, `routes.js`, `Overlay.vue`, `Messages.vue`, `File.vue`, `routes-demo-i.test.js` | RED → GREEN guard, `make npm-lint npm-test npm-build` (59 JS tests), `make dev-test`, browser, static + dynamic axe/pa11y in both themes with open dialog/confirm/toast, keyboard/focus, 320/768/1024/1440 viewports, zero console errors; manual screen reader/zoom/forced-colors/reduced-motion remain untested |
+| V1.1-B batch J | `/uikit/media`, `/uikit/menu`, four nested menu children | `routes-demo-j.js`, `routes.js`, `AppMenu.vue`, `Media.vue`, `Menu.vue`, `menu/*.vue`, `routes-demo-j.test.js` | RED → GREEN guard, `make npm-lint npm-test npm-build` (62 JS tests), `make dev-test`, browser, axe/pa11y, nested parent/focus checks, 320/768/1024/1440 viewports, zero console errors; manual checks remain untested |
+| V1.1-B batch K | `/uikit/charts`, `/uikit/misc`, `/blocks`, `/utilities/icons` | `routes-demo-k.js`, `routes.js`, `AppMenu.vue`, `Chart.vue`, `Misc.vue`, `Blocks.vue`, `Icons.vue`, `routes-demo-k.test.js` | RED → GREEN guard, `make npm-lint npm-test npm-build` (70 JS tests), `make dev-test`, browser, axe/pa11y, keyboard/focus and four viewports, zero console errors; no chart dependency added; manual checks remain untested |
+| V1.1-B batch L | `/landing` | `routes-demo-l.js`, `routes.js`, `AppMenu.vue`, `Landing.vue`, `routes-demo-l.test.js` | RED → GREEN guard, `make npm-lint npm-test npm-build` (72 JS tests), `make dev-test`, browser, axe/pa11y, keyboard/focus and four viewports, zero console errors; two matched records confirm `AppLayout`; manual checks remain untested |
+| V1.1-B final | Full sweep and contrast remediation | `app.css`, `Overlay.vue`, `File.vue`, `menu/ConfirmationDemo.vue` | `make npm-lint npm-test npm-build` (72 JS tests), `make dev-test` (21 tests/106 assertions), 74 dynamic axe checks and 34 pa11y checks clean in light/dark with open overlays, 32-route shell sweep, 128 viewport checks, 13 focus sweeps, 10 menu links, four nested links, five keyboard interactions, zero console errors; internal docs links resolve and `make help` matches README |

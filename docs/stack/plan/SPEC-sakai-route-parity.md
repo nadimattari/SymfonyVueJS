@@ -1,6 +1,6 @@
 # Spec Delta: Sakai Route Parity
 
-Status: proposed
+Status: implemented
 Capability id: `sakai-route-parity`
 Parent spec: [`SPEC-v1.md`](SPEC-v1.md)
 Capability map: [`capability-map-v1.1.md`](capability-map-v1.1.md)
@@ -173,15 +173,15 @@ loaded from an upstream CDN.
 
 ## Success Criteria
 
-- [ ] All ten in-scope primary paths and four nested menu paths resolve to local records before
+- [x] All ten in-scope primary paths and four nested menu paths resolve to local records before
       the catch-all, with stable names and titles.
-- [ ] All new primary routes have menu links; nested children are reachable from the Menu parent.
-- [ ] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
-- [ ] No new runtime dependencies, CI changes, env-file changes, or PrimeUI-key handling.
-- [ ] Overlay-capable components retain explicit stable `append-to` targets.
-- [ ] Full `make npm-lint npm-test npm-build` and `make dev-test` gates pass.
-- [ ] Full browser sweep, axe/pa11y, keyboard/focus, viewport, and zero-console-error gates pass.
-- [ ] Inventory, tracker, README links, and the V1 amendment match the shipped routes.
+- [x] All new primary routes have menu links; nested children are reachable from the Menu parent.
+- [x] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
+- [x] No new runtime dependencies, CI changes, env-file changes, or PrimeUI-key handling.
+- [x] Overlay-capable components retain explicit stable `append-to` targets.
+- [x] Full `make npm-lint npm-test npm-build` and `make dev-test` gates pass.
+- [x] Full browser sweep, axe/pa11y, keyboard/focus, viewport, and zero-console-error gates pass.
+- [x] Inventory, tracker, README links, and the V1 amendment match the shipped routes.
 
 ## Out of Scope (Deferred)
 
@@ -193,8 +193,10 @@ loaded from an upstream CDN.
 
 ## Open Questions
 
-1. Confirm the `/landing` deviation: keep it inside `AppLayout` rather than reproducing the
-   upstream top-level record.
+1. Approved: keep `/landing` inside `AppLayout` rather than reproducing the upstream top-level
+   record. The shipped route has exactly two matched records, preserves the skip link/`<main>`/
+   dark-mode toggle/route focus/menu, and is recorded as a deviation in
+   [`../sakai-inventory.md`](../sakai-inventory.md).
 
 ## Sources
 

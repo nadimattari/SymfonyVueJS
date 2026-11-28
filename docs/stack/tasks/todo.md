@@ -1050,21 +1050,21 @@ and the browser sweep records zero console errors.
 gates after the last batch.
 
 **Acceptance criteria:**
-- [ ] All 17 V1-covered primary routes, 10 new primary routes, and four nested menu children
+- [x] All 17 V1-covered primary routes, 10 new primary routes, and four nested menu children
       render with zero console errors.
-- [ ] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
-- [ ] axe-core and pa11y are clean in light/dark themes, including open Toast, ConfirmDialog,
+- [x] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
+- [x] axe-core and pa11y are clean in light/dark themes, including open Toast, ConfirmDialog,
       Menu, and other overlay states; keyboard/focus and 320/768/1024/1440 viewports pass.
-- [ ] Every new menu link navigates to its expected route; nested links keep the parent view;
+- [x] Every new menu link navigates to its expected route; nested links keep the parent view;
       no overlay-capable component fails the static target guard.
-- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
+- [x] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
       manual and untested.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass; all batch guards and
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass; all batch guards and
       `overlay-targets.test.js` stay green.
-- [ ] Browser sweep records zero console errors across the full route set.
-- [ ] Internal links in changed docs resolve and `make help` still matches the README command
+- [x] Browser sweep records zero console errors across the full route set.
+- [x] Internal links in changed docs resolve and `make help` still matches the README command
       table.
 
 **Dependencies:** V1.1-B14
@@ -1075,22 +1075,32 @@ gates after the last batch.
 
 ---
 
+**Checkpoint V1.1-B15:** 32-route shell sweep and 128 viewport checks clean; 74 dynamic axe checks
+and 34 pa11y checks clean in both themes with open overlays; 13 focus sweeps, ten menu links,
+four nested links, and five keyboard interactions pass with zero console errors. `make
+npm-lint npm-test npm-build` passes 72 JS tests and `make dev-test` passes 21 tests/106 assertions.
+Aura contrast findings were fixed with PrimeVue `contrast` severity and a fixed emerald toast
+token. Manual screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion checks are
+still untested.
+
+---
+
 ### V1.1-B16 — Align inventory, spec amendment, and tracker
 
 **Description:** Record the shipped route parity in the inventory, V1 amendment, plan, and
 tracker without rewriting completed tasks.
 
 **Acceptance criteria:**
-- [ ] `sakai-inventory.md` marks all ten primary and four nested routes Covered, updates the
+- [x] `sakai-inventory.md` marks all ten primary and four nested routes Covered, updates the
       summary counts, the Menu/Components deviations, and the batch ledger for I–L.
-- [ ] `SPEC-v1.md` gains an amendment note pointing to the shipped route-parity delta; the
+- [x] `SPEC-v1.md` gains an amendment note pointing to the shipped route-parity delta; the
       delta's open question records the approved `/landing` deviation.
-- [ ] V1.1-B tasks and checkpoints are closed in this tracker.
+- [x] V1.1-B tasks and checkpoints are closed in this tracker.
 
 **Verification:**
-- [ ] Internal links in changed docs resolve.
-- [ ] `make help` still matches the README command table.
-- [ ] `git status` is clean after the scoped commit.
+- [x] Internal links in changed docs resolve.
+- [x] `make help` still matches the README command table.
+- [x] `git status` is clean after the scoped commit.
 
 **Dependencies:** V1.1-B15
 
@@ -1107,9 +1117,9 @@ tracker without rewriting completed tasks.
 
 ## Checkpoint V1.1-B — Sakai route parity complete
 
-- [ ] All focused batch guards proven RED → GREEN.
-- [ ] Full JS/PHP gates and overlay static guard green.
-- [ ] Complete browser sweep, axe/pa11y, keyboard/focus, viewport, and zero-console-error gates
+- [x] All focused batch guards proven RED → GREEN.
+- [x] Full JS/PHP gates and overlay static guard green.
+- [x] Complete browser sweep, axe/pa11y, keyboard/focus, viewport, and zero-console-error gates
       pass.
-- [ ] Inventory, plan, spec amendment, links, and tracker match the shipped routes.
+- [x] Inventory, plan, spec amendment, links, and tracker match the shipped routes.
 

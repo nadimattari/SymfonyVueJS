@@ -1,5 +1,7 @@
 # Implementation Plan: V1.1 — Follow-up Modules
 
+Status: V1.1-A and V1.1-B complete.
+
 Source specs:
 [`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md) (V1.1-A, complete)
 and [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md) (V1.1-B).
@@ -186,7 +188,10 @@ parent view stays rendered.
 - V1.1-B15: Run full gates and the complete browser sweep.
 - V1.1-B16: Align inventory, spec amendment, links, and tracker.
 
-**Checkpoint V1.1-B:** all routes, gates, browser checks, and docs match the approved spec.
+**Checkpoint V1.1-B — complete:** all 16 tasks landed as scoped commits; 72 JS tests, PHP gates,
+74 dynamic axe checks, 34 pa11y checks, the full route sweep, keyboard/focus checks, viewport
+checks, and documentation links all pass with zero console errors. Manual screen reader, 200%
+zoom/reflow, forced-colors, and reduced-motion checks remain explicitly untested.
 
 ### Risks and mitigations
 

@@ -5,6 +5,9 @@ Date: 2026-11-27
 Amended: 2026-11-28 — API Platform changed from `^4.2` to `^5.0`.
 Amended: 2026-11-28 — V1.1 added immutable caching for hashed `/build/*` assets and
 `no-cache` for `entrypoints.json`; see [`SPEC-static-asset-cache.md`](SPEC-static-asset-cache.md).
+Amended: 2026-11-28 — V1.1-B completed route parity for the ten remaining primary Sakai paths
+and four nested menu children; see [`SPEC-sakai-route-parity.md`](SPEC-sakai-route-parity.md).
+`/landing` remains inside `AppLayout` as an approved deviation.
 Target repository: `nadimattari/SymfonyVueJS`
 
 ## Objective
