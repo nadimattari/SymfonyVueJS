@@ -8,14 +8,14 @@ body {
 }
 
 /* Keep the project's emerald focus-ring pattern on PrimeVue controls (WCAG 2.4.7). */
-#main-content :is(a, button, input, textarea, select, [role="combobox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+#main-content :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [role="tree"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 2px solid var(--color-emerald-700) !important;
     outline-offset: 2px !important;
     /* PrimeVue animates outline-color; the WCAG focus indicator must be immediate. */
     transition-property: none !important;
 }
 
-.p-dark #main-content :is(a, button, input, textarea, select, [role="combobox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+.p-dark #main-content :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [role="tree"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline-color: var(--color-emerald-400) !important;
 }
 
@@ -32,4 +32,22 @@ body {
 html:not(.p-dark) .p-datepicker-day-selected {
     background-color: var(--color-emerald-700) !important;
     color: #fff !important;
+}
+
+/* Aura's muted addons, placeholders, and unselected toggle labels fall below 4.5:1 on light surfaces. */
+html:not(.p-dark) .p-inputgroupaddon,
+html:not(.p-dark) .p-placeholder,
+html:not(.p-dark) .p-togglebutton[data-p-checked="false"] .p-togglebutton-label {
+    color: var(--color-slate-700) !important;
+}
+
+/* WCAG 2.5.8: PrimeVue's compact Rating stars and InputNumber steppers are under 24 CSS px. */
+#main-content .p-rating-option,
+#main-content .p-rating-option > span {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+}
+
+#main-content .p-inputnumber-button {
+    min-height: 1.5rem;
 }
