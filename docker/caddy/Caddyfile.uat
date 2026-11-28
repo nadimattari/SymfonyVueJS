@@ -12,6 +12,8 @@
 	}
 	encode @compressible zstd br gzip
 
+	@hashed_build_asset path_regexp `^/build/.+-[A-Za-z0-9_-]{8,}\.(css|js|mjs|svg|png|jpe?g|gif|webp|avif|woff2?|ttf|eot|wasm)$`
+
 	request_body {
 		max_size 1MB
 	}
@@ -35,6 +37,8 @@
 	}
 
 	handle /build/* {
+		header @hashed_build_asset Cache-Control "public, max-age=31536000, immutable"
+		header /build/entrypoints.json Cache-Control "no-cache"
 		file_server
 	}
 

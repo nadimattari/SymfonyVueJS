@@ -499,14 +499,15 @@ asserts the required hashed-asset policy before any Caddyfile is edited.
 **Description:** Implement the minimal Caddyfile changes that satisfy the new guard.
 
 **Acceptance criteria:**
-- [ ] A named matcher selects only hashed `/build/*` files with the approved extensions.
-- [ ] Hashed files get `Cache-Control: public, max-age=31536000, immutable`.
-- [ ] `/build/entrypoints.json` gets `Cache-Control: no-cache`; all other handlers remain as
+- [x] A named matcher selects only hashed `/build/*` files with the approved extensions.
+- [x] Hashed files get `Cache-Control: public, max-age=31536000, immutable`.
+- [x] `/build/entrypoints.json` gets `Cache-Control: no-cache`; all other handlers remain as
       shipped in V1.
 
 **Verification:**
-- [ ] Focused static test transitions RED → GREEN.
-- [ ] `make dev-config uat-config prod-config` all pass.
+- [x] Focused static test transitions RED → GREEN.
+- [x] `make dev-config uat-config prod-config` all pass.
+- [x] All three Caddyfiles adapt cleanly through `frankenphp adapt --config - --adapter caddyfile`.
 
 **Dependencies:** V1.1-A1
 
