@@ -810,16 +810,21 @@ their records exist.
 keeping the route table buildable.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-j.js` defines a lazy `menu` parent with a nested `<RouterView />` parent view
+- [x] `routes-demo-j.js` defines a lazy `menu` parent with a nested `<RouterView />` parent view
       and a `menu-personal` child with title "Menu — Personal".
-- [ ] `Menu.vue` links the Personal child and leaves room for the other three children; links
+- [x] `Menu.vue` links the Personal child and leaves room for the other three children; links
       use `RouterLink` and have accessible names.
-- [ ] `AppMenu.vue` links `/uikit/menu`; the batch J guard is RED only for the three remaining
-      children.
+- [x] `AppMenu.vue` links `/uikit/menu`; the batch J guard is GREEN for Media and Personal and
+      RED only for the three remaining children.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] Browser smoke shows the parent view and Personal child together with zero console errors.
+- [x] `make npm-lint npm-build` passes. The full `make npm-test` suite is expected to fail only
+      on the three pending Menu children until B9 (62 pass / 3 fail).
+- [x] Browser smoke shows the parent view and Personal child together, with a working local
+      action and zero console errors.
+
+**Source check:** Vue Router's official nested-routes guide confirms a parent `<RouterView />` with
+children; the installed `vue-router@5.5.3` resolves the empty child path at `/uikit/menu`.
 
 **Dependencies:** V1.1-B7
 

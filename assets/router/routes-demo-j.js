@@ -17,5 +17,18 @@ export function createDemoJRoutes() {
             meta: { title: "Media" },
             component: () => import("../views/uikit/Media.vue"),
         },
+        {
+            path: "uikit/menu",
+            name: "menu",
+            component: () => import("../views/uikit/Menu.vue"),
+            children: [
+                {
+                    path: "",
+                    name: "menu-personal",
+                    meta: { title: "Menu — Personal" },
+                    component: () => import("../views/uikit/menu/PersonalDemo.vue"),
+                },
+            ],
+        },
     ];
 }

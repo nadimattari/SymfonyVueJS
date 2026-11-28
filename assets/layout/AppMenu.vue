@@ -27,6 +27,7 @@ const groups = [
             { label: "Message", icon: "pi pi-fw pi-comments", to: "/uikit/message" },
             { label: "File", icon: "pi pi-fw pi-cloud-upload", to: "/uikit/file" },
             { label: "Media", icon: "pi pi-fw pi-image", to: "/uikit/media" },
+            { label: "Menu", icon: "pi pi-fw pi-bars", to: "/uikit/menu" },
         ],
     },
     {
