@@ -70,7 +70,7 @@ flowchart LR
     PHP -->|symfonyvuejs-internal| Node["sf-node<br/>Node 22 tooling"]
 ```
 
-Only `sf-php` joins `internal-public-net`; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
+Only `sf-php` joins `internal-public-net`; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. `compose.dev.yaml` additionally publishes PostgreSQL on `127.0.0.1:5432` for local database tooling; UAT and prod never publish the database port. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
 
 The Makefile provides `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds. `make prod-up` creates `internal-public-net` if it does not already exist.
 

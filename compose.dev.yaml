@@ -9,3 +9,8 @@ services:
     sf-node:
         volumes:
             - ./:/app
+
+    sf-db:
+        ports:
+            # Local tooling only; never published by UAT or prod overlays.
+            - "127.0.0.1:5432:5432"
