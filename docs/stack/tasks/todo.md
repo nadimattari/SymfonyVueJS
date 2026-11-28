@@ -677,17 +677,21 @@ route record exists.
 **Description:** Add the first two batch I routes, lazy views, and the Message menu link.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-i.js` defines lazy `overlay` and `message` records and is spread before the
+- [x] `routes-demo-i.js` defines lazy `overlay` and `message` records and is spread before the
       catch-all in `assets/router/routes.js`.
-- [ ] `Overlay.vue` and `Messages.vue` use the installed `ToastService` through `useToast`; any
-      overlay-capable component declares `append-to="#overlay-target"` or `append-to="self"`.
-- [ ] `AppMenu.vue` links `/uikit/message` and keeps the existing `/uikit/overlay` link; no link
+- [x] `Overlay.vue` uses `useConfirm` with `<ConfirmDialog />` and a Dialog appended to
+      `#overlay-target`; `Messages.vue` uses `useToast` through the installed `ToastService`.
+      PrimeVue 5's `<Toast />` has no `appendTo` prop, so it portals to its own container while
+      a visible `role="status"` result remains in `<main>`; this is recorded for B16 docs.
+- [x] `AppMenu.vue` links `/uikit/message` and keeps the existing `/uikit/overlay` link; no link
       to a catch-all route is added.
 
 **Verification:**
-- [ ] The batch I guard is GREEN for Overlay and Message and RED only for File.
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] `tests/frontend/overlay-targets.test.js` stays green.
+- [x] The batch I guard is GREEN for Overlay and Message and RED only for File, so the full
+      `make npm-test` suite is expected to fail on that one pending case until B5.
+- [x] `make npm-lint npm-build` passes; `tests/frontend/overlay-targets.test.js` stays green.
+- [x] Browser smoke of both routes, including dialog open/close, confirmation accept, and a
+      toast, records zero console errors.
 
 **Dependencies:** V1.1-B3
 
