@@ -18,8 +18,8 @@ function ask() {
         header: "Confirm local choice",
         message: "This only changes demo text. Nothing is saved.",
         icon: "pi pi-exclamation-triangle",
-        acceptLabel: "Confirm",
-        rejectLabel: "Cancel",
+        acceptProps: { label: "Confirm", severity: "contrast" },
+        rejectProps: { label: "Cancel", severity: "contrast", outlined: true },
         appendTo: "#overlay-target",
         accept: () => {
             result.value = "Choice confirmed. Nothing was saved.";

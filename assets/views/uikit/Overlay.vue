@@ -16,8 +16,8 @@ function ask() {
         header: "Confirm demo action",
         message: "Confirm or cancel this local demo. Nothing is saved.",
         icon: "pi pi-exclamation-triangle",
-        acceptLabel: "Confirm",
-        rejectLabel: "Cancel",
+        acceptProps: { label: "Confirm", severity: "contrast" },
+        rejectProps: { label: "Cancel", severity: "contrast", outlined: true },
         appendTo: "#overlay-target",
         accept: () => {
             result.value = "Demo action confirmed. No data was changed.";
@@ -46,7 +46,12 @@ function ask() {
         >
             <h2 id="overlay-dialog-heading" class="text-lg font-semibold">Dialog and confirmation</h2>
             <div class="flex flex-wrap gap-2">
-                <Button label="Open dialog" icon="pi pi-window-maximize" @click="dialogVisible = true" />
+                <Button
+                    label="Open dialog"
+                    icon="pi pi-window-maximize"
+                    severity="contrast"
+                    @click="dialogVisible = true"
+                />
                 <Button
                     label="Ask for confirmation"
                     icon="pi pi-question-circle"
@@ -71,7 +76,7 @@ function ask() {
                 Close it to return focus to the trigger.
             </p>
             <template #footer>
-                <Button label="Close" autofocus @click="dialogVisible = false" />
+                <Button label="Close" severity="contrast" autofocus @click="dialogVisible = false" />
             </template>
         </Dialog>
         <ConfirmDialog />

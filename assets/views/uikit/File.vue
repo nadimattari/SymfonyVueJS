@@ -67,6 +67,7 @@ function clear() {
                 :max-file-size="1000000"
                 choose-label="Choose local files"
                 choose-icon="pi pi-upload"
+                :choose-button-props="{ severity: 'contrast' }"
                 @uploader="onSelect"
             />
             <p role="status" aria-live="polite" class="text-sm text-emerald-800 dark:text-emerald-300">
