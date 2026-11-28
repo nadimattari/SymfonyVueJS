@@ -383,7 +383,7 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 - [x] No secrets required for CI to pass.
 
 **Verification:**
-- [x] Workflow parsed locally and every gate command reproduced locally; a test PR can be confirmed after the commits are pushed.
+- [x] Workflow parsed locally and every gate command reproduced locally; GitHub Actions run `46150742558` at commit `6f98648` passed on a fresh checkout with no secrets.
 
 **Dependencies:** T12, T13
 
@@ -426,7 +426,7 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 
 **Verification:**
 - [x] All four files render on GitHub with no broken relative links.
-- [x] Task checkboxes match the final state at Checkpoint D; only the Checkpoint D gate remains open until final verification.
+- [x] Task checkboxes match the final verified state; all Checkpoint D gates are closed.
 
 **Dependencies:** None (write during implementation; update status as work completes)
 
@@ -437,8 +437,22 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 ---
 
 **Checkpoint D — Complete**
-- [ ] All gates green locally and in CI.
-- [ ] `make prod-config` validates and the prod image builds with worker mode.
-- [ ] Full Sakai demo renders without console errors.
-- [ ] Docs, ADRs, spec, plan, and task files match the implementation.
-- [ ] Ready for code review and merge.
+- [x] All gates green locally and in CI: PHPUnit 21 tests/106 assertions, PHPStan level 6, Composer validation, PHP-CS-Fixer dry run, ESLint, `node:test` 50 tests, Vite build, and GitHub Actions run `46150742558` on `6f98648`.
+- [x] `make prod-config` validates and the prod image builds with worker mode; the image contains `public/index.php`, `public/build/entrypoints.json`, `vendor/autoload.php`, `vendor/autoload_runtime.php`, and `bin/console`.
+- [x] Full Sakai demo renders without console errors: 20-route SPA/heading/target sweep, axe-core in light and dark themes, pa11y WCAG2AA, focus, keyboard, menu links, target sizes, and 320/768/1024/1440 viewport sweeps all clean. Popup-open → SPA-navigate reproduction passes on Input, Float Label, Invalid State, and Table with a stable `#overlay-target`, no stale popups, and focus on the new heading.
+- [x] Docs, ADRs, spec, plan, and task files match the implementation: 54 internal links resolve and `make help` matches all 29 README command entries.
+- [x] Required review personas completed; blockers and high findings resolved, deferred items recorded below. Ready for merge.
+
+### Review dispositions
+
+Resolved before sign-off:
+- Fresh-checkout CI built assets before `sf-node` was running; the build now runs after `make dev-up` and before PHPUnit, confirmed by GitHub Actions run `46150742558`.
+- The prod image started worker mode without source, vendor, or assets; it is now a self-contained multi-stage image with a runtime-only dev/UAT stage and `.dockerignore`.
+- `SpaShellTest` depended on `DemoApiTest` to create the schema; it now creates and drops its own test schema.
+- Overlay-capable PrimeVue components that defaulted to `body` now declare an explicit stable target, guarded by `tests/frontend/overlay-targets.test.js` (RED → GREEN).
+- `actions/checkout` is pinned to the immutable `v6.1.0` commit SHA; Sakai inventory, README a11y scope, Prettier spec wording, and prod TLS wording match the implementation.
+
+Deferred, with reasons:
+- A committed browser/E2E runtime regression suite (Playwright/Vitest) is not added: `SPEC-v1.md` explicitly defers browser/E2E testing and adding a runner would change V1 dependencies. The popup-open → navigation reproduction was run locally and is recorded above; the committed guard is static.
+- Static asset `Cache-Control` headers are not added: the finding is pre-existing, not introduced by these commits, and is not a release blocker.
+- Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion checks remain manual and untested. Automated axe/pa11y cleanliness is not WCAG 2.2 AA conformance.
