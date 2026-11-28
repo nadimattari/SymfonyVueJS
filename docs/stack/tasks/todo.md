@@ -456,3 +456,124 @@ Deferred, with reasons:
 - A committed browser/E2E runtime regression suite (Playwright/Vitest) is not added: `SPEC-v1.md` explicitly defers browser/E2E testing and adding a runner would change V1 dependencies. The popup-open → navigation reproduction was run locally and is recorded above; the committed guard is static.
 - Static asset `Cache-Control` headers are not added: the finding is pre-existing, not introduced by these commits, and is not a release blocker.
 - Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion checks remain manual and untested. Automated axe/pa11y cleanliness is not WCAG 2.2 AA conformance.
+
+---
+
+# V1.1 — Follow-up work
+
+Source spec: [`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md).
+Capability map: [`../plan/capability-map-v1.1.md`](../plan/capability-map-v1.1.md).
+Implementation plan: [`plan-v1.1.md`](plan-v1.1.md).
+
+## V1.1-A — Static asset cache headers
+
+### V1.1-A1 — Add the failing static Caddyfile guard
+
+**Description:** Add a `node:test` guard that reads the dev, UAT, and prod Caddyfiles and
+asserts the required hashed-asset policy before any Caddyfile is edited.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/static-asset-cache.test.js` asserts an immutable header for hashed
+      `/build/*` files, `no-cache` for `/build/entrypoints.json`, and unchanged API/Mercure/PHP
+      handlers in all three Caddyfiles.
+- [ ] The focused test is RED against the current Caddyfiles for the expected missing-header
+      reason.
+- [ ] The test uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
+
+**Verification:**
+- [ ] Focused test fails: `make dev-up` then
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/static-asset-cache.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** None
+
+**Files likely touched:**
+- `tests/frontend/static-asset-cache.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-A2 — Add cache headers to all three Caddyfiles
+
+**Description:** Implement the minimal Caddyfile changes that satisfy the new guard.
+
+**Acceptance criteria:**
+- [ ] A named matcher selects only hashed `/build/*` files with the approved extensions.
+- [ ] Hashed files get `Cache-Control: public, max-age=31536000, immutable`.
+- [ ] `/build/entrypoints.json` gets `Cache-Control: no-cache`; all other handlers remain as
+      shipped in V1.
+
+**Verification:**
+- [ ] Focused static test transitions RED → GREEN.
+- [ ] `make dev-config uat-config prod-config` all pass.
+
+**Dependencies:** V1.1-A1
+
+**Files likely touched:**
+- `docker/caddy/Caddyfile`
+- `docker/caddy/Caddyfile.uat`
+- `docker/caddy/Caddyfile.prod`
+
+**Scope:** S
+
+---
+
+### V1.1-A3 — Verify runtime headers and full gates
+
+**Description:** Confirm the policy against a running dev stack and rerun the project's full
+quality gates.
+
+**Acceptance criteria:**
+- [ ] A hashed asset from `entrypoints.json` returns `public, max-age=31536000, immutable`.
+- [ ] `entrypoints.json` returns `no-cache` and no `immutable`; shell, health, API, and Mercure
+      paths do not gain `immutable`.
+- [ ] `/`, `/uikit/formlayout`, and `/uikit/table` render with zero console errors.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [ ] `curl -sSI` checks listed in `SPEC-static-asset-cache.md` pass.
+- [ ] Browser sweep records zero console errors.
+
+**Dependencies:** V1.1-A2
+
+**Files likely touched:** None (verification only)
+
+**Scope:** S
+
+---
+
+### V1.1-A4 — Align docs and close the deferred finding
+
+**Description:** Record the shipped cache policy and close the deferred static-asset finding
+without rewriting the V1 spec.
+
+**Acceptance criteria:**
+- [ ] Runtime docs describe the hashed-asset policy and the `entrypoints.json` exception.
+- [ ] CI docs state that the static guard runs through `make npm-test`, with no workflow
+      change.
+- [ ] The V1.1-A tasks and checkpoint are closed in this tracker.
+
+**Verification:**
+- [ ] Internal links in changed docs resolve.
+- [ ] `make help` still matches the README command table.
+- [ ] `git status` is clean after the scoped commit.
+
+**Dependencies:** V1.1-A3
+
+**Files likely touched:**
+- `docs/stack/README.md`
+- `docs/stack/ci.md`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+## Checkpoint V1.1-A — Static asset cache headers complete
+
+- [ ] Focused static test proven RED → GREEN.
+- [ ] Dev/UAT/prod compose configs validate.
+- [ ] Runtime headers, full gates, and zero-console-error sweep pass.
+- [ ] Docs and tracker match implementation.
+
