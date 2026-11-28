@@ -1,15 +1,51 @@
 <script setup>
-import { ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 
 import { focusRouteContent } from "../router/accessibility.js";
+import {
+    DESKTOP_MEDIA_QUERY,
+    isMenuExpanded,
+    nextMenuState,
+    resetMenuState,
+} from "./layout-state.js";
+import AppFooter from "./AppFooter.vue";
+import AppSidebar from "./AppSidebar.vue";
 import AppTopbar from "./AppTopbar.vue";
 
 const main = ref(null);
+const topbar = ref(null);
 const route = useRoute();
 const darkMode = ref(false);
 const menuCollapsed = ref(false);
 const mobileMenuOpen = ref(false);
+let restoreMenuFocus = false;
+
+// Tailwind's `lg` breakpoint and this matchMedia query share one boundary:
+// https://tailwindcss.com/docs/responsive-design
+// https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia
+const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+const desktop = ref(desktopQuery.matches);
+const menuExpanded = computed(() =>
+    isMenuExpanded({
+        desktop: desktop.value,
+        menuCollapsed: menuCollapsed.value,
+        mobileMenuOpen: mobileMenuOpen.value,
+    }),
+);
+
+function onBreakpointChange(event) {
+    desktop.value = event.matches;
+
+    const next = resetMenuState();
+    menuCollapsed.value = next.menuCollapsed;
+    mobileMenuOpen.value = next.mobileMenuOpen;
+    restoreMenuFocus = false;
+}
+
+// https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event
+onMounted(() => desktopQuery.addEventListener("change", onBreakpointChange));
+onBeforeUnmount(() => desktopQuery.removeEventListener("change", onBreakpointChange));
 
 // Tailwind's custom dark variant is driven by .p-dark:
 // https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually
@@ -23,20 +59,51 @@ watch(
 
 watch(
     () => route.fullPath,
-    () => {
+    async () => {
+        // Route navigation owns focus, so it must not be stolen by the menu.
+        restoreMenuFocus = false;
         mobileMenuOpen.value = false;
+        // History navigation can close an inert dialog; focus only after the
+        // DOM patch removes inert from the background.
+        await nextTick();
         focusRouteContent(main.value);
     },
     { flush: "post" },
 );
 
-function toggleMenu() {
-    if (window.innerWidth <= 991) {
-        mobileMenuOpen.value = !mobileMenuOpen.value;
-        return;
-    }
+// Inert background nodes are removed before this post-flush watcher runs.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/inert
+watch(
+    mobileMenuOpen,
+    (open) => {
+        if (open || !restoreMenuFocus) {
+            return;
+        }
 
-    menuCollapsed.value = !menuCollapsed.value;
+        restoreMenuFocus = false;
+        topbar.value?.focusMenuButton();
+    },
+    { flush: "post" },
+);
+
+function toggleMenu() {
+    const next = nextMenuState({
+        desktop: desktop.value,
+        menuCollapsed: menuCollapsed.value,
+        mobileMenuOpen: mobileMenuOpen.value,
+    });
+
+    menuCollapsed.value = next.menuCollapsed;
+    mobileMenuOpen.value = next.mobileMenuOpen;
+
+    if (next.mobileMenuOpen) {
+        restoreMenuFocus = false;
+    }
+}
+
+function closeMobileMenu({ restoreFocus = false } = {}) {
+    restoreMenuFocus = restoreFocus;
+    mobileMenuOpen.value = false;
 }
 
 function toggleDarkMode() {
@@ -49,46 +116,47 @@ function toggleDarkMode() {
     <div class="layout-wrapper min-h-screen bg-surface-0 text-color dark:bg-surface-950">
         <a
             href="#main-content"
-            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-contrast"
+            class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-emerald-700 focus:px-4 focus:py-2 focus:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"
+            :inert="mobileMenuOpen"
         >
             Skip to content
         </a>
 
-        <AppTopbar
-            :dark-mode="darkMode"
-            @toggle-menu="toggleMenu"
-            @toggle-dark="toggleDarkMode"
+        <!-- Sidebar precedes the background in DOM order so desktop Tab order
+             follows the visual left-to-right layout. It stays outside the inert
+             wrapper so the mobile dialog remains interactive. -->
+        <AppSidebar
+            :collapsed="menuCollapsed"
+            :mobile-open="mobileMenuOpen"
+            @close="closeMobileMenu"
         />
-
-        <aside
-            id="layout-sidebar"
-            class="layout-sidebar fixed left-0 top-14 z-20 hidden border-r border-surface bg-surface-0 p-4 dark:bg-surface-900 lg:block"
-            :class="[
-                mobileMenuOpen ? 'block w-64' : 'hidden lg:block',
-                menuCollapsed ? 'lg:w-16' : 'lg:w-64',
-            ]"
-        >
-            <p class="text-sm text-muted-color">Sakai navigation</p>
-        </aside>
 
         <div
             v-if="mobileMenuOpen"
-            class="layout-mask fixed inset-0 z-10 bg-black/40 lg:hidden"
+            class="layout-mask fixed inset-0 z-30 bg-black/40"
             aria-hidden="true"
-            @click="mobileMenuOpen = false"
+            @click="closeMobileMenu({ restoreFocus: true })"
         ></div>
 
-        <div
-            class="layout-main-container pt-14 transition-[margin] duration-200"
-            :class="menuCollapsed ? 'lg:ml-16' : 'lg:ml-64'"
-        >
-            <main id="main-content" ref="main" class="layout-main p-4 lg:p-6" tabindex="-1">
-                <RouterView />
-            </main>
+        <div :inert="mobileMenuOpen">
+            <AppTopbar
+                ref="topbar"
+                :dark-mode="darkMode"
+                :menu-expanded="menuExpanded"
+                @toggle-menu="toggleMenu"
+                @toggle-dark="toggleDarkMode"
+            />
 
-            <footer class="layout-footer border-t border-surface px-4 py-3 text-sm text-muted-color">
-                PrimeVue 5 · Symfony Reprise
-            </footer>
+            <div
+                class="layout-main-container pt-14 transition-[margin] duration-200 motion-reduce:transition-none"
+                :class="menuCollapsed ? 'lg:ml-16' : 'lg:ml-64'"
+            >
+                <main id="main-content" ref="main" class="layout-main p-4 lg:p-6" tabindex="-1">
+                    <RouterView />
+                </main>
+
+                <AppFooter />
+            </div>
         </div>
     </div>
 </template>

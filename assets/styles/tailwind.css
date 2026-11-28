@@ -9,4 +9,13 @@
     --color-link-hover: #065f46;
 }
 
+/* Manual dark mode is driven by .p-dark, so the link tokens need an override
+   there too. https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually */
+@layer base {
+    .p-dark {
+        --color-link: #34d399;
+        --color-link-hover: #6ee7b7;
+    }
+}
+
 @custom-variant dark (&:where(.p-dark, .p-dark *));
