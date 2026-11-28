@@ -90,6 +90,26 @@ describe("application routes", () => {
         assert.equal(typeof route.matched[1].components.default, "function");
     });
 
+    it("routes the tree demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/uikit/tree");
+
+        assert.equal(route.name, "tree");
+        assert.equal(route.meta.title, "Tree");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the panel demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/uikit/panel");
+
+        assert.equal(route.name, "panel");
+        assert.equal(route.meta.title, "Panel");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
     it("routes the empty page demo behind the Sakai layout", () => {
         const route = routerForTests().resolve("/pages/empty");
 
