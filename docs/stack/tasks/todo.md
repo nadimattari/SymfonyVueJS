@@ -398,18 +398,18 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 **Description:** Document the starter and record the non-obvious decisions.
 
 **Acceptance criteria:**
-- `README.md` describes the stack, three environments, commands, and PrimeUI license handling.
-- ADRs cover: Reprise now vs deferral, PostgreSQL 19.0, JS→TS plan, PrimeVue 5 Community license, three-env matrix, and the prod public/private network split.
-- `docs/stack/`, `docs/stack/plan/`, `docs/stack/tasks/`, `docs/app/`, `docs/app/plan/`, `docs/app/tasks/` exist with placeholders.
-- All internal links resolve.
+- [x] `README.md` describes the stack, three environments, commands, and PrimeUI license handling.
+- [x] ADRs cover: Reprise now vs deferral, PostgreSQL 19.0, JS→TS plan, PrimeVue 5 Community license, three-env matrix, and the prod public/private network split.
+- [x] `docs/stack/`, `docs/stack/plan/`, `docs/stack/tasks/`, `docs/app/`, `docs/app/plan/`, `docs/app/tasks/` exist with placeholders.
+- [x] All internal links resolve.
 
 **Verification:**
-- Link check over `README.md` and `docs/**`
-- `make help` output matches README command table
+- [x] Link check over `README.md` and `docs/**`
+- [x] `make help` output matches README command table
 
 **Dependencies:** T1b, T14
 
-**Files:** `README.md`, `docs/stack/adr/0001-reprise-now.md`, `docs/stack/adr/0002-postgres-19.md`, `docs/stack/adr/0003-js-to-ts.md`, `docs/stack/adr/0004-prod-network-split.md`, `docs/app/README.md`
+**Files:** `README.md`, `docs/stack/README.md`, `docs/app/README.md`, `docs/stack/adr/0001-reprise-now.md`, `docs/stack/adr/0002-postgres-19.md`, `docs/stack/adr/0003-js-to-ts.md`, `docs/stack/adr/0004-prod-network-split.md`, `docs/stack/adr/0005-primevue-community-license.md`, `docs/stack/adr/0006-three-environment-matrix.md`
 
 **Scope:** M
 

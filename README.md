@@ -2,20 +2,33 @@
 
 A greenfield starter for larger Symfony projects.
 
-The target stack combines a Symfony 7.4 LTS API, PostgreSQL, FrankenPHP/Caddy with an embedded Mercure hub, and a Vue 3 SPA built with PrimeVue 5 and the full Sakai demo. The SPA shell is rendered by Twig and its assets are built by Symfony Reprise with Vite.
+The stack combines a Symfony 7.4 LTS API, PostgreSQL 19.0, FrankenPHP/Caddy with an embedded Mercure hub, and a Vue 3 SPA built with PrimeVue 5 and the full Sakai demo. The SPA shell is rendered by Twig and its assets are built by Symfony Reprise with Vite.
 
 ## Current state
 
-The V1 specification and implementation plan are approved, but the stack itself is not implemented yet. Use this repository as the blueprint for the starter, not as a runnable application until the foundation, API, web, quality, and documentation tasks are completed.
+The V1 starter is implemented: foundation, API, Twig shell, full Sakai demo, quality gates, CI, and documentation are in place. Use [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md) for the authoritative checklist and final checkpoint status.
 
-## Goals
+## Quick start
 
-- Provide a stable base for larger Symfony applications.
-- Keep the full Sakai demo as a working example; the application developer is responsible for trimming it for a real app.
-- Keep the frontend in JavaScript for the initial release, leaving a clean path to the later strict-TypeScript main-repo release.
-- Keep environment-specific behavior explicit for local development, Raspberry Pi test/UAT, and VPS production.
+```bash
+make dev-config
+make dev-build
+docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-php composer install --no-interaction --prefer-dist --no-progress
+docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-node npm ci
+make dev-up
+make npm-build
+```
 
-## Planned stack
+Open `http://localhost:9180`. Add your own PrimeUI key to git-ignored `.env.local` if you need the licensed demo components; the app boots without it.
+
+Run all local gates with:
+
+```bash
+make dev-test
+make npm-lint npm-test npm-build
+```
+
+## Stack
 
 | Layer           | Choice                                                                                         |
 |-----------------|------------------------------------------------------------------------------------------------|
@@ -26,7 +39,7 @@ The V1 specification and implementation plan are approved, but the stack itself 
 | Frontend assets | Node 22, Vite 8, Symfony Reprise, no Webpack Encore                                            |
 | UI              | Vue 3.5, PrimeVue 5.0.5 Community, `@primeuix/themes`, PrimeIcons, Tailwind 4, full Sakai demo |
 | Language style  | JavaScript for V1; PHP and JS/Vue use 4-space indentation                                      |
-| Quality gates   | PHPUnit, PHPStan level 6, ESLint, Prettier, `node:test`, GitHub Actions                        |
+| Quality gates   | PHPUnit, PHPStan level 6, PHP-CS-Fixer, ESLint, Prettier config, `node:test`, GitHub Actions   |
 
 ## Architecture
 
@@ -44,20 +57,20 @@ flowchart TD
     Static --> Files["Built frontend files"]
 ```
 
-Symfony renders the SPA shell. Caddy serves extensionless client routes through that shell while leaving API, asset, and Mercure paths untouched. The PrimeVue license key is read only from the environment and injected through Twig into `window.PRIMEUI_LICENSE_KEY`; it is never committed.
+Symfony renders the SPA shell. Caddy serves extensionless client routes through that shell while leaving API, asset, and Mercure paths untouched. State changes that alter the shell are documented in [`docs/stack/adr/`](docs/stack/adr/).
 
 ### PrimeUI license key
 
 Set `PRIMEUI_LICENSE_KEY` in git-ignored `.env.local` where the source tree is mounted (`dev`/`uat`), or inject it into the container environment from your secret store in `prod`. Leave it unset in committed `.env*` files: Docker Compose passes those files into containers as real environment variables, which would otherwise override `.env.local` and mask the key. Symfony falls back to an empty string when the variable is absent, so an unconfigured app still boots and shows the expected license notice.
 
-PrimeUI licenses are per developer, not per project: one licensed developer may build unlimited applications with the same key. Community keys renew annually; never publish or distribute the key for others to use. Sources: [Community License](https://primeui.dev/licenses/community), [Commercial License](https://primeui.dev/licenses/commercial), [PrimeVue configuration](https://primevue.org/configuration/#license).
+PrimeUI licenses are per developer, not per project: one licensed developer may build unlimited applications with the same key. Community keys renew annually; never publish or distribute the key for others to use. Sources: [Community License](https://primeui.dev/licenses/community), [Commercial License](https://primeui.dev/licenses/commercial), [PrimeVue configuration](https://primevue.org/configuration/#license), and [ADR-0005](docs/stack/adr/0005-primevue-community-license.md).
 
 ## Environments
 
 | Environment | Target             | Transport / port                                                                |
 |-------------|--------------------|---------------------------------------------------------------------------------|
 | `dev`       | Local Docker       | Plain HTTP on port 9180                                                         |
-| `test/uat`  | ARM64 Raspberry Pi | Plain HTTP on LAN port 9180                                                     |
+| `uat`       | ARM64 Raspberry Pi | Plain HTTP on LAN port 9180                                                     |
 | `prod`      | VPS                | HTTPS terminated by the shared Caddy proxy; FrankenPHP worker mode on port 9180 |
 
 Prod traffic flows through the VPS's shared Caddy proxy:
@@ -70,9 +83,62 @@ flowchart LR
     PHP -->|symfonyvuejs-internal| Node["sf-node<br/>Node 22 tooling"]
 ```
 
-Only `sf-php` joins `internal-public-net`; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. `compose.dev.yaml` additionally publishes PostgreSQL on `127.0.0.1:5432` for local database tooling; UAT and prod never publish the database port. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md).
+Only `sf-php` joins `internal-public-net`; PostgreSQL and Node stay on the private `symfonyvuejs-internal` network. Dev and UAT keep all containers on one Docker network so every service is reachable locally. `compose.dev.yaml` additionally publishes PostgreSQL on `127.0.0.1:5432` for local database tooling; UAT and prod never publish the database port. See [ADR-0004](docs/stack/adr/0004-prod-network-split.md) and [ADR-0006](docs/stack/adr/0006-three-environment-matrix.md).
 
-The Makefile provides `dev-*`, `uat-*`, and `prod-*` targets for config validation, image builds, stack lifecycle, tests, linting, and frontend builds. `make prod-up` creates `internal-public-net` if it does not already exist.
+## Commands
+
+`make help` prints the same targets and descriptions as the tables below.
+
+### Dev
+
+| Command | Description |
+|---------|-------------|
+| `make help` | Outputs this help screen |
+| `make dev-config` | Validates the development compose stack |
+| `make dev-build` | Builds the development images |
+| `make dev-up` | Starts the development stack in detached mode |
+| `make dev-down` | Stops the development stack |
+| `make dev-test` | Runs PHPUnit, PHPStan, formatter check, and Composer validation in sf-php |
+| `make dev-sh` | Connects to the development FrankenPHP container |
+| `make dev-composer` | Runs composer, example: make dev-composer c='req symfony/orm-pack' |
+| `make dev-sf` | Runs a Symfony command, example: make dev-sf c=about |
+| `make dev-cc` | Clears the Symfony cache |
+
+### UAT
+
+| Command | Description |
+|---------|-------------|
+| `make uat-config` | Validates the UAT compose stack |
+| `make uat-build` | Builds the UAT images |
+| `make uat-up` | Starts the UAT stack on port 9180 |
+| `make uat-down` | Stops the UAT stack |
+| `make uat-test` | Runs PHPUnit in the UAT stack |
+| `make uat-sh` | Connects to the UAT FrankenPHP container |
+
+### Prod
+
+| Command | Description |
+|---------|-------------|
+| `make prod-config` | Validates the production compose stack |
+| `make prod-build` | Builds the production images |
+| `make prod-network` | Creates the shared public network if missing |
+| `make prod-up` | Starts the production stack |
+| `make prod-down` | Stops the production stack |
+| `make prod-test` | Runs PHPUnit in the production stack |
+| `make prod-sh` | Connects to the production FrankenPHP container |
+
+### Frontend
+
+| Command | Description |
+|---------|-------------|
+| `make npm-install` | Installs frontend dependencies in sf-node |
+| `make npm-ci` | Installs frontend dependencies from the lock file in sf-node |
+| `make npm-lint` | Runs ESLint in sf-node |
+| `make npm-test` | Runs frontend tests in sf-node |
+| `make npm-build` | Builds production assets in sf-node |
+| `make npm-watch` | Rebuilds assets on change in sf-node |
+
+CI uses the same targets; see [`docs/stack/ci.md`](docs/stack/ci.md).
 
 ## V1 scope
 
@@ -87,8 +153,29 @@ Included:
 Deferred:
 
 - Strict TypeScript conversion.
-- Authentication, mail, observability, multi-tenancy, and domain features.
+- Authentication behavior, mail, observability, multi-tenancy, and domain features. Static auth routes are demo UI only.
 - End-to-end browser tests and alternative bundlers.
+
+## Decision records
+
+- [ADR-0001: Symfony Reprise with Vite](docs/stack/adr/0001-reprise-now.md)
+- [ADR-0002: PostgreSQL 19.0](docs/stack/adr/0002-postgres-19.md)
+- [ADR-0003: JavaScript now, strict TypeScript later](docs/stack/adr/0003-js-to-ts.md)
+- [ADR-0004: Production public/private network split](docs/stack/adr/0004-prod-network-split.md)
+- [ADR-0005: PrimeVue 5 Community license](docs/stack/adr/0005-primevue-community-license.md)
+- [ADR-0006: Three-environment matrix](docs/stack/adr/0006-three-environment-matrix.md)
+
+## Documentation
+
+- [Stack documentation index](docs/stack/README.md)
+- [V1 specification](docs/stack/plan/SPEC-v1.md)
+- [Capability map](docs/stack/plan/capability-map.md)
+- [Implementation plan](docs/stack/tasks/plan.md)
+- [Task tracker](docs/stack/tasks/todo.md)
+- [CI guide](docs/stack/ci.md)
+- [Application documentation placeholder](docs/app/README.md)
+
+Project documentation belongs at the repository root or under the root-level `docs/` tree. Applications built from this starter should use [`docs/app/`](docs/app/).
 
 ## Repository layout
 
@@ -97,13 +184,20 @@ README.md                 Project overview
 AGENTS.md                 Agent workflow instructions
 THIRD_PARTY_NOTICES.md    Vendored agent-skills provenance
 docs/stack/               Starter/stack documentation
+docs/stack/adr/           Architecture decision records
 docs/stack/plan/          Approved V1 spec and capability map
 docs/stack/tasks/         Implementation plan and task list
 docs/app/                 Placeholders for applications built from the starter
+docs/app/plan/            Application planning placeholders
+docs/app/tasks/           Application task placeholders
 .opencode/                Vendored Addy Osmani agents/skills only
 ```
 
-The `.opencode/` directory is reserved for the vendored upstream pack. Project documentation belongs at the repository root or under the root-level `docs/` tree.
+The `.opencode/` directory is reserved for the vendored upstream pack.
+
+## Contributing
+
+Follow [`AGENTS.md`](AGENTS.md). Changes should keep the V1 scope intact, update [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md), and pass the local gates plus the relevant browser/accessibility checks before merge. Review personas and skills under `.opencode/` are vendored upstream tooling.
 
 ## Sources
 
