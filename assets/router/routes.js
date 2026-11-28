@@ -1,5 +1,6 @@
 import { createDemoARoutes } from "./routes-demo-a.js";
 import { createDemoBRoutes } from "./routes-demo-b.js";
+import { createDemoCRoutes } from "./routes-demo-c.js";
 
 /**
  * Builds the route table with injected components so it can be tested without
@@ -16,6 +17,7 @@ export function createAppRoutes({ AppLayout, Dashboard, CrudDemo, NotFoundView }
             children: [
                 ...createDemoARoutes({ Dashboard, CrudDemo }),
                 ...createDemoBRoutes(),
+                ...createDemoCRoutes(),
                 { path: ":pathMatch(.*)*", name: "not-found", meta: { title: "Page not found" }, component: NotFoundView },
             ],
         },

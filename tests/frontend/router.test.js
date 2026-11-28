@@ -50,6 +50,26 @@ describe("application routes", () => {
         assert.equal(typeof route.matched[1].components.default, "function");
     });
 
+    it("routes the empty page demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/pages/empty");
+
+        assert.equal(route.name, "empty");
+        assert.equal(route.meta.title, "Empty Page");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the timeline demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/pages/timeline");
+
+        assert.equal(route.name, "timeline");
+        assert.equal(route.meta.title, "Timeline");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
     it("renders unknown paths inside the same Sakai layout", () => {
         const route = routerForTests().resolve("/demos/5");
 

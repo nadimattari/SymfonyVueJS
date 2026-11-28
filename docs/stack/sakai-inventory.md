@@ -14,10 +14,11 @@ imports are verified against <https://primevue.org/vite/#verify>.
 
 ```mermaid
 flowchart LR
-    Upstream["28 primary upstream routes"] --> Covered["4 covered"]
+    Upstream["28 primary upstream routes"] --> Covered["6 covered"]
     Upstream --> Partial["1 partial"]
-    Upstream --> Pending["23 pending"]
+    Upstream --> Pending["21 pending"]
     Covered --> Batch1["T10 + T11 batch 1"]
+    Covered --> Batch2["T11 batch 2"]
     Partial --> CatchAll["local catch-all"]
     Pending --> Batches["later T11 batches"]
 ```
@@ -53,8 +54,8 @@ reference router nests four paths under one unnamed parent record.
 | 17 | `/uikit/misc` | `misc` | `views/uikit/Misc.vue` | Pending | Remove `badgeClass` and `p-button-warning`; local avatar images. |
 | 18 | `/blocks` | `blocks` | `views/utilities/Blocks.vue` | Pending | Needs a local `BlockViewer` implementation and block images; code snippets contain v3 residue. |
 | 19 | `/utilities/icons` | `icons` | `views/utilities/Icons.vue` | Pending | Needs a local `icons.json` fixture. |
-| 20 | `/pages/timeline` | `timeline` | `views/pages/Timeline.vue` | Pending | Remove `p-button-text`; local product image. |
-| 21 | `/pages/empty` | `empty` | `views/pages/Empty.vue` | Pending | Static page; local `.card` styling is already replaced by Tailwind utility classes. |
+| 20 | `/pages/timeline` | `timeline` | `views/pages/Timeline.vue` | Covered | `timeline` in `routes-demo-c.js`; JS port with explicit Timeline/Card imports, static inline events, Tailwind-only markers, no product images or legacy SCSS. |
+| 21 | `/pages/empty` | `empty` | `views/pages/Empty.vue` | Covered | `empty` in `routes-demo-c.js`; minimal JS page using Tailwind surface classes. |
 | 22 | `/pages/crud` | `crud` | `views/pages/Crud.vue` | Covered | `crud` in `routes-demo-a.js`; read-only Demo API instead of ProductService, and no auth meta. |
 | 23 | `/documentation` | `documentation` | `views/utilities/Documentation.vue` | Covered | `documentation` in `routes-demo-b.js`; rewritten for this stack, no legacy `app-code` SCSS. |
 | 24 | `/landing` | `landing` | `views/pages/Landing.vue` | Pending | Top-level upstream page; needs six local widgets and landing images. |
@@ -86,6 +87,7 @@ reference router nests four paths under one unnamed parent record.
 | Assets/data | No `/demo/images/**`, `/demo/data/**`, or upstream demo endpoints are copied verbatim. | Keep the starter small; later batches use inline data or local fixtures. |
 | Form purpose | Form Layout inputs carry WCAG 1.3.5 `autocomplete` tokens; the State control does not. | PrimeVue 5 `Select` renders a `<span role="combobox">`, not a native input, so `address-level1` cannot be exposed. The demo collects no data; the control keeps its accessible name via `aria-labelledby`. |
 | Menu | `AppMenu.vue` currently omits several upstream entries, including Invalid State, Tree, Menu, Message, File, Charts, Misc, Blocks, Icons, Landing, and Auth. | Routes and menu are ported together in later batches to avoid dead links. |
+| Timeline | Static event data, Tailwind marker colors, and no "Read more" button or product image. | Starter has no demo asset tree; a no-op button would add a dead control. |
 
 ## Batch ledger
 
@@ -93,4 +95,5 @@ reference router nests four paths under one unnamed parent record.
 |---|---|---|---|
 | T10 | `/`, `/pages/crud`, `/pages/crud/:demoId` | `Dashboard.vue`, `CrudDemo.vue`, `DemoTable.vue`, `routes-demo-a.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, `dev-test`, browser, axe/pa11y |
 | T11 batch 1 | `/uikit/formlayout`, `/documentation` | `FormLayout.vue`, `Documentation.vue`, `routes-demo-b.js`, `routes.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, browser, axe/pa11y |
+| T11 batch 2 | `/pages/empty`, `/pages/timeline` | `Empty.vue`, `Timeline.vue`, `routes-demo-c.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `npm run lint`, `npm run build`, `npm test`, browser, axe/pa11y |
 | Later | Remaining rows above | ≤5 files per batch | Same gates, repeated per batch |
