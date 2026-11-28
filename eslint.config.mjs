@@ -1,19 +1,19 @@
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
+import { defineConfig, globalIgnores } from "eslint/config";
 import pluginVue from "eslint-plugin-vue";
 
+// Flat config names and precedence: https://eslint.org/docs/latest/use/configure/configuration-files
 export default defineConfig([
+    globalIgnores([
+        "node_modules/**",
+        "vendor/**",
+        "var/**",
+        "public/bundles/**",
+        "public/build/**",
+    ]),
     {
-        ignores: [
-            "node_modules/**",
-            "vendor/**",
-            "var/**",
-            "public/bundles/**",
-            "public/build/**",
-        ],
-    },
-    {
-        files: ["**/*.js"],
+        name: "symfonyvuejs/javascript",
+        files: ["assets/**/*.js", "tests/frontend/**/*.js", "vite.config.js", "eslint.config.mjs"],
         plugins: {
             js,
         },
@@ -27,6 +27,7 @@ export default defineConfig([
         },
     },
     {
+        name: "symfonyvuejs/vue",
         files: ["assets/**/*.vue"],
         // Source: https://eslint.vuejs.org/user-guide/#applying-the-configs-to-a-subset-of-files
         extends: [pluginVue.configs["flat/recommended"]],

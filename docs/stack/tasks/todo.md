@@ -168,7 +168,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Dependencies:** T5
 
-**Files:** `assets/service/api.js`, `assets/types/contracts.js`, `tests/frontend/api.test.js`, `docs/stack/contracts.md`, `package.json`, `package-lock.json`, `eslint.config.js`
+**Files:** `assets/service/api.js`, `assets/types/contracts.js`, `tests/frontend/api.test.js`, `docs/stack/contracts.md`, `package.json`, `package-lock.json`, `eslint.config.mjs`
 
 **Scope:** S
 
@@ -231,7 +231,7 @@ Implementation plan: [`plan.md`](plan.md)
 
 **Dependencies:** T7
 
-**Files:** `package.json`, `package-lock.json`, `eslint.config.js`, `vite.config.js`, `postcss.config.cjs`, `assets/app.js`, `assets/App.vue`, `assets/layout/AppLayout.vue`, `assets/views/HomeView.vue`, `assets/views/NotFoundView.vue`, `assets/router/index.js`, `assets/router/routes.js`, `assets/router/accessibility.js`, `assets/styles/app.css`, `assets/styles/tailwind.css`, `src/Controller/SpaController.php`, `templates/base.html.twig`, `tests/frontend/router.test.js`, `tests/frontend/router-accessibility.test.js`, `tests/php/Web/SpaShellTest.php`
+**Files:** `package.json`, `package-lock.json`, `eslint.config.mjs`, `vite.config.js`, `postcss.config.cjs`, `assets/app.js`, `assets/App.vue`, `assets/layout/AppLayout.vue`, `assets/views/HomeView.vue`, `assets/views/NotFoundView.vue`, `assets/router/index.js`, `assets/router/routes.js`, `assets/router/accessibility.js`, `assets/styles/app.css`, `assets/styles/tailwind.css`, `src/Controller/SpaController.php`, `templates/base.html.twig`, `tests/frontend/router.test.js`, `tests/frontend/router-accessibility.test.js`, `tests/php/Web/SpaShellTest.php`
 
 **Scope:** M
 
@@ -356,13 +356,13 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 **Description:** Finalize ESLint flat config and Prettier with 4-space JS/Vue indentation.
 
 **Acceptance criteria:**
-- `.prettierrc` sets `tabWidth: 4`.
-- `eslint.config.mjs` covers `assets/**/*.js`, `*.vue`, and `vite.config.js`.
-- `npm run lint` and `npm run test:js` are green.
+- [x] `.prettierrc` sets `tabWidth: 4`.
+- [x] `eslint.config.mjs` covers `assets/**/*.js`, `*.vue`, and `vite.config.js`.
+- [x] `npm run lint` and `npm run test:js` are green.
 
 **Verification:**
-- `npm run lint && npm run test:js` in `sf-node`
-- `grep tabWidth .prettierrc`
+- [x] `npm run lint && npm run test:js` in `sf-node`
+- [x] `grep tabWidth .prettierrc`
 
 **Dependencies:** T6
 

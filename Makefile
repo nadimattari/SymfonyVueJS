@@ -111,7 +111,7 @@ npm-install: ## Installs frontend dependencies in sf-node
 npm-ci: ## Installs frontend dependencies from the lock file in sf-node
 	@$(NODE_CONT) npm ci
 
-npm-lint: ## Runs ESLint/Prettier in sf-node
+npm-lint: ## Runs ESLint in sf-node
 	@$(NPM) run lint
 
 npm-test: ## Runs frontend tests in sf-node
