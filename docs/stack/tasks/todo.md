@@ -652,16 +652,16 @@ change.
 route record exists.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/routes-demo-i.test.js` asserts `/uikit/overlay`, `/uikit/message`, and
+- [x] `tests/frontend/routes-demo-i.test.js` asserts `/uikit/overlay`, `/uikit/message`, and
       `/uikit/file` resolve to names `overlay`, `message`, and `file` with titles Overlay,
       Message, and File.
-- [ ] Each route is nested under `AppLayout` with a lazy child component.
-- [ ] The guard is RED for all three paths; unknown paths still resolve to `not-found`.
+- [x] Each route is nested under `AppLayout` with a lazy child component.
+- [x] The guard is RED for all three paths; unknown paths still resolve to `not-found`.
 
 **Verification:**
-- [ ] Focused test fails:
+- [x] Focused test fails with all three paths resolving to `not-found`:
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-i.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** V1.1-B2
 
