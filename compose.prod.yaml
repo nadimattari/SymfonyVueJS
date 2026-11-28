@@ -1,6 +1,7 @@
 services:
     sf-php:
         build:
+            target: prod
             args:
                 CADDYFILE: docker/caddy/Caddyfile.prod
                 PHP_INI: production

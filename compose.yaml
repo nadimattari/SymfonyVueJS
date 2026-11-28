@@ -5,6 +5,7 @@ services:
         build:
             context: .
             dockerfile: docker/php/Dockerfile
+            target: dev
             args:
                 CADDYFILE: docker/caddy/Caddyfile
                 PHP_INI: development
