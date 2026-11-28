@@ -28,6 +28,24 @@ export function createDemoJRoutes() {
                     meta: { title: "Menu — Personal" },
                     component: () => import("../views/uikit/menu/PersonalDemo.vue"),
                 },
+                {
+                    path: "seat",
+                    name: "menu-seat",
+                    meta: { title: "Menu — Seat" },
+                    component: () => import("../views/uikit/menu/SeatDemo.vue"),
+                },
+                {
+                    path: "payment",
+                    name: "menu-payment",
+                    meta: { title: "Menu — Payment" },
+                    component: () => import("../views/uikit/menu/PaymentDemo.vue"),
+                },
+                {
+                    path: "confirmation",
+                    name: "menu-confirmation",
+                    meta: { title: "Menu — Confirmation" },
+                    component: () => import("../views/uikit/menu/ConfirmationDemo.vue"),
+                },
             ],
         },
     ];

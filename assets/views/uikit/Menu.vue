@@ -3,7 +3,12 @@ defineOptions({ name: "MenuDemo" });
 
 // Nested routes are rendered by the parent view:
 // https://router.vuejs.org/guide/essentials/nested-routes.html
-const links = [{ to: "/uikit/menu", label: "Personal" }];
+const links = [
+    { to: "/uikit/menu", label: "Personal" },
+    { to: "/uikit/menu/seat", label: "Seat" },
+    { to: "/uikit/menu/payment", label: "Payment" },
+    { to: "/uikit/menu/confirmation", label: "Confirmation" },
+];
 </script>
 
 <!-- Adapted from upstream Sakai Menu.vue: https://github.com/primefaces/sakai-vue/blob/master/src/views/uikit/Menu.vue -->

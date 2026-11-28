@@ -843,18 +843,21 @@ children; the installed `vue-router@5.5.3` resolves the empty child path at `/ui
 **Description:** Complete batch J with Seat, Payment, and Confirmation children.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-j.js` defines lazy `menu-seat`, `menu-payment`, and `menu-confirmation`
+- [x] `routes-demo-j.js` defines lazy `menu-seat`, `menu-payment`, and `menu-confirmation`
       children with titles "Menu — Seat", "Menu — Payment", and "Menu — Confirmation".
-- [ ] The child views use local fixtures; `ConfirmationDemo.vue` uses `useConfirm` with
-      `<ConfirmDialog />` and `<Toast />`, and any overlay-capable component has an explicit
-      stable `append-to`.
-- [ ] `Menu.vue` links all four children; the focused batch J test is fully GREEN.
+- [x] The child views use local fixtures; `ConfirmationDemo.vue` uses `useConfirm` with
+      `<ConfirmDialog />` and `<Toast />`, and the confirm options set
+      `appendTo: "#overlay-target"`. No other overlay-capable component is used. Toast keeps the
+      same PrimeVue 5 portal exception recorded in B4.
+- [x] `Menu.vue` links all four children; the focused batch J test is fully GREEN.
 
 **Verification:**
-- [ ] Focused batch J test transitions GREEN.
-- [ ] `make npm-lint npm-test npm-build` passes; `overlay-targets.test.js` stays green.
-- [ ] Browser smoke of all four nested paths keeps the parent view rendered with zero console
-      errors.
+- [x] Focused batch J test transitions GREEN: six cases pass including the catch-all check.
+- [x] `make npm-lint npm-test npm-build` passes: 65 JS tests, ESLint clean, Vite build clean;
+      `overlay-targets.test.js` stays green.
+- [x] Browser smoke of all four nested paths keeps the parent view rendered, shows all four
+      child links, opens the confirmation dialog inside `#overlay-target` and `<main>`, accepts
+      it, and records zero console errors.
 
 **Dependencies:** V1.1-B8
 
@@ -870,7 +873,8 @@ children; the installed `vue-router@5.5.3` resolves the empty child path at `/ui
 ---
 
 **Checkpoint V1.1-B batch J:** six paths resolve; nested navigation keeps the parent view;
-confirmation dialog stays inside the main landmark.
+confirmation dialog stays inside the main landmark; 65 JS tests green and browser sweep has zero
+console errors.
 
 ---
 
