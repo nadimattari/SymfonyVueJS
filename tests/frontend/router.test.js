@@ -50,6 +50,26 @@ describe("application routes", () => {
         assert.equal(typeof route.matched[1].components.default, "function");
     });
 
+    it("routes the float label demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/uikit/floatlabel");
+
+        assert.equal(route.name, "floatlabel");
+        assert.equal(route.meta.title, "Float Label");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
+    it("routes the button demo behind the Sakai layout", () => {
+        const route = routerForTests().resolve("/uikit/button");
+
+        assert.equal(route.name, "button");
+        assert.equal(route.meta.title, "Button");
+        assert.equal(route.matched.length, 2);
+        assert.equal(route.matched[0].components.default, components.AppLayout);
+        assert.equal(typeof route.matched[1].components.default, "function");
+    });
+
     it("routes the empty page demo behind the Sakai layout", () => {
         const route = routerForTests().resolve("/pages/empty");
 

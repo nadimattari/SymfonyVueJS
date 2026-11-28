@@ -14,11 +14,12 @@ imports are verified against <https://primevue.org/vite/#verify>.
 
 ```mermaid
 flowchart LR
-    Upstream["28 primary upstream routes"] --> Covered["6 covered"]
+    Upstream["28 primary upstream routes"] --> Covered["8 covered"]
     Upstream --> Partial["1 partial"]
-    Upstream --> Pending["21 pending"]
+    Upstream --> Pending["19 pending"]
     Covered --> Batch1["T10 + T11 batch 1"]
     Covered --> Batch2["T11 batch 2"]
+    Covered --> Batch3["T11 batch 3"]
     Partial --> CatchAll["local catch-all"]
     Pending --> Batches["later T11 batches"]
 ```
@@ -38,9 +39,9 @@ reference router nests four paths under one unnamed parent record.
 | 1 | `/` | `dashboard` | `views/Dashboard.vue` | Covered | `dashboard` in `routes-demo-a.js`; simplified JS dashboard over `/api/demos`, not upstream widgets. |
 | 2 | `/uikit/formlayout` | `formlayout` | `views/uikit/FormLayout.vue` | Covered | `formlayout` in `routes-demo-b.js`; JS port with explicit PrimeVue 5 imports, no network calls. Uses the Button `contrast` severity and pinned Select colors because Aura's primary token and dark field token fail 4.5:1 in this Chrome build. |
 | 3 | `/uikit/input` | `input` | `views/uikit/Input.vue` | Pending | Needs local fixtures or inline data; clean up legacy `field-checkbox` class. |
-| 4 | `/uikit/floatlabel` | `floatlabel` | `views/uikit/FloatLabel.vue` | Pending | Needs `v-mask` replacement or explicit `Mask` directive registration; no global components in V1. |
-| 5 | `/uikit/invalidstate` | `invalidstate` | `views/uikit/InvalidState.vue` | Pending | Same `v-mask` and global-component assumptions as Float Label. |
-| 6 | `/uikit/button` | `button` | `views/uikit/Button.vue` | Pending | Remove `iconPos` and `p-button-link`; supply local logo assets or omit them. |
+| 4 | `/uikit/floatlabel` | `floatlabel` | `views/uikit/FloatLabel.vue` | Covered | `floatlabel` in `routes-demo-d.js`; JS port with explicit imports, inline country/city data, and `vMask` registered as a local directive. InputTags uses a labelled chip-remove button; DatePicker moves `aria-selected` to the grid cell and InputNumber clears `aria-valuenow="null"`. |
+| 5 | `/uikit/invalidstate` | `invalidstate` | `views/uikit/InvalidState.vue` | Pending | Same global-component assumptions as the old Float Label source; needs explicit invalid-field messages. |
+| 6 | `/uikit/button` | `button` | `views/uikit/Button.vue` | Covered | `button` in `routes-demo-d.js`; slot-order icons, `link` instead of `p-button-link`, generated severity variants, no logo images. SplitButton keeps its popup in the page landmark and restores focus to the dropdown trigger on Escape. |
 | 7 | `/uikit/table` | `table` | `views/uikit/Table.vue` | Pending | Needs `FilterMatchMode` / `FilterOperator` imports, data fixtures, and local images. |
 | 8 | `/uikit/list` | `list` | `views/uikit/List.vue` | Pending | Needs product fixtures and local images. |
 | 9 | `/uikit/tree` | `tree` | `views/uikit/Tree.vue` | Pending | Needs tree-node fixtures; explicit Tree imports. |
@@ -82,12 +83,16 @@ reference router nests four paths under one unnamed parent record.
 | Dashboard | Simplified page over the Demo API. | Upstream widgets require `chart.js` and a separate dashboard data layer. |
 | 404 | Local catch-all named `not-found` renders `NotFoundView.vue` inside the Sakai shell. | One fallback covers every unknown path without a second top-level layout. |
 | Local-only routes | `/pages/crud/:demoId` and the `/pages/source` menu link are not in the reference router. | Demo-detail guard proof and a local source link; `/pages/source` currently resolves to the catch-all. |
-| Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. |
+| Styling | Tailwind 4 + `tailwindcss-primeui` replaces upstream SCSS, PrimeFlex, flags CSS, and the `.app-dark` class. A global `#main-content` focus-visible rule forces an immediate emerald ring and disables PrimeVue's outline transition; floated labels use AA-safe colors. | Approved V1 stack uses `.p-dark`, JS SFCs, and no PrimeFlex. PrimeVue animates `outline-color`, which makes an immediate computed-style check read the ring as transparent. |
 | Components | PrimeVue components are imported per SFC; no global component registry, `ToastService`, `DialogService`, or `ConfirmationService`. | PrimeVue 5's plugin is configuration-only in this app. |
 | Assets/data | No `/demo/images/**`, `/demo/data/**`, or upstream demo endpoints are copied verbatim. | Keep the starter small; later batches use inline data or local fixtures. |
 | Form purpose | Form Layout inputs carry WCAG 1.3.5 `autocomplete` tokens; the State control does not. | PrimeVue 5 `Select` renders a `<span role="combobox">`, not a native input, so `address-level1` cannot be exposed. The demo collects no data; the control keeps its accessible name via `aria-labelledby`. |
 | Menu | `AppMenu.vue` currently omits several upstream entries, including Invalid State, Tree, Menu, Message, File, Charts, Misc, Blocks, Icons, Landing, and Auth. | Routes and menu are ported together in later batches to avoid dead links. |
 | Timeline | Static event data, Tailwind marker colors, and no "Read more" button or product image. | Starter has no demo asset tree; a no-op button would add a dead control. |
+| Button variants | Repeated severities are generated from local arrays. Aura's primary, success, warning, info, help, and danger tokens are overridden with AA-safe Tailwind classes; SplitButton dropdown triggers get `menuButtonProps.aria-label` and the fourth loading button gets `icon-only` plus a label. Upstream Templating, Rounded Text, Rounded Outlined, and ButtonGroup icon variants are omitted because they add no new component behavior. | The default tokens fail 4.5:1 on white in this Chrome build, and PrimeVue documents `menuButtonProps` as the way to name the dropdown trigger. See <https://primevue.dev/llms/components/splitbutton.md>. |
+| InputTags semantics | PrimeVue 5 renders the root as `role="listbox"` with a nested `role="combobox"`, which axe rejects. The local passthrough changes the root to `role="group"`, removes `aria-orientation`, and names it with `aria-labelledby`. A custom `#chip` slot replaces the focusable `aria-hidden` remove SVG with a labelled 24×24 button. | The official component documents the label props and root passthrough option: <https://primevue.dev/llms/components/inputtags.md>. This keeps keyboard tag entry while avoiding invalid ARIA ownership. |
+| DatePicker / InputNumber ARIA | DatePicker passthrough moves `aria-selected` from the day span to its grid cell, and light-mode selected-day colors are overridden to an AA-safe emerald token. InputNumber removes the imperative `aria-valuenow="null"` on focusout and keydown. | PrimeVue 5 emits invalid ARIA in these two states; axe reports `aria-valid-attr-value` without the overrides. Aura's light selected-day token is white on `#10b981` (2.54:1), while the dark token already passes. |
+| SplitButton focus | The popup uses `append-to="self"`; the dropdown gets `menuButtonProps.aria-label`, menu item `aria-level` is nulled, and Escape restores focus when the popup is removed. | `TieredMenu.onEscapeKey()` clears its focus target before trying to restore it, so the browser drops focus to `<body>`. Observing popup removal restores focus without a timing-dependent timeout. See <https://primevue.dev/llms/components/splitbutton.md>. |
 
 ## Batch ledger
 
@@ -96,4 +101,5 @@ reference router nests four paths under one unnamed parent record.
 | T10 | `/`, `/pages/crud`, `/pages/crud/:demoId` | `Dashboard.vue`, `CrudDemo.vue`, `DemoTable.vue`, `routes-demo-a.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, `dev-test`, browser, axe/pa11y |
 | T11 batch 1 | `/uikit/formlayout`, `/documentation` | `FormLayout.vue`, `Documentation.vue`, `routes-demo-b.js`, `routes.js`, `router.test.js` | `npm run lint`, `npm run build`, `npm test`, browser, axe/pa11y |
 | T11 batch 2 | `/pages/empty`, `/pages/timeline` | `Empty.vue`, `Timeline.vue`, `routes-demo-c.js`, `routes.js`, `router.test.js` | `node --test` (RED → GREEN), `npm run lint`, `npm run build`, `npm test`, browser, axe/pa11y |
+| T11 batch 3 | `/uikit/floatlabel`, `/uikit/button` | `FloatLabel.vue`, `Button.vue`, `routes-demo-d.js`, `routes.js`, `app.css`, `router.test.js` | `node --test` (RED → GREEN), `npm run lint`, `npm run build`, `npm test`, browser, static + dynamic axe/pa11y, keyboard, focus visibility, SplitButton Escape, 320/768/1024/1440 viewports, zero console errors; screen reader, 200% zoom, and forced colors remain manual/untested |
 | Later | Remaining rows above | ≤5 files per batch | Same gates, repeated per batch |

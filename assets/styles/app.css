@@ -6,3 +6,30 @@ body {
     min-height: 100vh;
     margin: 0;
 }
+
+/* Keep the project's emerald focus-ring pattern on PrimeVue controls (WCAG 2.4.7). */
+#main-content :is(a, button, input, textarea, select, [role="combobox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid var(--color-emerald-700) !important;
+    outline-offset: 2px !important;
+    /* PrimeVue animates outline-color; the WCAG focus indicator must be immediate. */
+    transition-property: none !important;
+}
+
+.p-dark #main-content :is(a, button, input, textarea, select, [role="combobox"], [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline-color: var(--color-emerald-400) !important;
+}
+
+/* Aura's floated-label tokens fall below 4.5:1 on light surfaces. */
+.p-floatlabel > label {
+    color: var(--color-emerald-800) !important;
+}
+
+.p-dark .p-floatlabel > label {
+    color: var(--color-emerald-400) !important;
+}
+
+/* Aura's selected day is white on #10b981 in light mode (2.54:1). */
+html:not(.p-dark) .p-datepicker-day-selected {
+    background-color: var(--color-emerald-700) !important;
+    color: #fff !important;
+}
