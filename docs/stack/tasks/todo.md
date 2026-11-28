@@ -473,17 +473,17 @@ Implementation plan: [`plan-v1.1.md`](plan-v1.1.md).
 asserts the required hashed-asset policy before any Caddyfile is edited.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/static-asset-cache.test.js` asserts an immutable header for hashed
+- [x] `tests/frontend/static-asset-cache.test.js` asserts an immutable header for hashed
       `/build/*` files, `no-cache` for `/build/entrypoints.json`, and unchanged API/Mercure/PHP
       handlers in all three Caddyfiles.
-- [ ] The focused test is RED against the current Caddyfiles for the expected missing-header
+- [x] The focused test is RED against the current Caddyfiles for the expected missing-header
       reason.
-- [ ] The test uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
+- [x] The test uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
 
 **Verification:**
-- [ ] Focused test fails: `make dev-up` then
+- [x] Focused test fails: `make dev-up` then
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/static-asset-cache.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** None
 
