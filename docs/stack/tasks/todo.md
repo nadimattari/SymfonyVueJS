@@ -884,15 +884,16 @@ console errors.
 exist.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/routes-demo-k.test.js` asserts `/uikit/charts`, `/uikit/misc`, `/blocks`,
+- [x] `tests/frontend/routes-demo-k.test.js` asserts `/uikit/charts`, `/uikit/misc`, `/blocks`,
       and `/utilities/icons` resolve to `charts`, `misc`, `blocks`, and `icons` with titles
       Charts, Misc, Blocks, and Icons under `AppLayout`.
-- [ ] The guard asserts the catch-all still handles unknown paths and is RED for all four paths.
+- [x] The guard asserts the catch-all still handles unknown paths and is RED for all four paths.
 
 **Verification:**
-- [ ] Focused test fails:
+- [x] Focused test fails with all four paths resolving to `not-found` while the catch-all case
+      passes:
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-k.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** V1.1-B9
 
