@@ -28,6 +28,8 @@ const groups = [
             { label: "File", icon: "pi pi-fw pi-cloud-upload", to: "/uikit/file" },
             { label: "Media", icon: "pi pi-fw pi-image", to: "/uikit/media" },
             { label: "Menu", icon: "pi pi-fw pi-bars", to: "/uikit/menu" },
+            { label: "Charts", icon: "pi pi-fw pi-chart-bar", to: "/uikit/charts" },
+            { label: "Misc", icon: "pi pi-fw pi-th-large", to: "/uikit/misc" },
         ],
     },
     {

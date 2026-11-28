@@ -909,15 +909,21 @@ exist.
 **Description:** Add the first two batch K routes with no new chart dependency.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-k.js` defines lazy `charts` and `misc` records and is spread before the
+- [x] `routes-demo-k.js` defines lazy `charts` and `misc` records and is spread before the
       catch-all in `assets/router/routes.js`.
-- [ ] `Chart.vue` uses CSS/SVG with text alternatives and no `chart.js`; `Misc.vue` avoids
-      `badgeClass` and `p-button-warning` and uses local icon/avatar fixtures.
-- [ ] `AppMenu.vue` links Charts and Misc; the batch K guard is RED only for Blocks and Icons.
+- [x] `Chart.vue` uses a local SVG with `<title>`, `<desc>`, and a visible four-row data table;
+      there is no `chart.js` import. `Misc.vue` uses initials avatars, local icon names, and plain
+      tag buttons with no `badgeClass` or `p-button-warning`.
+- [x] `AppMenu.vue` links Charts and Misc; the batch K guard is GREEN for both and RED only for
+      Blocks and Icons.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` passes with no package manifest change.
-- [ ] Browser smoke of `/uikit/charts` and `/uikit/misc` renders with zero console errors.
+- [x] `make npm-lint npm-build` passes with no package manifest change. The full `make npm-test`
+      suite is expected to fail only on the two pending batch K cases until B12 (63 pass / 2
+      fail).
+- [x] Browser smoke of `/uikit/charts` and `/uikit/misc` renders with zero console errors; the
+      chart exposes its SVG title/description and four table rows, and the Misc tag selection
+      updates the in-main status.
 
 **Dependencies:** V1.1-B10
 
