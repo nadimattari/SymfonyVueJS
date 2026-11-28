@@ -1007,18 +1007,24 @@ dependency added.
 **Description:** Complete batch L with a six-widget landing page inside the Sakai shell.
 
 **Acceptance criteria:**
-- [ ] `routes-demo-l.js` defines the lazy `landing` record and is spread before the catch-all in
+- [x] `routes-demo-l.js` defines the lazy `landing` record and is spread before the catch-all in
       `assets/router/routes.js`.
-- [ ] `Landing.vue` uses six local widgets with generated/decorative visuals and keeps a
-      `tabindex="-1"` heading for route focus.
-- [ ] `AppMenu.vue` links `/landing`; the focused batch L test is GREEN and the route is not
-      top-level.
+- [x] `Landing.vue` uses six local widget panels (welcome, stats, quick links, activity,
+      reviewers, and focus controls), generated gradients and decorative PrimeIcons, and a
+      `tabindex="-1"` heading for route focus. No network data or upstream image is used.
+- [x] `AppMenu.vue` links `/landing` from the Home group; the focused batch L test is GREEN and
+      the route is not top-level (exactly two matched records).
 
 **Verification:**
-- [ ] Focused batch L test transitions GREEN.
-- [ ] `make npm-lint npm-test npm-build` passes.
-- [ ] Browser smoke of `/landing` shows the shell, skip link, and heading focus with zero console
-      errors.
+- [x] Focused batch L test transitions GREEN: both cases pass including the catch-all check.
+- [x] `make npm-lint npm-test npm-build` passes: 72 JS tests, ESLint clean, Vite build clean.
+- [x] Browser smoke navigates through the `/landing` menu link, shows the shell, skip link,
+      `#overlay-target` inside `<main>`, all six widget panels, and focus on
+      `h1#landing-heading[tabindex="-1"]`; selecting a focus control updates `aria-pressed` and
+      the in-main status, with zero console errors.
+
+**Source check:** every PrimeIcon class used by the landing widgets was checked against installed
+`primeicons@8.0.2`.
 
 **Dependencies:** V1.1-B13
 
@@ -1032,8 +1038,9 @@ dependency added.
 
 ---
 
-**Checkpoint V1.1-B batch L:** `/landing` keeps `AppLayout`, the menu link works, and its guard
-is GREEN.
+**Checkpoint V1.1-B batch L:** `/landing` keeps `AppLayout`, the menu link works, heading focus
+lands on `h1#landing-heading`, all six local widget panels render, guard is GREEN (72 JS tests),
+and the browser sweep records zero console errors.
 
 ---
 

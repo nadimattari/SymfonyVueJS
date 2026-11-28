@@ -9,7 +9,10 @@ const emit = defineEmits(["navigate"]);
 const groups = [
     {
         label: "Home",
-        items: [{ label: "Dashboard", icon: "pi pi-fw pi-home", to: "/" }],
+        items: [
+            { label: "Dashboard", icon: "pi pi-fw pi-home", to: "/" },
+            { label: "Landing", icon: "pi pi-fw pi-compass", to: "/landing" },
+        ],
     },
     {
         label: "UI Components",
