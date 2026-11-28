@@ -526,15 +526,17 @@ asserts the required hashed-asset policy before any Caddyfile is edited.
 quality gates.
 
 **Acceptance criteria:**
-- [ ] A hashed asset from `entrypoints.json` returns `public, max-age=31536000, immutable`.
-- [ ] `entrypoints.json` returns `no-cache` and no `immutable`; shell, health, API, and Mercure
+- [x] A hashed asset from `entrypoints.json` returns `public, max-age=31536000, immutable`.
+- [x] `entrypoints.json` returns `no-cache` and no `immutable`; shell, health, API, and Mercure
       paths do not gain `immutable`.
-- [ ] `/`, `/uikit/formlayout`, and `/uikit/table` render with zero console errors.
+- [x] `/`, `/uikit/formlayout`, and `/uikit/table` render with zero console errors.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
-- [ ] `curl -sSI` checks listed in `SPEC-static-asset-cache.md` pass.
-- [ ] Browser sweep records zero console errors.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass: 53 JS tests, 21 PHPUnit
+      tests/106 assertions, PHPStan clean, Composer valid, formatter clean.
+- [x] `curl -sSI` checks listed in `SPEC-static-asset-cache.md` pass against a rebuilt dev stack;
+      the hashed filename came from `entryPoints.app` in `public/build/entrypoints.json`.
+- [x] Browser sweep records zero console errors on all three routes.
 
 **Dependencies:** V1.1-A2
 
