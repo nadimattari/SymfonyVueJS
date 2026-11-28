@@ -193,13 +193,15 @@ Implementation plan: [`plan.md`](plan.md)
 - Vite build emits `entrypoints.json`.
 
 **Verification:**
-- `npm run build` inside `sf-node`
+- `make npm-build`
+- `make dev-test`
+- `make npm-lint`
 - Rendered shell contains Reprise tags; no key value committed.
-- Empty key shows the expected PrimeUI license banner.
+- Empty key reaches `window.PRIMEUI_LICENSE_KEY`; PrimeUI's banner is checked when PrimeVue is registered in T8.
 
 **Dependencies:** T3, T6
 
-**Files:** `composer.json`, `package.json`, `vite.config.js`, `templates/base.html.twig`, `assets/app.js`
+**Files:** `composer.json`, `composer.lock`, `symfony.lock`, `config/bundles.php`, `config/reference.php`, `config/services.yaml`, `config/packages/reprise.yaml`, `config/packages/twig.yaml`, `package.json`, `package-lock.json`, `vite.config.js`, `templates/base.html.twig`, `assets/app.js`, `src/Controller/SpaController.php`, `tests/php/Web/SpaShellTest.php`
 
 **Scope:** M
 

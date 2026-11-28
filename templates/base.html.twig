@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}SymfonyVueJS{% endblock %}</title>
+        {% block stylesheets %}
+            {{ reprise_entry_link_tags('app', attributes={ nonce: csp_nonce }) }}
+        {% endblock %}
+
+        {% block javascripts %}
+            <script nonce="{{ csp_nonce }}">window.PRIMEUI_LICENSE_KEY = {{ primeui_license_key|json_encode|raw }};</script>
+            {{ reprise_entry_script_tags('app', attributes={ nonce: csp_nonce }) }}
+        {% endblock %}
+    </head>
+    <body>
+        <div id="app"></div>
+    </body>
+</html>
