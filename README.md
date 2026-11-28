@@ -197,7 +197,7 @@ The `.opencode/` directory is reserved for the vendored upstream pack.
 
 ## Contributing
 
-Follow [`AGENTS.md`](AGENTS.md). Changes should keep the V1 scope intact, update [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md), and pass the local gates plus the relevant browser/accessibility checks before merge. Review personas and skills under `.opencode/` are vendored upstream tooling.
+Follow [`AGENTS.md`](AGENTS.md). Changes should keep the V1 scope intact, update [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md), and pass the local gates plus the relevant browser/accessibility checks before merge. CI runs ESLint, `node:test`, the Vite build, and the PHP gates; axe/pa11y, keyboard, focus, and viewport sweeps are local release gates. Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion checks remain manual and are not yet verified, so a green CI badge is not WCAG conformance. See [the CI guide](docs/stack/ci.md) for the authoritative gate scope. Review personas and skills under `.opencode/` are vendored upstream tooling.
 
 ## Sources
 

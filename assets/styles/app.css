@@ -26,7 +26,7 @@ body {
     animation: none !important;
 }
 
-/* DataTable filter dialogs are portalled to BODY, so the #main-content rule above does not reach them. */
+/* Defensive fallback for any overlay still portalled to BODY; demo overlays use #overlay-target inside #main-content. */
 .p-datatable-filter-overlay :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 2px solid var(--color-emerald-700) !important;
     outline-offset: 2px !important;

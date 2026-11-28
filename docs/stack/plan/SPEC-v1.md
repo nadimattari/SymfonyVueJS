@@ -163,7 +163,7 @@ export function apiUrl(path) {
 
 - PHPUnit functional tests: health endpoint, OpenAPI availability, demo API resource.
 - `node:test` tests: API client, route guards, service modules.
-- Static/dynamic gates: `composer validate`, PHPStan level 6, PHP-CS-Fixer/ECS, ESLint, Prettier check, `npm run test:js`, Vite production build.
+- Static/dynamic gates: `composer validate`, PHPStan level 6, PHP-CS-Fixer/ECS, ESLint, Prettier config, `npm run test:js`, Vite production build. Prettier is configured but not enforced as a check in V1.
 - CI runs all gates on pull requests to `main`.
 - Coverage may be reported but is not gated in V1.
 - Browser/E2E testing is deferred.

@@ -80,7 +80,7 @@ Implementation plan: [`plan.md`](plan.md)
 - `docker/php/Dockerfile` uses `dunglas/frankenphp` with PHP 8.4 extensions; no Apache, Node, or npm.
 - `docker/node/Dockerfile` uses Node 22.
 - `docker/caddy/Caddyfile` and `Caddyfile.uat` enable Mercure and rewrite extensionless client routes to the Twig shell while excluding `/api/*`, `/build/*`, and `/.well-known/mercure*`.
-- `Caddyfile.prod` adds FrankenPHP worker mode and HTTPS.
+- `Caddyfile.prod` adds FrankenPHP worker mode behind the external TLS proxy; TLS is terminated outside the container.
 
 **Verification:**
 - `make dev-build`
