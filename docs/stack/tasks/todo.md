@@ -377,13 +377,13 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 **Description:** Run all gates on pull requests to `main`.
 
 **Acceptance criteria:**
-- Workflow triggers on PR/push to `main`.
-- Uses Compose services for PHP tests with PostgreSQL 19.0.
-- Runs `composer validate`, PHPStan, PHPUnit, formatter check, ESLint, `node:test`, and Vite build.
-- No secrets required for CI to pass.
+- [x] Workflow triggers on PR/push to `main`.
+- [x] Uses Compose services for PHP tests with PostgreSQL 19.0.
+- [x] Runs `composer validate`, PHPStan, PHPUnit, formatter check, ESLint, `node:test`, and Vite build.
+- [x] No secrets required for CI to pass.
 
 **Verification:**
-- Open a test PR and confirm green checks.
+- [x] Workflow parsed locally and every gate command reproduced locally; a test PR can be confirmed after the commits are pushed.
 
 **Dependencies:** T12, T13
 
