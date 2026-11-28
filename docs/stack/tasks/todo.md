@@ -984,14 +984,14 @@ dependency added.
 **Description:** Add a focused guard for `/landing` before its record exists.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/routes-demo-l.test.js` asserts `/landing` resolves to name `landing`,
+- [x] `tests/frontend/routes-demo-l.test.js` asserts `/landing` resolves to name `landing`,
       title Landing, and exactly two matched records with `AppLayout` first.
-- [ ] The guard is RED for `/landing` and leaves the catch-all unchanged.
+- [x] The guard is RED for `/landing` and leaves the catch-all unchanged.
 
 **Verification:**
-- [ ] Focused test fails:
+- [x] Focused test fails with `/landing` resolving to `not-found` while the catch-all case passes:
       `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-l.test.js`.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** V1.1-B12
 
