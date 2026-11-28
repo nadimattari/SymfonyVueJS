@@ -461,7 +461,9 @@ Deferred, with reasons:
 
 # V1.1 — Follow-up work
 
-Source spec: [`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md).
+Source specs: [`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md)
+(V1.1-A, complete) and [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md)
+(V1.1-B).
 Capability map: [`../plan/capability-map-v1.1.md`](../plan/capability-map-v1.1.md).
 Implementation plan: [`plan-v1.1.md`](plan-v1.1.md).
 
@@ -579,4 +581,483 @@ without rewriting the V1 spec.
 - [x] Dev/UAT/prod compose configs validate.
 - [x] Runtime headers, full gates, and zero-console-error sweep pass.
 - [x] Docs and tracker match implementation.
+
+---
+
+# V1.1-B — Sakai route parity
+
+Source spec: [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md).
+
+## V1.1-B1 — Add the failing PrimeVue service guard
+
+**Description:** Add a `node:test` guard that requires `app.js` to install PrimeVue's bundled
+Toast and Confirmation services before the source is edited.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/primevue-services.test.js` asserts that `assets/app.js` imports
+      `ToastService` from `primevue/toastservice` and `ConfirmationService` from
+      `primevue/confirmationservice` and calls `app.use(...)` for both.
+- [ ] The focused test is RED against the current `app.js` for the expected missing service
+      wiring.
+- [ ] The guard uses 4 spaces, double quotes, `node:test`, and `node:assert/strict`.
+
+**Verification:**
+- [ ] Focused test fails: `make dev-up` then
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/primevue-services.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-A4 (module order; no code dependency)
+
+**Files likely touched:**
+- `tests/frontend/primevue-services.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-B2 — Install bundled Toast and Confirmation services
+
+**Description:** Make the service guard GREEN by installing the two services already shipped in
+the installed PrimeVue 5 package.
+
+**Acceptance criteria:**
+- [ ] `assets/app.js` imports and installs `ToastService` and `ConfirmationService`.
+- [ ] No package manifest, lockfile, CI workflow, or environment file changes.
+- [ ] No PrimeUI license key is read, printed, staged, or committed.
+
+**Verification:**
+- [ ] Focused service test transitions RED → GREEN.
+- [ ] `make npm-lint npm-test npm-build` passes.
+
+**Dependencies:** V1.1-B1
+
+**Files likely touched:**
+- `assets/app.js`
+
+**Scope:** XS
+
+---
+
+**Checkpoint V1.1-B foundation:** service guard RED → GREEN; no dependency change.
+
+---
+
+### V1.1-B3 — Add the failing batch I route guard
+
+**Description:** Add a focused route guard for Overlay, Message, and File before any batch I
+route record exists.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/routes-demo-i.test.js` asserts `/uikit/overlay`, `/uikit/message`, and
+      `/uikit/file` resolve to names `overlay`, `message`, and `file` with titles Overlay,
+      Message, and File.
+- [ ] Each route is nested under `AppLayout` with a lazy child component.
+- [ ] The guard is RED for all three paths; unknown paths still resolve to `not-found`.
+
+**Verification:**
+- [ ] Focused test fails:
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-i.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-B2
+
+**Files likely touched:**
+- `tests/frontend/routes-demo-i.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-B4 — Add Overlay and Message routes and views
+
+**Description:** Add the first two batch I routes, lazy views, and the Message menu link.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-i.js` defines lazy `overlay` and `message` records and is spread before the
+      catch-all in `assets/router/routes.js`.
+- [ ] `Overlay.vue` and `Messages.vue` use the installed `ToastService` through `useToast`; any
+      overlay-capable component declares `append-to="#overlay-target"` or `append-to="self"`.
+- [ ] `AppMenu.vue` links `/uikit/message` and keeps the existing `/uikit/overlay` link; no link
+      to a catch-all route is added.
+
+**Verification:**
+- [ ] The batch I guard is GREEN for Overlay and Message and RED only for File.
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] `tests/frontend/overlay-targets.test.js` stays green.
+
+**Dependencies:** V1.1-B3
+
+**Files likely touched:**
+- `assets/router/routes-demo-i.js`
+- `assets/router/routes.js`
+- `assets/views/uikit/Overlay.vue`
+- `assets/views/uikit/Messages.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** M
+
+---
+
+### V1.1-B5 — Add the File route and view
+
+**Description:** Complete batch I with the File demo and its menu link.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-i.js` defines the lazy `file` record with title File.
+- [ ] `File.vue` uses local fixtures and `useToast` for status feedback; overlay-capable
+      components use a stable `append-to` target.
+- [ ] `AppMenu.vue` links `/uikit/file`.
+
+**Verification:**
+- [ ] Focused batch I test transitions fully GREEN.
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] Browser smoke of `/uikit/overlay`, `/uikit/message`, and `/uikit/file` renders with zero
+      console errors.
+
+**Dependencies:** V1.1-B4
+
+**Files likely touched:**
+- `assets/router/routes-demo-i.js`
+- `assets/views/uikit/File.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** S
+
+---
+
+**Checkpoint V1.1-B batch I:** three routes render from menu links; batch guard GREEN; overlay
+guard green.
+
+---
+
+### V1.1-B6 — Add the failing batch J route guard
+
+**Description:** Add a focused guard for Media, Menu, and the four nested menu paths before
+their records exist.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/routes-demo-j.test.js` asserts `/uikit/media` and `/uikit/menu` resolve to
+      `media` and `menu` with two matched records under `AppLayout`.
+- [ ] It asserts `/uikit/menu`, `/uikit/menu/seat`, `/uikit/menu/payment`, and
+      `/uikit/menu/confirmation` resolve to `menu-personal`, `menu-seat`, `menu-payment`, and
+      `menu-confirmation` with the approved titles and three matched records.
+- [ ] The guard is RED for all six paths; unknown paths still resolve to `not-found`.
+
+**Verification:**
+- [ ] Focused test fails:
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-j.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-B5
+
+**Files likely touched:**
+- `tests/frontend/routes-demo-j.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-B7 — Add the Media route and view
+
+**Description:** Add Media as a self-contained gallery route with its existing menu link.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-j.js` defines the lazy `media` record and is spread before the catch-all in
+      `assets/router/routes.js`.
+- [ ] `Media.vue` uses local/generated visuals or decorative PrimeIcons with accessible names;
+      no upstream image or CDN request.
+- [ ] The existing `/uikit/media` menu link remains valid; the batch J guard is still RED for
+      Menu paths.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] Browser smoke of `/uikit/media` renders with zero console errors.
+
+**Dependencies:** V1.1-B6
+
+**Files likely touched:**
+- `assets/router/routes-demo-j.js`
+- `assets/router/routes.js`
+- `assets/views/uikit/Media.vue`
+
+**Scope:** S
+
+---
+
+### V1.1-B8 — Add the Menu parent and first nested child
+
+**Description:** Add the nested Menu parent, its Personal child, and the Menu menu link while
+keeping the route table buildable.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-j.js` defines a lazy `menu` parent with a nested `<RouterView />` parent view
+      and a `menu-personal` child with title "Menu — Personal".
+- [ ] `Menu.vue` links the Personal child and leaves room for the other three children; links
+      use `RouterLink` and have accessible names.
+- [ ] `AppMenu.vue` links `/uikit/menu`; the batch J guard is RED only for the three remaining
+      children.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] Browser smoke shows the parent view and Personal child together with zero console errors.
+
+**Dependencies:** V1.1-B7
+
+**Files likely touched:**
+- `assets/router/routes-demo-j.js`
+- `assets/views/uikit/Menu.vue`
+- `assets/views/uikit/menu/PersonalDemo.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** M
+
+---
+
+### V1.1-B9 — Add the remaining three Menu children
+
+**Description:** Complete batch J with Seat, Payment, and Confirmation children.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-j.js` defines lazy `menu-seat`, `menu-payment`, and `menu-confirmation`
+      children with titles "Menu — Seat", "Menu — Payment", and "Menu — Confirmation".
+- [ ] The child views use local fixtures; `ConfirmationDemo.vue` uses `useConfirm` with
+      `<ConfirmDialog />` and `<Toast />`, and any overlay-capable component has an explicit
+      stable `append-to`.
+- [ ] `Menu.vue` links all four children; the focused batch J test is fully GREEN.
+
+**Verification:**
+- [ ] Focused batch J test transitions GREEN.
+- [ ] `make npm-lint npm-test npm-build` passes; `overlay-targets.test.js` stays green.
+- [ ] Browser smoke of all four nested paths keeps the parent view rendered with zero console
+      errors.
+
+**Dependencies:** V1.1-B8
+
+**Files likely touched:**
+- `assets/router/routes-demo-j.js`
+- `assets/views/uikit/menu/SeatDemo.vue`
+- `assets/views/uikit/menu/PaymentDemo.vue`
+- `assets/views/uikit/menu/ConfirmationDemo.vue`
+- `assets/views/uikit/Menu.vue`
+
+**Scope:** M
+
+---
+
+**Checkpoint V1.1-B batch J:** six paths resolve; nested navigation keeps the parent view;
+confirmation dialog stays inside the main landmark.
+
+---
+
+### V1.1-B10 — Add the failing batch K route guard
+
+**Description:** Add a focused guard for Charts, Misc, Blocks, and Icons before their records
+exist.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/routes-demo-k.test.js` asserts `/uikit/charts`, `/uikit/misc`, `/blocks`,
+      and `/utilities/icons` resolve to `charts`, `misc`, `blocks`, and `icons` with titles
+      Charts, Misc, Blocks, and Icons under `AppLayout`.
+- [ ] The guard asserts the catch-all still handles unknown paths and is RED for all four paths.
+
+**Verification:**
+- [ ] Focused test fails:
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-k.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-B9
+
+**Files likely touched:**
+- `tests/frontend/routes-demo-k.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-B11 — Add Charts and Misc routes and views
+
+**Description:** Add the first two batch K routes with no new chart dependency.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-k.js` defines lazy `charts` and `misc` records and is spread before the
+      catch-all in `assets/router/routes.js`.
+- [ ] `Chart.vue` uses CSS/SVG with text alternatives and no `chart.js`; `Misc.vue` avoids
+      `badgeClass` and `p-button-warning` and uses local icon/avatar fixtures.
+- [ ] `AppMenu.vue` links Charts and Misc; the batch K guard is RED only for Blocks and Icons.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` passes with no package manifest change.
+- [ ] Browser smoke of `/uikit/charts` and `/uikit/misc` renders with zero console errors.
+
+**Dependencies:** V1.1-B10
+
+**Files likely touched:**
+- `assets/router/routes-demo-k.js`
+- `assets/router/routes.js`
+- `assets/views/uikit/Chart.vue`
+- `assets/views/uikit/Misc.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** M
+
+---
+
+### V1.1-B12 — Add Blocks and Icons routes and views
+
+**Description:** Complete batch K with local Blocks and Icons demos.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-k.js` defines lazy `blocks` and `icons` records with titles Blocks and Icons.
+- [ ] `Blocks.vue` provides a local BlockViewer-style demo and `Icons.vue` uses a local icon
+      fixture with search; no upstream code snippets, images, or network data.
+- [ ] `AppMenu.vue` links `/blocks` and `/utilities/icons`; the focused batch K test is fully
+      GREEN.
+
+**Verification:**
+- [ ] Focused batch K test transitions GREEN.
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] Browser smoke of both routes renders with zero console errors.
+
+**Dependencies:** V1.1-B11
+
+**Files likely touched:**
+- `assets/router/routes-demo-k.js`
+- `assets/views/utilities/Blocks.vue`
+- `assets/views/utilities/Icons.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** M
+
+---
+
+**Checkpoint V1.1-B batch K:** four routes reachable from the menu; no runtime dependency added.
+
+---
+
+### V1.1-B13 — Add the failing batch L route guard
+
+**Description:** Add a focused guard for `/landing` before its record exists.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/routes-demo-l.test.js` asserts `/landing` resolves to name `landing`,
+      title Landing, and exactly two matched records with `AppLayout` first.
+- [ ] The guard is RED for `/landing` and leaves the catch-all unchanged.
+
+**Verification:**
+- [ ] Focused test fails:
+      `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-node node --test tests/frontend/routes-demo-l.test.js`.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-B12
+
+**Files likely touched:**
+- `tests/frontend/routes-demo-l.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-B14 — Add the Landing route and view
+
+**Description:** Complete batch L with a six-widget landing page inside the Sakai shell.
+
+**Acceptance criteria:**
+- [ ] `routes-demo-l.js` defines the lazy `landing` record and is spread before the catch-all in
+      `assets/router/routes.js`.
+- [ ] `Landing.vue` uses six local widgets with generated/decorative visuals and keeps a
+      `tabindex="-1"` heading for route focus.
+- [ ] `AppMenu.vue` links `/landing`; the focused batch L test is GREEN and the route is not
+      top-level.
+
+**Verification:**
+- [ ] Focused batch L test transitions GREEN.
+- [ ] `make npm-lint npm-test npm-build` passes.
+- [ ] Browser smoke of `/landing` shows the shell, skip link, and heading focus with zero console
+      errors.
+
+**Dependencies:** V1.1-B13
+
+**Files likely touched:**
+- `assets/router/routes-demo-l.js`
+- `assets/router/routes.js`
+- `assets/views/pages/Landing.vue`
+- `assets/layout/AppMenu.vue`
+
+**Scope:** M
+
+---
+
+**Checkpoint V1.1-B batch L:** `/landing` keeps `AppLayout`, the menu link works, and its guard
+is GREEN.
+
+---
+
+### V1.1-B15 — Run full gates and the complete browser sweep
+
+**Description:** Verify every in-scope route, the unchanged catch-all targets, and all project
+gates after the last batch.
+
+**Acceptance criteria:**
+- [ ] All 17 V1-covered primary routes, 10 new primary routes, and four nested menu children
+      render with zero console errors.
+- [ ] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
+- [ ] axe-core and pa11y are clean in light/dark themes, including open Toast, ConfirmDialog,
+      Menu, and other overlay states; keyboard/focus and 320/768/1024/1440 viewports pass.
+- [ ] Every new menu link navigates to its expected route; nested links keep the parent view;
+      no overlay-capable component fails the static target guard.
+- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
+      manual and untested.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass; all batch guards and
+      `overlay-targets.test.js` stay green.
+- [ ] Browser sweep records zero console errors across the full route set.
+- [ ] Internal links in changed docs resolve and `make help` still matches the README command
+      table.
+
+**Dependencies:** V1.1-B14
+
+**Files likely touched:** None (verification only)
+
+**Scope:** S
+
+---
+
+### V1.1-B16 — Align inventory, spec amendment, and tracker
+
+**Description:** Record the shipped route parity in the inventory, V1 amendment, plan, and
+tracker without rewriting completed tasks.
+
+**Acceptance criteria:**
+- [ ] `sakai-inventory.md` marks all ten primary and four nested routes Covered, updates the
+      summary counts, the Menu/Components deviations, and the batch ledger for I–L.
+- [ ] `SPEC-v1.md` gains an amendment note pointing to the shipped route-parity delta; the
+      delta's open question records the approved `/landing` deviation.
+- [ ] V1.1-B tasks and checkpoints are closed in this tracker.
+
+**Verification:**
+- [ ] Internal links in changed docs resolve.
+- [ ] `make help` still matches the README command table.
+- [ ] `git status` is clean after the scoped commit.
+
+**Dependencies:** V1.1-B15
+
+**Files likely touched:**
+- `docs/stack/sakai-inventory.md`
+- `docs/stack/plan/SPEC-v1.md`
+- `docs/stack/plan/SPEC-sakai-route-parity.md`
+- `docs/stack/tasks/plan-v1.1.md`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+## Checkpoint V1.1-B — Sakai route parity complete
+
+- [ ] All focused batch guards proven RED → GREEN.
+- [ ] Full JS/PHP gates and overlay static guard green.
+- [ ] Complete browser sweep, axe/pa11y, keyboard/focus, viewport, and zero-console-error gates
+      pass.
+- [ ] Inventory, plan, spec amendment, links, and tracker match the shipped routes.
 

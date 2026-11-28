@@ -1,17 +1,20 @@
-# Implementation Plan: V1.1 — Static Asset Cache Headers
+# Implementation Plan: V1.1 — Follow-up Modules
 
-Source spec: [`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md)
-Capability map: [`../plan/capability-map-v1.1.md`](../plan/capability-map-v1.1.md)
-Task list: [`todo.md`](todo.md)
+Source specs:
+[`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md) (V1.1-A, complete)
+and [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md) (V1.1-B).
+Capability map: [`../plan/capability-map-v1.1.md`](../plan/capability-map-v1.1.md).
+Task list: [`todo.md`](todo.md).
 
-## Overview
+## V1.1-A — Static Asset Cache Headers (complete)
 
-Land static asset cache headers as a RED → GREEN slice: first prove the Caddyfiles lack the
-required policy, then add the minimal headers in dev/UAT/prod, then verify runtime behavior
-and align docs. This is the first V1.1 module; the Sakai route parity module is planned
-separately after this checkpoint.
+### Overview
 
-## Architecture decisions
+Landed static asset cache headers as a RED → GREEN slice: first proved the Caddyfiles lacked the
+required policy, then added the minimal headers in dev/UAT/prod, then verified runtime behavior
+and aligned docs.
+
+### Architecture decisions
 
 - Match only hashed build files by filename shape and extension; do not apply `immutable` to
   a whole directory.
@@ -22,7 +25,7 @@ separately after this checkpoint.
 - Preserve the shipped V1 plan and task history; add V1.1 tasks to the authoritative
   `todo.md` instead of rewriting completed work.
 
-## Dependency graph
+### Dependency graph
 
 ```mermaid
 flowchart LR
@@ -31,38 +34,38 @@ flowchart LR
     A3 --> A4["V1.1-A4 Docs and tracker closure"]
 ```
 
-No parallel work inside this module: each slice depends on the previous verification result.
+No parallel work inside this module: each slice depended on the previous verification result.
 
-## Task list
+### Task list
 
 Detailed acceptance criteria and verification steps are in [`todo.md`](todo.md), the
 authoritative tracker.
 
-### Phase 1 — Regression guard
+#### Phase 1 — Regression guard
 
 - V1.1-A1: Add the failing static Caddyfile guard.
 
-**Checkpoint:** focused test fails for the expected missing headers; ESLint passes.
+**Checkpoint:** focused test failed for the expected missing headers; ESLint passed.
 
-### Phase 2 — Caddy configuration
+#### Phase 2 — Caddy configuration
 
 - V1.1-A2: Add hashed-asset and entrypoints headers to all three Caddyfiles.
 
-**Checkpoint:** focused test passes; all three compose configs validate.
+**Checkpoint:** focused test passed; all three compose configs validated.
 
-### Phase 3 — Runtime verification
+#### Phase 3 — Runtime verification
 
 - V1.1-A3: Verify headers, full gates, and browser console cleanliness.
 
-**Checkpoint:** runtime headers correct; PHP/JS gates green; browser sweep has zero errors.
+**Checkpoint:** runtime headers correct; PHP/JS gates green; browser sweep had zero errors.
 
-### Phase 4 — Closure
+#### Phase 4 — Closure
 
 - V1.1-A4: Align docs and close the deferred finding in the tracker.
 
-**Checkpoint V1.1-A:** docs/tracker match implementation; module ready for review.
+**Checkpoint V1.1-A:** docs/tracker match implementation; CI confirmed green.
 
-## Risks and mitigations
+### Risks and mitigations
 
 | Risk | Impact | Mitigation |
 |---|---|---|
@@ -72,10 +75,138 @@ authoritative tracker.
 | `make npm-build` runs before `sf-node` is up | Medium | Run `make dev-up` first, as documented for CI |
 | Cache policy accidentally applies to API/Mercure | High | Static guard asserts handlers unchanged; runtime checks cover health, API, shell, and Mercure paths |
 
-## Parallelization
+### Parallelization
 
-None. This delta is a small sequential RED → GREEN → verify → document path.
+None. This delta was a small sequential RED → GREEN → verify → document path.
 
-## Open questions
+### Open questions
 
 None.
+
+---
+
+## V1.1-B — Sakai Route Parity
+
+### Overview
+
+Add the ten pending primary Sakai routes and four nested `/uikit/menu/*` children as vertical
+slices. Each slice writes a focused route guard first (RED), then adds the smallest working set
+of route records, views, and menu links (GREEN). Services, routes, views, and docs stay inside
+the existing V1 stack: no new dependencies, no auth/mail/observability, and no changes to the
+catch-all targets `/pages/notfound` or `/pages/source`.
+
+### Architecture decisions
+
+- Extend the lazy `routes-demo-*.js` module pattern with batches I–L; spread them before the
+  catch-all in `assets/router/routes.js`.
+- Keep every new route under `AppLayout`, including `/landing`, as approved in the delta spec.
+- Use PrimeVue's already-installed `ToastService` and `ConfirmationService` from
+  `primevue/toastservice` and `primevue/confirmationservice`; no new packages.
+- Use inline fixtures and decorative PrimeIcons rather than upstream images, demo endpoints, or
+  a chart library. Charts get accessible text alternatives.
+- Keep overlay-capable components on `append-to="#overlay-target"` or `append-to="self"`; the
+  persistent target lives inside `<main>` and is covered by the existing static guard.
+- Give every new record a stable name and `meta.title` for route announcements and tests, even
+  where the upstream parent record is unnamed.
+- Record new tasks in `todo.md` and update `sakai-inventory.md` after each batch; never rewrite
+  completed V1 or V1.1-A tasks.
+
+### Dependency graph
+
+```mermaid
+flowchart LR
+    B1["B1 RED service guard"] --> B2["B2 Install bundled services"]
+    B2 --> B3["B3 RED batch I guard"]
+    B3 --> B4["B4 Overlay + Message"]
+    B4 --> B5["B5 File"]
+    B5 --> B6["B6 RED batch J guard"]
+    B6 --> B7["B7 Media"]
+    B7 --> B8["B8 Menu parent + first child"]
+    B8 --> B9["B9 Remaining menu children"]
+    B9 --> B10["B10 RED batch K guard"]
+    B10 --> B11["B11 Charts + Misc"]
+    B11 --> B12["B12 Blocks + Icons"]
+    B12 --> B13["B13 RED batch L guard"]
+    B13 --> B14["B14 Landing"]
+    B14 --> B15["B15 Full gates + browser sweep"]
+    B15 --> B16["B16 Docs and tracker closure"]
+```
+
+Services precede batches I and J because Overlay, Message, File, and Menu confirmation demos
+need them. Each batch guard is RED before its records exist; each implementation task leaves a
+buildable route table. Full browser verification runs once after all batches.
+
+### Task list
+
+Detailed acceptance criteria and verification steps are in [`todo.md`](todo.md), the
+authoritative tracker.
+
+#### Phase 5 — Service foundation
+
+- V1.1-B1: Add the failing PrimeVue service guard.
+- V1.1-B2: Install bundled Toast and Confirmation services.
+
+**Checkpoint:** focused service test RED → GREEN; no dependency manifest changed.
+
+#### Phase 6 — Batch I (Overlay, Message, File)
+
+- V1.1-B3: Add the failing batch I route guard.
+- V1.1-B4: Add Overlay and Message routes and views.
+- V1.1-B5: Add the File route and view.
+
+**Checkpoint:** batch I guard GREEN; overlay-target guard green; three routes render.
+
+#### Phase 7 — Batch J (Media, Menu and nested children)
+
+- V1.1-B6: Add the failing batch J route guard.
+- V1.1-B7: Add the Media route and view.
+- V1.1-B8: Add the Menu parent and first nested child.
+- V1.1-B9: Add the remaining three Menu children.
+
+**Checkpoints:** Media renders with its menu link; then all four nested paths resolve while the
+parent view stays rendered.
+
+#### Phase 8 — Batch K (Charts, Misc, Blocks, Icons)
+
+- V1.1-B10: Add the failing batch K route guard.
+- V1.1-B11: Add Charts and Misc routes and views.
+- V1.1-B12: Add Blocks and Icons routes and views.
+
+**Checkpoint:** batch K guard GREEN; no chart dependency added; all four routes reachable.
+
+#### Phase 9 — Batch L (Landing)
+
+- V1.1-B13: Add the failing batch L route guard.
+- V1.1-B14: Add the Landing route and view inside `AppLayout`.
+
+**Checkpoint:** batch L guard GREEN; `/landing` keeps the shell and focus management.
+
+#### Phase 10 — Verification and closure
+
+- V1.1-B15: Run full gates and the complete browser sweep.
+- V1.1-B16: Align inventory, spec amendment, links, and tracker.
+
+**Checkpoint V1.1-B:** all routes, gates, browser checks, and docs match the approved spec.
+
+### Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Overlay portals land outside `<main>` and break landmarks/patch | High | Explicit stable `append-to`; keep `overlay-targets.test.js` green; check open overlays in browser |
+| Toast/Confirmation service import path differs in installed PrimeVue 5 | Medium | Verify against installed `node_modules` and official docs before editing; RED guard asserts the chosen imports |
+| Nested menu child records lose the parent view or focus | High | Guard `matched.length === 3` and parent component identity; browser check nested navigation and heading focus |
+| New route is a dead menu link or resolves to catch-all | High | Guard exact names/titles before the catch-all; add menu link in the same task as the route |
+| Chart parity tempts a new `chart.js` dependency | Medium | Use CSS/SVG with text alternatives; guard task explicitly forbids package changes |
+| Landing top-level drift from upstream | Low | Approved deviation: keep it under `AppLayout`; guard asserts two matched records |
+| Over-wide task breaks "one scoped commit" rule | Medium | Split each batch into ≤5-file tasks; no task mixes service, route, and docs work |
+| Automated a11y passes but real WCAG gates remain manual | Medium | Record axe/pa11y results as partial evidence; keep manual screen reader/zoom/forced-colors checks explicitly untested |
+
+### Parallelization
+
+Safe in principle: independent view files across batches. Sequential in practice: all batches
+share `routes.js`, `routes-demo-*.js`, and `AppMenu.vue`, and every batch depends on a RED guard
+and the prior verification checkpoint. One agent, one task at a time.
+
+### Open questions
+
+None. `/landing` placement was approved by the user in the delta spec.
