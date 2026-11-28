@@ -44,9 +44,9 @@ const fields = ref({
 });
 const filteredCountries = ref([]);
 
-// Popups stay inside the main landmark so they remain reachable by landmark navigation.
+// Popups target the persistent #overlay-target inside the main landmark so they
+// remain reachable by landmark navigation and survive route unmounts.
 // appendTo accepts a selector: https://primevue.dev/llms/components/select.md
-const overlayTarget = "#main-content";
 
 // Aura puts aria-selected on the day span, where ARIA does not allow it.
 const datePickerPt = {
@@ -95,7 +95,7 @@ function sanitizeNumberValue(event) {
                             :suggestions="filteredCountries"
                             option-label="name"
                             placeholder="Search countries"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             :input-props="{ 'aria-describedby': 'iv-autocomplete-error' }"
                             invalid
                             fluid
@@ -108,7 +108,7 @@ function sanitizeNumberValue(event) {
                         <DatePicker
                             v-model="fields.date"
                             input-id="iv-calendar"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             :pt="{
                                 ...datePickerPt,
                                 pcInputText: { root: { 'aria-describedby': 'iv-calendar-error' } },
@@ -205,7 +205,7 @@ function sanitizeNumberValue(event) {
                             input-id="iv-select"
                             :options="cities"
                             option-label="name"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             aria-labelledby="iv-select-label"
                             :pt="{ label: { 'aria-describedby': 'iv-select-error' } }"
                             invalid
@@ -220,7 +220,7 @@ function sanitizeNumberValue(event) {
                             input-id="iv-multiselect"
                             :options="cities"
                             option-label="name"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             aria-labelledby="iv-multiselect-label"
                             :pt="{ label: { 'aria-describedby': 'iv-multiselect-error' } }"
                             multiple

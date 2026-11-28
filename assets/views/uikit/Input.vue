@@ -112,10 +112,9 @@ const fields = ref({
 });
 const filteredCountries = ref([]);
 
-// Popups stay inside the main landmark so they remain reachable by landmark navigation.
+// Popups target the persistent #overlay-target inside the main landmark so they
+// remain reachable by landmark navigation and survive route unmounts.
 // appendTo accepts a selector: https://primevue.dev/llms/components/select.md
-const overlayTarget = "#main-content";
-
 // Aura puts aria-selected on the day span, where ARIA does not allow it.
 const datePickerPt = {
     day: { "aria-selected": null },
@@ -199,7 +198,7 @@ function searchCountry(event) {
                         :suggestions="filteredCountries"
                         option-label="name"
                         placeholder="Search countries"
-                        :append-to="overlayTarget"
+                        append-to="#overlay-target"
                         :pt="{
                             inputMultiple: {
                                 role: 'group',
@@ -228,7 +227,7 @@ function searchCountry(event) {
                     <DatePicker
                         v-model="fields.date"
                         input-id="input-calendar"
-                        :append-to="overlayTarget"
+                        append-to="#overlay-target"
                         :pt="datePickerPt"
                         show-icon
                         show-button-bar
@@ -372,7 +371,7 @@ function searchCountry(event) {
                             :options="cities"
                             option-label="name"
                             placeholder="Select"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             fluid
                         />
                     </div>
@@ -384,7 +383,7 @@ function searchCountry(event) {
                             :options="countries"
                             option-label="name"
                             placeholder="Select countries"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             multiple
                             filter
                             fluid
@@ -397,7 +396,7 @@ function searchCountry(event) {
                             input-id="input-treeselect"
                             :options="treeNodes"
                             placeholder="Select item"
-                            :append-to="overlayTarget"
+                            append-to="#overlay-target"
                             :pt="treeSelectPt"
                             fluid
                         />

@@ -153,6 +153,9 @@ function toggleDarkMode() {
             >
                 <main id="main-content" ref="main" class="layout-main p-4 lg:p-6" tabindex="-1">
                     <RouterView />
+                    <!-- PrimeVue overlays share a persistent target so route unmounts
+                         never remove Teleport anchors from this main landmark. -->
+                    <div id="overlay-target"></div>
                 </main>
 
                 <AppFooter />

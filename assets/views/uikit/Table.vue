@@ -252,7 +252,7 @@ function onRowSelect(event) {
                             aria-label="Filter by agent value"
                             placeholder="Any agent"
                             show-clear
-                            append-to="#main-content"
+                            append-to="#overlay-target"
                             :pt="{ list: { 'aria-label': 'Filter by agent value' } }"
                             class="w-full"
                             @change="filterCallback()"
@@ -298,7 +298,7 @@ function onRowSelect(event) {
                             aria-label="Filter by status value"
                             placeholder="Any status"
                             show-clear
-                            append-to="#main-content"
+                            append-to="#overlay-target"
                             :pt="{ list: { 'aria-label': 'Filter by status value' } }"
                             class="w-full"
                             @change="filterCallback()"

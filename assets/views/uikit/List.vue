@@ -116,7 +116,7 @@ function formatPrice(value) {
                                 :options="sortOptions"
                                 option-label="label"
                                 option-value="value"
-                                append-to="#main-content"
+                                append-to="#overlay-target"
                                 :pt="{ list: { 'aria-label': 'Sort products' } }"
                                 class="w-full"
                                 @change="onSortChange"

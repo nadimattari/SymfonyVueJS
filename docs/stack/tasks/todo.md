@@ -325,9 +325,9 @@ Plan: `docs/stack/plan/t11-batch7-table-list.md`
 ---
 
 **Checkpoint C — Web**
-- [ ] Full Sakai demo navigable with JavaScript only.
-- [ ] Reprise build and Twig shell verified.
-- [ ] PrimeUI key handling verified with empty and real values.
+- [x] Full Sakai demo navigable with JavaScript only.
+- [x] Reprise build and Twig shell verified.
+- [x] PrimeUI key handling verified with empty and non-empty sentinel values; the real key was not read or printed.
 
 ## Phase 4 — Quality and docs
 

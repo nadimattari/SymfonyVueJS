@@ -193,7 +193,7 @@ onUnmounted(() => {
                                 ref="cardMenu"
                                 :model="cardMenuItems"
                                 :pt="{ item: { 'aria-level': null } }"
-                                append-to="#main-content"
+                                append-to="#overlay-target"
                                 popup
                                 class="w-44"
                             />
