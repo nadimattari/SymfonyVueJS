@@ -39,6 +39,55 @@ describe("topbar theme configurator", () => {
         assert.doesNotMatch(source, /Menu Mode/);
     });
 
+    it("rings the selected primary and surface swatches without colliding with focus", () => {
+        const source = readFileSync(configuratorPath, "utf8");
+        const buttons = source.match(/<button\b[\s\S]*?<\/button>/g) ?? [];
+        const selectedRing = source.match(/const selectedSwatchRing =\s*"([^"]+)"/)?.[1] ?? "";
+
+        for (const token of [
+            "ring-2",
+            "ring-offset-2",
+            "ring-surface-900",
+            "dark:ring-surface-0",
+            "ring-offset-surface-0",
+            "dark:ring-offset-surface-900",
+        ]) {
+            assert.ok(
+                selectedRing.includes(token),
+                `selected swatch ring is missing ${token}`,
+            );
+        }
+
+        const swatches = [
+            {
+                label: "primary",
+                button: buttons.find((tag) =>
+                    tag.includes(':aria-label="`Primary color: ${color.name}`"'),
+                ),
+                pressed: "theme.primary === color.name",
+            },
+            {
+                label: "surface",
+                button: buttons.find((tag) =>
+                    tag.includes(':aria-label="`Surface: ${surface.name}`"'),
+                ),
+                pressed: "theme.surface === surface.name",
+            },
+        ];
+
+        for (const { label, button, pressed } of swatches) {
+            assert.ok(button, `${label} swatch button is missing`);
+            assert.match(button, /focus-visible:outline-offset-4/);
+
+            const classBinding = button.match(/:class="([^"]*)"/)?.[1] ?? "";
+            assert.match(
+                classBinding,
+                new RegExp(pressed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+            );
+            assert.match(classBinding, /selectedSwatchRing/);
+        }
+    });
+
     it("wires one persisted update path into the layout", () => {
         assert.match(layoutSource, /readThemeState\(/);
         assert.match(layoutSource, /applyPrimeVueTheme\(/);

@@ -1448,3 +1448,34 @@ content height and its lower menu links are outside the viewport.
 - [x] All 26 menu links are reachable by internal scrolling at desktop and mobile widths.
 - [x] Focused guard, full gates, and browser/a11y sweeps pass with zero console errors.
 
+---
+
+### V1.1-F — Ring the selected configurator swatch
+
+**Description:** Give the selected Primary and Surface color buttons a visible ring so
+the choice is perceivable without relying on `aria-pressed` alone.
+
+**Acceptance criteria:**
+- [x] A focused guard proves the selected swatches currently have no visible ring state.
+- [ ] Selected Primary and Surface swatches use a high-contrast ring with a matching
+      offset in both light and dark themes.
+- [ ] The emerald keyboard focus indicator remains visible and does not overlap the
+      selected ring.
+- [ ] Preset buttons and other configurator behavior are unchanged.
+- [ ] No runtime dependency, workflow, package, lockfile, or environment file changes.
+
+**Verification:**
+- [ ] Focused guard transitions GREEN.
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [ ] Browser check confirms the ring moves with the selection, focus stays distinct,
+      and there are zero console errors.
+
+**Dependencies:** V1.1-E (follow-up UI request)
+
+**Files likely touched:**
+- `assets/layout/AppConfigurator.vue`
+- `tests/frontend/theme-configurator.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
