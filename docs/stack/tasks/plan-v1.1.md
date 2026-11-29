@@ -3,8 +3,9 @@
 Status: V1.1-A and V1.1-B complete.
 
 Source specs:
-[`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md) (V1.1-A, complete)
-and [`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md) (V1.1-B).
+[`../plan/SPEC-static-asset-cache.md`](../plan/SPEC-static-asset-cache.md) (V1.1-A, complete),
+[`../plan/SPEC-sakai-route-parity.md`](../plan/SPEC-sakai-route-parity.md) (V1.1-B, complete), and
+[`../plan/SPEC-theme-configurator.md`](../plan/SPEC-theme-configurator.md) (V1.1-C).
 Capability map: [`../plan/capability-map-v1.1.md`](../plan/capability-map-v1.1.md).
 Task list: [`todo.md`](todo.md).
 
@@ -215,3 +216,51 @@ and the prior verification checkpoint. One agent, one task at a time.
 ### Open questions
 
 None. `/landing` placement was approved by the user in the delta spec.
+
+## V1.1-C — Topbar Theme Configurator
+
+### Overview
+
+Port the upstream Sakai theme controls into a local, accessible topbar panel with a persisted
+state adapter. The work lands as RED guards first, then the pure adapter, then the component and
+wiring, then a verification/docs checkpoint. No dependency, workflow, env-file, or catch-all
+changes are permitted.
+
+### Architecture decisions
+
+- Keep theme state separate from menu state in `theme-state.js`; the existing `layout-state.js`
+  remains untouched.
+- Persist one normalized object under `symfonyvuejs:theme:v1`; malformed or blocked storage falls
+  back to defaults without throwing.
+- Keep `AppLayout.vue` as the only owner of `.p-dark`; `darkMode` becomes a computed view of the
+  persisted state.
+- Apply every change through the same `$t()` chain so primary, surface, and preset cannot drift
+  apart.
+- Use native toggle buttons in labelled fieldsets rather than `SelectButton`, documented as a
+  local adaptation in the delta spec.
+- Close the panel on trigger, Escape with focus return, outside pointer press, and route change.
+
+### Tasks
+
+- V1.1-C1: Record the delta spec, capability map entry, plan, and tracker tasks.
+- V1.1-C2: Prove the state and markup guards RED.
+- V1.1-C3: Add the persisted theme state adapter and PrimeVue apply bridge.
+- V1.1-C4: Add the configurator panel and wire the topbar/layout.
+- V1.1-C5: Run full gates, browser/a11y sweeps, and close the tracker.
+
+**Checkpoint V1.1-C:** both guards GREEN, theme choices change live and survive reload, panel
+keyboard/outside-click behavior verified, all full gates and a11y/viewport/keyboard sweeps pass.
+
+### Risks and mitigations
+
+| Risk | Impact | Mitigation |
+|---|---|---|
+| `$t()` chain resets the installed dark-mode selector | High | Use `use({ useDefaultOptions: true })`; verify `.p-dark` after every palette change in browser |
+| Persisted state restores a low-contrast combination | Medium | Defaults reproduce the passed Aura baseline; rerun axe/pa11y after switching presets and palettes |
+| Panel focus escapes or traps unexpectedly | Medium | Non-modal disclosure; Escape returns focus to trigger; keyboard/focus sweep includes the open panel |
+| Storage access throws in a locked-down browser | Low | Safe storage getter plus `try/catch` in read/write helpers |
+
+### Open questions
+
+None. Theme-control scope and localStorage persistence were confirmed by the user on
+2026-11-29.

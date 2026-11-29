@@ -1123,3 +1123,145 @@ tracker without rewriting completed tasks.
       pass.
 - [x] Inventory, plan, spec amendment, links, and tracker match the shipped routes.
 
+---
+
+### V1.1-C1 — Record the theme configurator delta spec and tasks
+
+**Description:** Define the local topbar configurator before writing implementation code.
+
+**Acceptance criteria:**
+- [x] `SPEC-theme-configurator.md` records the objective, current behavior, decisions, scope,
+      success criteria, and sources.
+- [x] The user-confirmed decisions are recorded: Primary/Surface/Presets only, no Menu Mode,
+      localStorage persistence, dark toggle retained, native toggle buttons.
+- [x] The capability map and V1.1 plan include the new module and its build order.
+
+**Verification:**
+- [x] Internal links in changed docs resolve.
+- [x] `git status` is clean after the scoped commit.
+
+**Dependencies:** V1.1-B16
+
+**Files likely touched:**
+- `docs/stack/plan/SPEC-theme-configurator.md`
+- `docs/stack/plan/capability-map-v1.1.md`
+- `docs/stack/tasks/plan-v1.1.md`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+### V1.1-C2 — Prove the configurator guards RED
+
+**Description:** Write focused frontend guards for the persisted state adapter and the topbar
+panel wiring, then prove they fail against the current tree.
+
+**Acceptance criteria:**
+- [ ] `tests/frontend/theme-state.test.js` covers defaults, normalization, safe read/write,
+      palette lookup, and the primary preset extension.
+- [ ] `tests/frontend/theme-configurator.test.js` covers the topbar trigger, panel markup,
+      labelled groups, layout wiring, and absence of Menu Mode.
+- [ ] Both focused tests fail before implementation with module-not-found or missing-markup
+      errors.
+
+**Verification:**
+- [ ] Focused `node --test` run records the RED result before any implementation file exists.
+
+**Dependencies:** V1.1-C1
+
+**Files likely touched:**
+- `tests/frontend/theme-state.test.js`
+- `tests/frontend/theme-configurator.test.js`
+
+**Scope:** S
+
+---
+
+### V1.1-C3 — Add the persisted theme state adapter
+
+**Description:** Implement the pure state module and the PrimeVue apply bridge.
+
+**Acceptance criteria:**
+- [ ] `theme-state.js` exports the storage key, defaults, palette data, normalization, safe
+      read/write, next-state helper, and primary preset extension.
+- [ ] `theme-apply.js` applies preset, primary extension, and surface palette through `$t()` with
+      `useDefaultOptions: true` and does not touch `.p-dark`.
+- [ ] The focused state guard turns GREEN without any UI change.
+
+**Verification:**
+- [ ] Focused state test passes; `make npm-lint npm-test` stays green.
+
+**Dependencies:** V1.1-C2
+
+**Files likely touched:**
+- `assets/layout/theme-state.js`
+- `assets/layout/theme-apply.js`
+
+**Scope:** M
+
+---
+
+### V1.1-C4 — Add the topbar configurator and wire layout state
+
+**Description:** Add the accessible panel, topbar trigger, and layout state wiring.
+
+**Acceptance criteria:**
+- [ ] `AppConfigurator.vue` renders labelled Primary, Surface, and Presets groups with
+      `aria-pressed` toggle buttons and visible focus rings; no Menu Mode control exists.
+- [ ] `AppTopbar.vue` exposes a `Theme configurator` trigger with `aria-controls` and
+      `aria-expanded`, and closes the panel on Escape with focus return and on outside pointer
+      press.
+- [ ] `AppLayout.vue` reads and applies stored state, persists every change through one
+      `updateTheme` path, keeps `darkMode` computed from that state, and closes the panel on route
+      change.
+- [ ] The focused markup guard turns GREEN.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` passes; browser smoke confirms live changes, reload
+      persistence, Escape, outside click, and route close with zero console errors.
+
+**Dependencies:** V1.1-C3
+
+**Files likely touched:**
+- `assets/layout/AppConfigurator.vue`
+- `assets/layout/AppTopbar.vue`
+- `assets/layout/AppLayout.vue`
+
+**Scope:** M
+
+---
+
+### V1.1-C5 — Run full gates and close the tracker
+
+**Description:** Verify the configurator against the same gates used for V1.1-B and record the
+result.
+
+**Acceptance criteria:**
+- [ ] Full JS/PHP gates, overlay static guard, and internal doc links pass.
+- [ ] axe and pa11y are clean in light/dark with the configurator panel open; keyboard/focus and
+      320/768/1024/1440 viewport sweeps pass; route sweep has zero console errors.
+- [ ] Spec status, capability map, plan, and tracker match the shipped behavior.
+- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
+      manual and untested.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass; all 74 dynamic axe checks and
+      34 pa11y checks pass; `make help` matches the README command table.
+- [ ] `git status` is clean after the scoped commit.
+
+**Dependencies:** V1.1-C4
+
+**Files likely touched:** None (verification and docs only)
+
+**Scope:** S
+
+---
+
+## Checkpoint V1.1-C — Theme configurator complete
+
+- [ ] Both focused guards proven RED → GREEN.
+- [ ] Primary, Surface, Preset, and dark choices persist and restore together.
+- [ ] Full JS/PHP gates and browser/a11y/viewport/keyboard sweeps pass with zero console errors.
+- [ ] Spec, capability map, plan, links, and tracker match the shipped UI.
+
