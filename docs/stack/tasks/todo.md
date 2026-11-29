@@ -1285,21 +1285,21 @@ needs an explicit inert guard while the dialog is open.
 editing the components.
 
 **Acceptance criteria:**
-- [ ] The guard checks that every List cart `aria-label` starts with its visible label and
+- [x] The guard checks that every List cart `aria-label` starts with its visible label and
       appends the product name.
-- [ ] The guard checks that the List sort combobox is labelled by its visible
+- [x] The guard checks that the List sort combobox is labelled by its visible
       "Sort products" label.
-- [ ] The guard checks that the Table filter watcher announces a zero-result count in
+- [x] The guard checks that the Table filter watcher announces a zero-result count in
       the existing status region.
-- [ ] The guard checks that the filter overlay PT hook makes the app background inert on
-      mount and releases it before unmount.
-- [ ] The guard checks that the shared CSS gives portalled filter inputs and buttons a
+- [x] The guard checks that the scoped observer makes the app background inert when the
+      filter dialog renders and releases it when the dialog closes.
+- [x] The guard checks that the shared CSS gives portalled filter inputs and buttons a
       2px emerald focus ring in light and dark themes.
 
 **Verification:**
-- [ ] Focused test is RED only on the missing inert guard; the four already-fixed
+- [x] Focused test is RED only on the missing inert guard; the four already-fixed
       behaviors pass.
-- [ ] `make npm-lint` passes with the new test file.
+- [x] `make npm-lint` passes with the new test file.
 
 **Dependencies:** V1.1-C5 (module order; no code dependency)
 
@@ -1317,25 +1317,30 @@ editing the components.
 adding a dependency.
 
 **Acceptance criteria:**
-- [ ] `filterPt()` captures the trigger, marks `.layout-wrapper` inert when a column
-      filter dialog mounts, and removes `inert` before the dialog unmounts.
-- [ ] Concurrent or overlapping dialog mounts are counted so one close cannot release
+- [x] A scoped `MutationObserver` captures the trigger and marks the background islands
+      inert after a column filter dialog renders, leaving `#overlay-target` and its
+      ancestors live so Select dropdowns opened from the dialog still work; inert is
+      removed when the dialog closes and the observer is disconnected on unmount.
+- [x] Concurrent or overlapping dialog mounts are counted so one close cannot release
       inert while another dialog is still open.
-- [ ] Focus returns to the captured trigger after the dialog closes, including Escape.
-- [ ] No package, lockfile, workflow, or environment file changes; no PrimeUI key is
+- [x] Focus returns to the captured trigger after the dialog closes, including Escape.
+- [x] No package, lockfile, workflow, or environment file changes; no PrimeUI key is
       read, printed, staged, or committed.
 
 **Verification:**
-- [ ] Focused test transitions GREEN.
-- [ ] Browser check confirms: trigger → dialog input focused, Tab stays inside, background
+- [x] Focused test transitions GREEN.
+- [x] Browser check confirms: trigger → dialog input focused, Tab stays inside, background
       inert while open, Escape closes and returns focus, zero console errors.
-- [ ] Light and dark computed focus outlines remain 2px and ≥3:1 against adjacent colors.
+- [x] Light and dark computed focus outlines remain 2px and ≥3:1 against adjacent colors.
 
 **Source check:** PrimeVue 5.0.5 `DataTable` renders the filter overlay through a bare
 `Portal`, so it is always parented to `BODY`; there is no `appendTo` prop for this menu.
 Official DataTable docs state the popup has `role="dialog"`, `aria-modal`, and trapped
-focus, with Tab inside and Escape to hide. Pass-through exposes the overlay DOM for the
-local inert guard.
+focus, with Tab inside and Escape to hide. Official Pass Through docs expose component
+lifecycle hooks via `pt.hooks`, but PrimeVue 5.0.5 `DataTable` overrides `BaseComponent`'s
+`mounted`, `updated`, and `beforeUnmount` without calling `_hook`, and section-level
+`onVnodeMounted` attributes are not invoked. A native `MutationObserver` on the BODY
+portal is the verified local adaptation.
 
 **Dependencies:** V1.1-D1
 

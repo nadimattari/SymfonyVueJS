@@ -40,13 +40,19 @@ describe("batch 7 accessibility follow-up", () => {
 
     it("makes the app background inert while a filter dialog is open", () => {
         assert.match(tableSource, /let openFilterDialogs = 0;/);
-        assert.match(tableSource, /function trapFilterOverlayBackground/);
-        assert.match(tableSource, /function releaseFilterOverlayBackground/);
-        assert.match(tableSource, /document\.querySelector\("\.layout-wrapper"\)\?\.setAttribute\("inert", ""\)/);
-        assert.match(tableSource, /document\.querySelector\("\.layout-wrapper"\)\?\.removeAttribute\("inert"\)/);
-        assert.match(tableSource, /onVnodeMounted: \(\{ el \}\) => \{[\s\S]{0,240}trapFilterOverlayBackground\(el\)/);
-        assert.match(tableSource, /onVnodeBeforeUnmount: releaseFilterOverlayBackground/);
-        assert.match(tableSource, /filterTrigger\?\.focus\(\)/);
+        assert.match(tableSource, /function markFilterBackgroundInert/);
+        assert.match(tableSource, /function syncFilterDialogs/);
+        assert.match(tableSource, /function releaseFilterDialogs/);
+        assert.match(tableSource, /if \(child\.contains\(target\)\) \{\s*visit\(child\);/);
+        assert.match(tableSource, /child\.setAttribute\("inert", ""\)/);
+        assert.match(tableSource, /node\.removeAttribute\("inert"\)/);
+        assert.match(tableSource, /new MutationObserver\(syncFilterDialogs\)/);
+        assert.match(tableSource, /observe\(document\.body, \{ childList: true \}\)/);
+        assert.match(tableSource, /filterDialogObserver\?\.disconnect\(\)/);
+        assert.match(tableSource, /const trigger = filterTrigger;/);
+        assert.match(tableSource, /requestAnimationFrame\(\(\) => trigger\?\.focus\(\)\)/);
+        assert.doesNotMatch(tableSource, /onVnodeMounted/);
+        assert.doesNotMatch(tableSource, /onUpdated: syncFilterDialogs/);
     });
 
     it("keeps the AA focus ring on portalled filter controls in both themes", () => {

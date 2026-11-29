@@ -7,7 +7,7 @@ import Column from "primevue/column";
 import DataTable from "primevue/datatable";
 import InputText from "primevue/inputtext";
 import Select from "primevue/select";
-import { nextTick, ref, watch } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 
 // PrimeVue 5 components are imported per view: https://primevue.org/vite/#verify
 // Inline fixtures replace upstream CustomerService data and /demo/images assets.
@@ -47,6 +47,10 @@ function initFilters() {
 const filters = ref(initFilters());
 
 let clearingFilters = false;
+let openFilterDialogs = 0;
+let inertFilterBackgrounds = [];
+let filterTrigger = null;
+let filterDialogObserver = null;
 
 function clearFilters() {
     clearingFilters = true;
@@ -62,14 +66,78 @@ function formatDate(value) {
     return dateFormatter.format(value);
 }
 
-// PrimeVue focuses the overlay only after its enter transition. A VNode mount
-// hook moves focus as soon as the portal exists so the first Tab stays inside.
-function focusFilterOverlay(element) {
-    if (!element) {
+// PrimeVue portals the filter menu to BODY. Mark each background subtree inert
+// except the path to #overlay-target, so Select dropdowns opened from inside the
+// filter dialog remain interactive.
+// https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/inert
+function markFilterBackgroundInert() {
+    const root = document.querySelector(".layout-wrapper");
+    const target = document.getElementById("overlay-target");
+    const marked = [];
+
+    if (!root || !target || !root.contains(target)) {
+        return marked;
+    }
+
+    function visit(parent) {
+        for (const child of parent.children) {
+            if (child.contains(target)) {
+                visit(child);
+            } else if (!child.hasAttribute("inert")) {
+                child.setAttribute("inert", "");
+                marked.push(child);
+            }
+        }
+    }
+
+    visit(root);
+    return marked;
+}
+
+// PrimeVue 5.0.5 DataTable overrides the BaseComponent lifecycle methods that
+// expose PT hooks, so watch the BODY portal directly instead.
+function syncFilterDialogs() {
+    const overlays = [...document.querySelectorAll(".p-datatable-filter-overlay[role='dialog']")];
+
+    if (overlays.length === 0) {
+        releaseFilterDialogs();
         return;
     }
-    element.$focustrap?.autoFocus();
+
+    if (openFilterDialogs === 0) {
+        const overlay = overlays[0];
+        const trigger = document.querySelector(`[aria-controls="${overlay.id}"]`);
+        filterTrigger = trigger instanceof HTMLElement ? trigger : null;
+        inertFilterBackgrounds = markFilterBackgroundInert();
+        overlay.$focustrap?.autoFocus();
+    }
+    openFilterDialogs = overlays.length;
 }
+
+function releaseFilterDialogs() {
+    if (openFilterDialogs === 0) {
+        return;
+    }
+    openFilterDialogs = 0;
+
+    for (const node of inertFilterBackgrounds) {
+        node.removeAttribute("inert");
+    }
+    inertFilterBackgrounds = [];
+
+    const trigger = filterTrigger;
+    filterTrigger = null;
+    requestAnimationFrame(() => trigger?.focus());
+}
+
+onMounted(() => {
+    filterDialogObserver = new MutationObserver(syncFilterDialogs);
+    filterDialogObserver.observe(document.body, { childList: true });
+});
+onBeforeUnmount(() => {
+    filterDialogObserver?.disconnect();
+    releaseFilterDialogs();
+});
 
 // Use the DataTable's own filtered total: the DOM shows only the current page
 // and adds expansion rows, neither of which is the count users need announced.
@@ -94,7 +162,7 @@ watch(
 function filterPt(label) {
     return {
         pcColumnFilterButton: { "aria-label": `Filter by ${label}`, "aria-haspopup": "dialog" },
-        filterOverlay: { "aria-label": `Filter by ${label}`, onVnodeMounted: ({ el }) => focusFilterOverlay(el) },
+        filterOverlay: { "aria-label": `Filter by ${label}` },
         pcFilterClearButton: { root: { class: "!text-emerald-800 dark:!text-emerald-200" } },
         pcFilterApplyButton: { root: { class: "!bg-emerald-700 !text-white" } },
     };
