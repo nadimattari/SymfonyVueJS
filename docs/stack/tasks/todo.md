@@ -1356,14 +1356,14 @@ portal is the verified local adaptation.
 **Description:** Align the route inventory and tracker with the verified runtime.
 
 **Acceptance criteria:**
-- [ ] The Table row no longer claims column filter popovers stay inside `<main>`.
-- [ ] The inventory records the `BODY` portal, the local inert guard, the AA focus ring,
+- [x] The Table row no longer claims column filter popovers stay inside `<main>`.
+- [x] The inventory records the `BODY` portal, the local inert guard, the AA focus ring,
       the live filter result, and the accessible cart/sort names.
-- [ ] The batch-7 deviation row reflects the same behavior.
+- [x] The batch-7 deviation row reflects the same behavior.
 
 **Verification:**
-- [ ] Internal links in changed docs resolve.
-- [ ] `make help` still matches the README command table.
+- [x] Internal links in changed docs resolve.
+- [x] `make help` still matches the README command table.
 
 **Dependencies:** V1.1-D2
 
