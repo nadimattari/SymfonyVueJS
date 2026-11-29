@@ -1409,3 +1409,33 @@ record the result.
 - [x] All five audited findings are guarded and documented.
 - [x] Full gates and browser/a11y sweeps pass with zero console errors.
 
+---
+
+### V1.1-E — Make the Sakai sidebar viewport-scrollable
+
+**Description:** Fix the reported layout bug where the desktop sidebar grows to its
+content height and its lower menu links are outside the viewport.
+
+**Acceptance criteria:**
+- [x] A focused guard proves the fixed sidebar is missing its bottom viewport constraint.
+- [ ] The desktop sidebar is bounded by `top-14` and `bottom-0` and keeps
+      `overflow-y-auto`, so the full 26-link menu is reachable by internal scrolling.
+- [ ] The final "View Source" link is reachable by scrolling at 900px, 768px, and
+      720px viewport heights, with zero console errors.
+- [ ] No runtime dependency, workflow, package, lockfile, or environment file changes.
+
+**Verification:**
+- [ ] Focused guard transitions GREEN.
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [ ] Browser check confirms the sidebar's `scrollHeight` exceeds `clientHeight` and its
+      bottom edge equals the viewport bottom.
+
+**Dependencies:** V1.1-D4 (follow-up bug report)
+
+**Files likely touched:**
+- `assets/layout/AppSidebar.vue`
+- `tests/frontend/sidebar-scroll.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
