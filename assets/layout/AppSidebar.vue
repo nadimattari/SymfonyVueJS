@@ -69,7 +69,7 @@ watch(
     <aside
         id="layout-sidebar"
         ref="sidebar"
-        class="layout-sidebar fixed left-0 top-14 z-40 overflow-y-auto border-r border-surface bg-surface-0 p-4 transition-[width] duration-200 motion-reduce:transition-none dark:bg-surface-900"
+        class="layout-sidebar fixed bottom-0 left-0 top-14 z-40 overflow-y-auto border-r border-surface bg-surface-0 p-4 transition-[width] duration-200 motion-reduce:transition-none dark:bg-surface-900"
         :class="[
             mobileOpen ? 'block w-64' : 'hidden lg:block',
             collapsed && !mobileOpen ? 'lg:w-16' : 'lg:w-64',
