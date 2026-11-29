@@ -5,6 +5,12 @@
  * keeps the `.p-dark` selector configured in assets/app.js; this module never toggles that class
  * because AppLayout remains the single owner of dark mode.
  *
+ * Upstream Sakai calls `.surfacePalette(palette)`, which writes the light palette into both
+ * color schemes and makes Aura's dark surfaces unreadable. The local adaptation supplies both
+ * color schemes explicitly: the chosen palette for light surfaces and Aura's zinc dark palette
+ * for dark surfaces. The Surface control therefore changes light surfaces while dark mode keeps
+ * its accessible token scale.
+ *
  * Source: https://github.com/primefaces/primeuix-nextchapter/tree/master/packages/themes
  */
 import { $t } from "@primeuix/themes";
@@ -24,9 +30,9 @@ export function applyPrimeVueTheme(state) {
     const extension = primaryPresetExtension(state.primary) ?? primaryPresetExtension("emerald");
     const surface = surfacePalette(state.surface) ?? surfacePalette("slate");
 
-    $t()
-        .preset(preset)
-        .preset(extension)
-        .surfacePalette(surface)
-        .use({ useDefaultOptions: true });
+    // A fresh extension object is built on every call, so extending it is safe.
+    extension.semantic.colorScheme.light.surface = surface;
+    extension.semantic.colorScheme.dark.surface = surfacePalette("zinc");
+
+    $t().preset(preset).preset(extension).use({ useDefaultOptions: true });
 }

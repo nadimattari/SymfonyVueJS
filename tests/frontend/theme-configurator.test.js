@@ -22,7 +22,7 @@ describe("topbar theme configurator", () => {
         assert.match(topbarSource, /import AppConfigurator from "\.\/AppConfigurator\.vue";/);
         assert.match(topbarSource, /@keydown\.esc/);
         assert.match(topbarSource, /addEventListener\("pointerdown"/);
-        assert.match(topbarSource, /focusConfiguratorTrigger/);
+        assert.match(topbarSource, /configuratorTrigger\.value\?\.focus\(\)/);
     });
 
     it("provides labelled Primary, Surface, and Presets groups with no menu mode", () => {
@@ -31,9 +31,9 @@ describe("topbar theme configurator", () => {
 
         assert.match(source, /id="theme-configurator"/);
         assert.match(source, /aria-label="Theme configurator"/);
-        assert.match(source, /<legend>Primary<\/legend>/);
-        assert.match(source, /<legend>Surface<\/legend>/);
-        assert.match(source, /<legend>Presets<\/legend>/);
+        assert.match(source, /<legend[^>]*>Primary<\/legend>/);
+        assert.match(source, /<legend[^>]*>Surface<\/legend>/);
+        assert.match(source, /<legend[^>]*>Presets<\/legend>/);
         assert.match(source, /:aria-pressed="/);
         assert.match(source, /focus-visible:outline/);
         assert.doesNotMatch(source, /Menu Mode/);
@@ -54,5 +54,13 @@ describe("topbar theme configurator", () => {
         ]) {
             assert.match(layoutSource, new RegExp(`@${event}=`));
         }
+    });
+
+    it("keeps the preset's dark surface scale while applying the chosen light surface", () => {
+        const applySource = readFileSync(join(layoutDir, "theme-apply.js"), "utf8");
+
+        assert.match(applySource, /colorScheme\.light\.surface = surface/);
+        assert.match(applySource, /colorScheme\.dark\.surface = surfacePalette\("zinc"\)/);
+        assert.doesNotMatch(applySource, /\.surfacePalette\(surface\)/);
     });
 });

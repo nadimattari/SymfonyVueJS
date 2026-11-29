@@ -1,18 +1,50 @@
 <script setup>
-import { ref } from "vue";
+import { onBeforeUnmount, onMounted, ref } from "vue";
 
-defineProps({
+import AppConfigurator from "./AppConfigurator.vue";
+
+const props = defineProps({
     darkMode: { type: Boolean, required: true },
     menuExpanded: { type: Boolean, required: true },
+    theme: { type: Object, required: true },
+    configuratorOpen: { type: Boolean, required: true },
 });
 
-const emit = defineEmits(["toggle-menu", "toggle-dark"]);
+const emit = defineEmits([
+    "toggle-menu",
+    "toggle-dark",
+    "toggle-configurator",
+    "select-primary",
+    "select-surface",
+    "select-preset",
+    "close-configurator",
+]);
 const menuButton = ref(null);
 const topbarMenu = ref(null);
+const configuratorTrigger = ref(null);
+const configuratorRoot = ref(null);
 
 function closeTopbarMenu() {
     topbarMenu.value?.removeAttribute("open");
 }
+
+function onPointerDown(event) {
+    if (props.configuratorOpen && !configuratorRoot.value?.contains(event.target)) {
+        emit("close-configurator");
+    }
+}
+
+function onConfiguratorEscape() {
+    if (!props.configuratorOpen) {
+        return;
+    }
+
+    configuratorTrigger.value?.focus();
+    emit("close-configurator");
+}
+
+onMounted(() => document.addEventListener("pointerdown", onPointerDown));
+onBeforeUnmount(() => document.removeEventListener("pointerdown", onPointerDown));
 
 defineExpose({
     focusMenuButton: () => menuButton.value?.focus(),
@@ -47,6 +79,28 @@ defineExpose({
         <span class="hidden text-sm text-muted-color lg:inline">SymfonyVueJS</span>
 
         <div class="ml-auto flex items-center gap-1">
+            <div ref="configuratorRoot" class="relative" @keydown.esc="onConfiguratorEscape">
+                <button
+                    ref="configuratorTrigger"
+                    type="button"
+                    class="layout-topbar-button flex h-10 w-10 items-center justify-center rounded-md text-color hover:bg-surface-100 dark:hover:bg-surface-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"
+                    aria-label="Theme configurator"
+                    aria-controls="theme-configurator"
+                    :aria-expanded="configuratorOpen"
+                    @click="emit('toggle-configurator')"
+                >
+                    <i class="pi pi-palette" aria-hidden="true"></i>
+                </button>
+
+                <AppConfigurator
+                    :open="configuratorOpen"
+                    :theme="theme"
+                    @select-primary="emit('select-primary', $event)"
+                    @select-surface="emit('select-surface', $event)"
+                    @select-preset="emit('select-preset', $event)"
+                />
+            </div>
+
             <button
                 type="button"
                 class="layout-topbar-button flex h-10 w-10 items-center justify-center rounded-md text-color hover:bg-surface-100 dark:hover:bg-surface-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"

@@ -9,6 +9,13 @@ import {
     nextMenuState,
     resetMenuState,
 } from "./layout-state.js";
+import { applyPrimeVueTheme } from "./theme-apply.js";
+import {
+    browserStorage,
+    nextThemeState,
+    readThemeState,
+    writeThemeState,
+} from "./theme-state.js";
 import AppFooter from "./AppFooter.vue";
 import AppSidebar from "./AppSidebar.vue";
 import AppTopbar from "./AppTopbar.vue";
@@ -16,10 +23,16 @@ import AppTopbar from "./AppTopbar.vue";
 const main = ref(null);
 const topbar = ref(null);
 const route = useRoute();
-const darkMode = ref(false);
+const storage = browserStorage();
+const theme = ref(readThemeState(storage));
+const darkMode = computed(() => theme.value.darkMode);
+const configuratorOpen = ref(false);
 const menuCollapsed = ref(false);
 const mobileMenuOpen = ref(false);
 let restoreMenuFocus = false;
+
+// Apply before mount so the first paint uses the stored preset, palette, and dark preference.
+applyPrimeVueTheme(theme.value);
 
 // Tailwind's `lg` breakpoint and this matchMedia query share one boundary:
 // https://tailwindcss.com/docs/responsive-design
@@ -63,6 +76,7 @@ watch(
         // Route navigation owns focus, so it must not be stolen by the menu.
         restoreMenuFocus = false;
         mobileMenuOpen.value = false;
+        configuratorOpen.value = false;
         // History navigation can close an inert dialog; focus only after the
         // DOM patch removes inert from the background.
         await nextTick();
@@ -106,8 +120,34 @@ function closeMobileMenu({ restoreFocus = false } = {}) {
     mobileMenuOpen.value = false;
 }
 
+function updateTheme(patch) {
+    theme.value = nextThemeState(theme.value, patch);
+    writeThemeState(storage, theme.value);
+    applyPrimeVueTheme(theme.value);
+}
+
 function toggleDarkMode() {
-    darkMode.value = !darkMode.value;
+    updateTheme({ darkMode: !darkMode.value });
+}
+
+function selectPrimary(name) {
+    updateTheme({ primary: name });
+}
+
+function selectSurface(name) {
+    updateTheme({ surface: name });
+}
+
+function selectPreset(name) {
+    updateTheme({ preset: name });
+}
+
+function toggleConfigurator() {
+    configuratorOpen.value = !configuratorOpen.value;
+}
+
+function closeConfigurator() {
+    configuratorOpen.value = false;
 }
 </script>
 
@@ -143,8 +183,15 @@ function toggleDarkMode() {
                 ref="topbar"
                 :dark-mode="darkMode"
                 :menu-expanded="menuExpanded"
+                :theme="theme"
+                :configurator-open="configuratorOpen"
                 @toggle-menu="toggleMenu"
                 @toggle-dark="toggleDarkMode"
+                @toggle-configurator="toggleConfigurator"
+                @select-primary="selectPrimary"
+                @select-surface="selectSurface"
+                @select-preset="selectPreset"
+                @close-configurator="closeConfigurator"
             />
 
             <div
