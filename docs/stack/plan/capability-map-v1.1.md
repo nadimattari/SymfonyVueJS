@@ -15,7 +15,11 @@ shipped system. Each module below gets its own small delta spec before planning.
 
 Build order: `static-asset-cache` → `sakai-route-parity` → `theme-configurator` → combined
 docs/gates/browser checkpoint. The three modules have no dependency on each other and no
-dependency cycle. The combined checkpoint is a verification gate, not a fourth module.
+dependency cycle. The combined checkpoint is a verification gate, not a fourth module. All three
+modules are implemented and verified; their deltas are recorded in
+[`SPEC-static-asset-cache.md`](SPEC-static-asset-cache.md),
+[`SPEC-sakai-route-parity.md`](SPEC-sakai-route-parity.md), and
+[`SPEC-theme-configurator.md`](SPEC-theme-configurator.md).
 
 Deliberately outside this map: strict TypeScript conversion, auth/JWT, mail, observability,
 multi-tenancy, E2E runners, bundler changes, and `/pages/notfound` or `/pages/source` changes.

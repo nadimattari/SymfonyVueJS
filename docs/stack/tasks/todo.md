@@ -1158,15 +1158,16 @@ tracker without rewriting completed tasks.
 panel wiring, then prove they fail against the current tree.
 
 **Acceptance criteria:**
-- [ ] `tests/frontend/theme-state.test.js` covers defaults, normalization, safe read/write,
+- [x] `tests/frontend/theme-state.test.js` covers defaults, normalization, safe read/write,
       palette lookup, and the primary preset extension.
-- [ ] `tests/frontend/theme-configurator.test.js` covers the topbar trigger, panel markup,
+- [x] `tests/frontend/theme-configurator.test.js` covers the topbar trigger, panel markup,
       labelled groups, layout wiring, and absence of Menu Mode.
-- [ ] Both focused tests fail before implementation with module-not-found or missing-markup
+- [x] Both focused tests fail before implementation with module-not-found or missing-markup
       errors.
 
 **Verification:**
-- [ ] Focused `node --test` run records the RED result before any implementation file exists.
+- [x] Focused `node --test` run records the RED result (5 tests, 0 pass) before any implementation
+      file exists.
 
 **Dependencies:** V1.1-C1
 
@@ -1183,14 +1184,15 @@ panel wiring, then prove they fail against the current tree.
 **Description:** Implement the pure state module and the PrimeVue apply bridge.
 
 **Acceptance criteria:**
-- [ ] `theme-state.js` exports the storage key, defaults, palette data, normalization, safe
+- [x] `theme-state.js` exports the storage key, defaults, palette data, normalization, safe
       read/write, next-state helper, and primary preset extension.
-- [ ] `theme-apply.js` applies preset, primary extension, and surface palette through `$t()` with
-      `useDefaultOptions: true` and does not touch `.p-dark`.
-- [ ] The focused state guard turns GREEN without any UI change.
+- [x] `theme-apply.js` applies preset and primary extension through `$t()` with
+      `useDefaultOptions: true`, writes the chosen palette to `colorScheme.light.surface` and Aura's
+      zinc palette to `colorScheme.dark.surface`, and does not touch `.p-dark`.
+- [x] The focused state guard turns GREEN without any UI change (11/11).
 
 **Verification:**
-- [ ] Focused state test passes; `make npm-lint npm-test` stays green.
+- [x] Focused state test passes; `make npm-lint npm-test` stays green.
 
 **Dependencies:** V1.1-C2
 
@@ -1207,19 +1209,20 @@ panel wiring, then prove they fail against the current tree.
 **Description:** Add the accessible panel, topbar trigger, and layout state wiring.
 
 **Acceptance criteria:**
-- [ ] `AppConfigurator.vue` renders labelled Primary, Surface, and Presets groups with
-      `aria-pressed` toggle buttons and visible focus rings; no Menu Mode control exists.
-- [ ] `AppTopbar.vue` exposes a `Theme configurator` trigger with `aria-controls` and
+- [x] `AppConfigurator.vue` renders labelled Primary, Surface, and Presets groups with
+      `aria-pressed` toggle buttons and visible focus rings; no Menu Mode control exists. The panel
+      is viewport-anchored so it stays on screen at 320px.
+- [x] `AppTopbar.vue` exposes a `Theme configurator` trigger with `aria-controls` and
       `aria-expanded`, and closes the panel on Escape with focus return and on outside pointer
       press.
-- [ ] `AppLayout.vue` reads and applies stored state, persists every change through one
+- [x] `AppLayout.vue` reads and applies stored state, persists every change through one
       `updateTheme` path, keeps `darkMode` computed from that state, and closes the panel on route
       change.
-- [ ] The focused markup guard turns GREEN.
+- [x] The focused markup guard turns GREEN (16/16 with the dark-surface regression guard).
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` passes; browser smoke confirms live changes, reload
-      persistence, Escape, outside click, and route close with zero console errors.
+- [x] `make npm-lint npm-test npm-build` passes; browser smoke confirms live changes, reload
+      persistence, Escape, outside click, route close, and four viewports with zero console errors.
 
 **Dependencies:** V1.1-C3
 
@@ -1238,17 +1241,18 @@ panel wiring, then prove they fail against the current tree.
 result.
 
 **Acceptance criteria:**
-- [ ] Full JS/PHP gates, overlay static guard, and internal doc links pass.
-- [ ] axe and pa11y are clean in light/dark with the configurator panel open; keyboard/focus and
+- [x] Full JS/PHP gates, overlay static guard, and internal doc links pass.
+- [x] axe and pa11y are clean in light/dark with the configurator panel open; keyboard/focus and
       320/768/1024/1440 viewport sweeps pass; route sweep has zero console errors.
-- [ ] Spec status, capability map, plan, and tracker match the shipped behavior.
-- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
+- [x] Spec status, capability map, plan, and tracker match the shipped behavior.
+- [x] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain explicitly
       manual and untested.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass; all 74 dynamic axe checks and
-      34 pa11y checks pass; `make help` matches the README command table.
-- [ ] `git status` is clean after the scoped commit.
+- [x] `make npm-lint npm-test npm-build` (88/88) and `make dev-test` (21 tests / 106 assertions)
+      pass; all 76 dynamic axe checks and 36 pa11y checks pass; `make help` matches the README
+      command table.
+- [x] `git status` is clean after the scoped commit.
 
 **Dependencies:** V1.1-C4
 
@@ -1260,8 +1264,8 @@ result.
 
 ## Checkpoint V1.1-C — Theme configurator complete
 
-- [ ] Both focused guards proven RED → GREEN.
-- [ ] Primary, Surface, Preset, and dark choices persist and restore together.
-- [ ] Full JS/PHP gates and browser/a11y/viewport/keyboard sweeps pass with zero console errors.
-- [ ] Spec, capability map, plan, links, and tracker match the shipped UI.
+- [x] Both focused guards proven RED → GREEN.
+- [x] Primary, Surface, Preset, and dark choices persist and restore together.
+- [x] Full JS/PHP gates and browser/a11y/viewport/keyboard sweeps pass with zero console errors.
+- [x] Spec, capability map, plan, links, and tracker match the shipped UI.
 

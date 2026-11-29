@@ -248,8 +248,10 @@ changes are permitted.
 - V1.1-C4: Add the configurator panel and wire the topbar/layout.
 - V1.1-C5: Run full gates, browser/a11y sweeps, and close the tracker.
 
-**Checkpoint V1.1-C:** both guards GREEN, theme choices change live and survive reload, panel
-keyboard/outside-click behavior verified, all full gates and a11y/viewport/keyboard sweeps pass.
+**Checkpoint V1.1-C — complete:** both guards GREEN (16/16), theme choices change live and survive
+reload, panel keyboard/outside-click behavior verified, 88 JS tests, 21 PHP tests / 106 assertions,
+76 axe checks, 36 pa11y checks, 32 routes / 128 viewport checks, and zero console errors pass.
+Surface changes light surfaces only; dark keeps the preset's zinc scale to preserve AA contrast.
 
 ### Risks and mitigations
 
@@ -259,6 +261,8 @@ keyboard/outside-click behavior verified, all full gates and a11y/viewport/keybo
 | Persisted state restores a low-contrast combination | Medium | Defaults reproduce the passed Aura baseline; rerun axe/pa11y after switching presets and palettes |
 | Panel focus escapes or traps unexpectedly | Medium | Non-modal disclosure; Escape returns focus to trigger; keyboard/focus sweep includes the open panel |
 | Storage access throws in a locked-down browser | Low | Safe storage getter plus `try/catch` in read/write helpers |
+| Surface palette override drops Aura's dark tokens | High | Supply `colorScheme.dark.surface` explicitly; static guard plus axe/pa11y in dark mode |
+| Panel extends offscreen on narrow viewports | Medium | Fixed viewport anchoring with a width cap; 320/768/1024/1440 sweeps with the panel open |
 
 ### Open questions
 

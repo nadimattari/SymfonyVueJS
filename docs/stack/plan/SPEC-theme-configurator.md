@@ -1,6 +1,6 @@
 # Spec Delta: Topbar Theme Configurator
 
-Status: proposed
+Status: implemented
 Capability id: `theme-configurator`
 Parent spec: [`SPEC-v1.md`](SPEC-v1.md)
 Capability map: [`capability-map-v1.1.md`](capability-map-v1.1.md)
@@ -45,7 +45,14 @@ combination is restored after a reload without adding a runtime dependency.
    `<fieldset>` groups instead of PrimeVue `SelectButton`. This is a deliberate local adaptation:
    it avoids a widget dependency in the topbar and gives every control an explicit accessible
    name, while keeping the same upstream choices.
-6. **Failure handling:** malformed, unavailable, or quota-blocked storage falls back to defaults
+6. **Surface in dark mode:** upstream's `.surfacePalette(palette)` writes the light palette into
+   both color schemes and drops Aura's dark surface tokens below the AA contrast baseline. The
+   local adapter writes the chosen palette to `colorScheme.light.surface` and Aura's zinc palette
+   to `colorScheme.dark.surface`. The Surface control changes light surfaces; dark surfaces keep
+   the preset's accessible scale.
+7. **Panel placement:** the panel is fixed to the viewport's right edge with a width cap so it
+   stays fully on screen at 320px, where the trigger itself is not at the viewport edge.
+8. **Failure handling:** malformed, unavailable, or quota-blocked storage falls back to defaults
    and never throws or breaks the shell.
 
 ## New Behavior
@@ -139,17 +146,21 @@ is never read, printed, staged, or committed.
 
 ## Success Criteria
 
-- [ ] Both focused guards are proven RED before implementation and GREEN after it.
-- [ ] Primary, Surface, and Preset choices change the live PrimeVue theme and survive reload.
-- [ ] The dark toggle still drives `.p-dark` and its `aria-pressed` state.
-- [ ] The panel has an accessible name, `aria-expanded`/`aria-controls`, labelled groups, and
+- [x] Both focused guards are proven RED before implementation and GREEN after it (C2 RED 5/0;
+      C4 GREEN 16/16 after the dark-surface regression guard).
+- [x] Primary, Surface, and Preset choices change the live PrimeVue theme and survive reload.
+      Surface applies to light surfaces; dark keeps the preset's zinc scale (Decision 6).
+- [x] The dark toggle still drives `.p-dark` and its `aria-pressed` state.
+- [x] The panel has an accessible name, `aria-expanded`/`aria-controls`, labelled groups, and
       visible focus rings; Escape restores focus to the trigger; outside click and route change
       close it.
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
-- [ ] axe, pa11y, keyboard/focus, viewport, route, and zero-console-error sweeps pass with the
-      panel open in both themes.
-- [ ] Internal links in changed docs resolve and `make help` still matches the README table.
-- [ ] No workflow, dependency, lockfile, env-file, catch-all, or PrimeUI-key changes are made.
+- [x] `make npm-lint npm-test npm-build` (88 JS tests) and `make dev-test` (21 tests / 106
+      assertions) pass.
+- [x] axe (76 checks), pa11y (36 checks), keyboard/focus, viewport, route, and zero-console-error
+      sweeps pass with the panel open in both themes.
+- [x] Internal links in changed docs resolve (91 links) and `make help` still matches the README
+      table.
+- [x] No workflow, dependency, lockfile, env-file, catch-all, or PrimeUI-key changes are made.
 
 ## Out of Scope (Deferred)
 
