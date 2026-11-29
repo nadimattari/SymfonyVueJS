@@ -1457,18 +1457,19 @@ the choice is perceivable without relying on `aria-pressed` alone.
 
 **Acceptance criteria:**
 - [x] A focused guard proves the selected swatches currently have no visible ring state.
-- [ ] Selected Primary and Surface swatches use a high-contrast ring with a matching
+- [x] Selected Primary and Surface swatches use a high-contrast ring with a matching
       offset in both light and dark themes.
-- [ ] The emerald keyboard focus indicator remains visible and does not overlap the
+- [x] The emerald keyboard focus indicator remains visible and does not overlap the
       selected ring.
-- [ ] Preset buttons and other configurator behavior are unchanged.
-- [ ] No runtime dependency, workflow, package, lockfile, or environment file changes.
+- [x] Preset buttons and other configurator behavior are unchanged.
+- [x] No runtime dependency, workflow, package, lockfile, or environment file changes.
 
 **Verification:**
-- [ ] Focused guard transitions GREEN.
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
-- [ ] Browser check confirms the ring moves with the selection, focus stays distinct,
+- [x] Focused guard transitions GREEN.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser check confirms the ring moves with the selection, focus stays distinct,
       and there are zero console errors.
+- [x] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
 
 **Dependencies:** V1.1-E (follow-up UI request)
 
@@ -1478,4 +1479,12 @@ the choice is perceivable without relying on `aria-pressed` alone.
 - `docs/stack/tasks/todo.md`
 
 **Scope:** S
+
+---
+
+## Checkpoint V1.1-F — Selected configurator swatch ring complete
+
+- [x] Selected Primary and Surface swatches show a neutral offset ring in both themes.
+- [x] Keyboard focus keeps its emerald outline at a separate offset.
+- [x] Focused guard, full gates, and browser/a11y sweeps pass with zero console errors.
 
