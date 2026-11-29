@@ -1381,16 +1381,16 @@ portal is the verified local adaptation.
 record the result.
 
 **Acceptance criteria:**
-- [ ] Full JS/PHP gates, overlay static guard, and internal doc links pass.
-- [ ] axe and pa11y are clean on `/uikit/table` and `/uikit/list` in light and dark;
+- [x] Full JS/PHP gates, overlay static guard, and internal doc links pass.
+- [x] axe and pa11y are clean on `/uikit/table` and `/uikit/list` in light and dark;
       keyboard, focus, viewport, and route sweeps pass with zero console errors.
-- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain
+- [x] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain
       explicitly manual and untested.
-- [ ] Tracker checkboxes and checkpoint match the shipped behavior.
+- [x] Tracker checkboxes and checkpoint match the shipped behavior.
 
 **Verification:**
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
-- [ ] `git status` is clean after the scoped commit.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] `git status` is clean after the scoped commit.
 
 **Dependencies:** V1.1-D3
 
@@ -1403,9 +1403,9 @@ record the result.
 
 ## Checkpoint V1.1-D — Batch 7 accessibility follow-up complete
 
-- [ ] Focused guard proven RED → GREEN.
-- [ ] Filter dialog background is inert while open; focus starts inside and returns to
+- [x] Focused guard proven RED → GREEN.
+- [x] Filter dialog background is inert while open; focus starts inside and returns to
       the trigger on close.
-- [ ] All five audited findings are guarded and documented.
-- [ ] Full gates and browser/a11y sweeps pass with zero console errors.
+- [x] All five audited findings are guarded and documented.
+- [x] Full gates and browser/a11y sweeps pass with zero console errors.
 
