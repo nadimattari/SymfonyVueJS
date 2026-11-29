@@ -1269,3 +1269,138 @@ result.
 - [x] Full JS/PHP gates and browser/a11y/viewport/keyboard sweeps pass with zero console errors.
 - [x] Spec, capability map, plan, links, and tracker match the shipped UI.
 
+---
+
+# V1.1-D — Batch 7 accessibility follow-up
+
+Source: manual accessibility audit of `/uikit/list` and `/uikit/table`. The cart names,
+sort name, empty-result status, and filter focus ring were already corrected in the
+shipped batch-7 code; these tasks add guards so they stay fixed, and close the one
+remaining gap: PrimeVue 5 portals the filter dialog to `BODY`, so the app background
+needs an explicit inert guard while the dialog is open.
+
+### V1.1-D1 — Add the failing batch-7 accessibility guard
+
+**Description:** Add a focused `node:test` guard for the five audited behaviors before
+editing the components.
+
+**Acceptance criteria:**
+- [ ] The guard checks that every List cart `aria-label` starts with its visible label and
+      appends the product name.
+- [ ] The guard checks that the List sort combobox is labelled by its visible
+      "Sort products" label.
+- [ ] The guard checks that the Table filter watcher announces a zero-result count in
+      the existing status region.
+- [ ] The guard checks that the filter overlay PT hook makes the app background inert on
+      mount and releases it before unmount.
+- [ ] The guard checks that the shared CSS gives portalled filter inputs and buttons a
+      2px emerald focus ring in light and dark themes.
+
+**Verification:**
+- [ ] Focused test is RED only on the missing inert guard; the four already-fixed
+      behaviors pass.
+- [ ] `make npm-lint` passes with the new test file.
+
+**Dependencies:** V1.1-C5 (module order; no code dependency)
+
+**Files likely touched:**
+- `tests/frontend/table-filter-a11y.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+### V1.1-D2 — Make the filter dialog background inert
+
+**Description:** Close the remaining dialog semantics gap without changing PrimeVue or
+adding a dependency.
+
+**Acceptance criteria:**
+- [ ] `filterPt()` captures the trigger, marks `.layout-wrapper` inert when a column
+      filter dialog mounts, and removes `inert` before the dialog unmounts.
+- [ ] Concurrent or overlapping dialog mounts are counted so one close cannot release
+      inert while another dialog is still open.
+- [ ] Focus returns to the captured trigger after the dialog closes, including Escape.
+- [ ] No package, lockfile, workflow, or environment file changes; no PrimeUI key is
+      read, printed, staged, or committed.
+
+**Verification:**
+- [ ] Focused test transitions GREEN.
+- [ ] Browser check confirms: trigger → dialog input focused, Tab stays inside, background
+      inert while open, Escape closes and returns focus, zero console errors.
+- [ ] Light and dark computed focus outlines remain 2px and ≥3:1 against adjacent colors.
+
+**Source check:** PrimeVue 5.0.5 `DataTable` renders the filter overlay through a bare
+`Portal`, so it is always parented to `BODY`; there is no `appendTo` prop for this menu.
+Official DataTable docs state the popup has `role="dialog"`, `aria-modal`, and trapped
+focus, with Tab inside and Escape to hide. Pass-through exposes the overlay DOM for the
+local inert guard.
+
+**Dependencies:** V1.1-D1
+
+**Files likely touched:**
+- `assets/views/uikit/Table.vue`
+
+**Scope:** S
+
+---
+
+### V1.1-D3 — Correct the stale filter-overlay documentation
+
+**Description:** Align the route inventory and tracker with the verified runtime.
+
+**Acceptance criteria:**
+- [ ] The Table row no longer claims column filter popovers stay inside `<main>`.
+- [ ] The inventory records the `BODY` portal, the local inert guard, the AA focus ring,
+      the live filter result, and the accessible cart/sort names.
+- [ ] The batch-7 deviation row reflects the same behavior.
+
+**Verification:**
+- [ ] Internal links in changed docs resolve.
+- [ ] `make help` still matches the README command table.
+
+**Dependencies:** V1.1-D2
+
+**Files likely touched:**
+- `docs/stack/sakai-inventory.md`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+### V1.1-D4 — Run full gates and close the follow-up
+
+**Description:** Verify the complete follow-up against the project's standing gates and
+record the result.
+
+**Acceptance criteria:**
+- [ ] Full JS/PHP gates, overlay static guard, and internal doc links pass.
+- [ ] axe and pa11y are clean on `/uikit/table` and `/uikit/list` in light and dark;
+      keyboard, focus, viewport, and route sweeps pass with zero console errors.
+- [ ] Screen reader, true 200% zoom/reflow, forced-colors, and reduced-motion remain
+      explicitly manual and untested.
+- [ ] Tracker checkboxes and checkpoint match the shipped behavior.
+
+**Verification:**
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [ ] `git status` is clean after the scoped commit.
+
+**Dependencies:** V1.1-D3
+
+**Files likely touched:**
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+
+---
+
+## Checkpoint V1.1-D — Batch 7 accessibility follow-up complete
+
+- [ ] Focused guard proven RED → GREEN.
+- [ ] Filter dialog background is inert while open; focus starts inside and returns to
+      the trigger on close.
+- [ ] All five audited findings are guarded and documented.
+- [ ] Full gates and browser/a11y sweeps pass with zero console errors.
+
