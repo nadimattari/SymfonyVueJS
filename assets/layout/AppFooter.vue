@@ -1,6 +1,6 @@
 <!-- Sakai footer ported from https://github.com/nadimattari/symfony-frankenphp/tree/main/assets/layout -->
 <template>
-    <footer class="layout-footer border-t border-surface px-4 py-3 text-sm text-muted-color">
+    <footer class="layout-footer border-t border-surface px-4 py-3 text-sm text-muted-color text-center">
         SAKAI by
         <a
             href="https://primevue.org"
@@ -13,3 +13,5 @@
         · Symfony Reprise
     </footer>
 </template>
+<script setup lang="ts">
+</script>
