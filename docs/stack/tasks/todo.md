@@ -1535,3 +1535,43 @@ Recent Sales images and the Revenue Stream widget that is rendered but not wired
 
 **Scope:** S
 
+---
+
+### V1.1-H — Restore Sakai Input two-column layout
+
+**Description:** Upstream
+[`InputDoc.vue`](https://github.com/primefaces/sakai-vue/blob/master/src/views/uikit/InputDoc.vue)
+uses a `flex flex-col gap-8 md:flex-row` wrapper with two `md:w-1/2` columns. The local
+`Input.vue` stacked all four cards vertically. Group the text/value cards in the first
+column and the selection/input-group cards in the second while keeping the local
+accessibility labels and fixtures.
+
+**Acceptance criteria:**
+- [x] A focused guard proves the missing two-column wrapper before the fix.
+- [x] The page uses the upstream responsive wrapper and two equal-width columns.
+- [x] Narrow selection controls stay full width until `xl` so 1024px and 768px viewports
+      do not overflow.
+
+**Verification:**
+- [x] Focused guards transition GREEN.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser check confirms two side-by-side columns at 1440/1024/768px and a stacked
+      layout at 375px, with zero console errors and no horizontal overflow.
+- [x] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+
+---
+
+## Checkpoint V1.1-H — Sakai Input two-column layout complete
+
+- [x] Input cards are grouped into the upstream two-column layout from `md` upward.
+- [x] Selection controls do not force horizontal overflow at intermediate widths.
+- [x] Focused guards, full gates, and browser/a11y sweeps pass with zero console errors.
+
+**Dependencies:** V1.1-G (follow-up UI request)
+
+**Files likely touched:**
+- `assets/views/uikit/Input.vue`
+- `tests/frontend/input-two-column-layout.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
