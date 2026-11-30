@@ -96,7 +96,8 @@ Add the ten pending primary Sakai routes and four nested `/uikit/menu/*` childre
 slices. Each slice writes a focused route guard first (RED), then adds the smallest working set
 of route records, views, and menu links (GREEN). Services, routes, views, and docs stay inside
 the existing V1 stack: no new dependencies, no auth/mail/observability, and no changes to the
-catch-all targets `/pages/notfound` or `/pages/source`.
+catch-all targets `/pages/notfound` or `/pages/source`. The later user-approved V1.1-J
+amendment adds a real local `/pages/source` page; `/pages/notfound` remains unchanged.
 
 ### Architecture decisions
 

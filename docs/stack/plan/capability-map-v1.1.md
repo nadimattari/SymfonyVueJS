@@ -23,3 +23,5 @@ modules are implemented and verified; their deltas are recorded in
 
 Deliberately outside this map: strict TypeScript conversion, auth/JWT, mail, observability,
 multi-tenancy, E2E runners, bundler changes, and `/pages/notfound` or `/pages/source` changes.
+The later user-approved V1.1-J amendment adds a local-only `/pages/source` page; all other
+out-of-scope items remain unchanged.

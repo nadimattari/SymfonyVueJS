@@ -1,5 +1,5 @@
 /**
- * Third Sakai demo batch: empty and timeline pages.
+ * Third Sakai demo batch: empty, timeline, and source pages.
  *
  * Lazy loaders live with the route records so adding a batch does not require
  * another edit to the router entry point.
@@ -22,6 +22,12 @@ export function createDemoCRoutes() {
             name: "timeline",
             meta: { title: "Timeline" },
             component: () => import("../views/pages/Timeline.vue"),
+        },
+        {
+            path: "pages/source",
+            name: "source",
+            meta: { title: "Source" },
+            component: () => import("../views/pages/Source.vue"),
         },
     ];
 }

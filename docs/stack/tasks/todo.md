@@ -1615,3 +1615,50 @@ the placeholders so the floating label is the only prompt, as in upstream.
 - `docs/stack/tasks/todo.md`
 
 **Scope:** S
+
+---
+
+### V1.1-J — Add source links page
+
+**Description:** The requested `/pages/source` route currently falls through to the SPA
+not-found view. Add a focused Source page with links to this repository, the upstream
+Sakai Vue project, and PrimeVue. Keep the links clearly named, safe in a new tab, and
+large enough for pointer and touch input.
+
+**Acceptance criteria:**
+- [x] A focused guard proves the missing route and links before the implementation.
+- [x] `/pages/source` renders inside the Sakai layout with the document title `Source`.
+- [x] The page links to `https://github.com/nadimattari/SymfonyVueJS`,
+      `https://github.com/primefaces/sakai-vue`, and `https://primevue.dev/`.
+- [x] External links use `target="_blank"`, `rel="noopener noreferrer"`, a screen-reader
+      new-tab notice, and visible labels.
+- [x] Link targets are at least 24 CSS px tall.
+
+**Verification:**
+- [x] Focused guards transition GREEN.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser check confirms all three links, no horizontal overflow, keyboard order,
+      and zero console errors at 1440/1024/768/375px.
+- [x] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+
+---
+
+## Checkpoint V1.1-J — Source links page added
+
+- [x] `/pages/source` is a real route with a labelled heading and three external links.
+- [x] External links follow the project's safe-link and contrast conventions.
+- [x] Focused guards, full gates, and browser/a11y sweeps pass with zero console errors.
+
+**Dependencies:** V1.1-I (follow-up UI request)
+
+**Files likely touched:**
+- `assets/views/pages/Source.vue`
+- `assets/router/routes-demo-c.js`
+- `tests/frontend/source-page.test.js`
+- `docs/stack/sakai-inventory.md`
+- `docs/stack/plan/SPEC-sakai-route-parity.md`
+- `docs/stack/tasks/plan-v1.1.md`
+- `docs/stack/plan/capability-map-v1.1.md`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S

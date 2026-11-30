@@ -5,6 +5,11 @@ Capability id: `sakai-route-parity`
 Parent spec: [`SPEC-v1.md`](SPEC-v1.md)
 Capability map: [`capability-map-v1.1.md`](capability-map-v1.1.md)
 
+> Post-implementation amendment (V1.1-J): the user explicitly asked for `/pages/source` to
+> become a real page with links to this repository, upstream Sakai Vue, and PrimeVue. The
+> route is now a local-only addition and no longer resolves to the catch-all. The
+> "Current Behavior" section below records the pre-amendment baseline.
+
 ## Objective
 
 Replace the ten remaining Sakai catch-all routes with local Vue views and add the four nested
@@ -27,8 +32,8 @@ passes the same browser gates as the V1 demo routes.
   local records. The inventory's menu deviation still says all pending routes are omitted.
 - `assets/app.js` installs Vue Router and PrimeVue configuration only; it does not install
   `ToastService` or `ConfirmationService`.
-- `/pages/notfound` and `/pages/source` deliberately resolve to the catch-all and are outside
-  this delta.
+- `/pages/notfound` deliberately resolves to the catch-all; `/pages/source` did as well before
+  the approved V1.1-J amendment, which added a local-only source-links route outside this delta.
 - No global component registry, demo-data controller, image tree, auth flow, or chart library
   exists in the starter.
 
@@ -71,7 +76,8 @@ stable targets. This matches the documented approach for nested named routes.
    the top level, but the local deviation preserves the skip link, `<main>`, dark-mode toggle,
    route focus management, and menu on every route, consistent with the V1 auth-page decision.
 3. Add discoverable `AppMenu.vue` links for all new primary routes. Keep the existing Not Found
-   and View Source links unchanged. Nested children are linked from the Menu parent view.
+   link unchanged; View Source was later repointed to the local `/pages/source` page by V1.1-J.
+   Nested children are linked from the Menu parent view.
 4. Install PrimeVue's bundled `ToastService` and `ConfirmationService` in `assets/app.js`; use
    `<Toast />`, `<ConfirmDialog />`, and useToast/useConfirm for Overlay, Message, File, and
    Menu confirmation demos. These are existing PrimeVue Community modules, not new packages.
@@ -79,7 +85,8 @@ stable targets. This matches the documented approach for nested named routes.
    Charts use accessible CSS/SVG markup with text alternatives; media, blocks, icons, and
    landing use PrimeIcons, local fixture data, or simple generated visuals.
 6. Preserve current V1 boundaries: no auth, mail, observability, new runtime dependencies,
-   TypeScript conversion, or changes to `/pages/notfound` and `/pages/source`.
+   TypeScript conversion, or changes to `/pages/notfound`; `/pages/source` is changed only by
+   the explicit V1.1-J amendment.
 7. Keep every overlay-capable component on `append-to="#overlay-target"` or
    `append-to="self"`. The shared target remains inside `<main>`, and
    `tests/frontend/overlay-targets.test.js` must stay green.
@@ -150,8 +157,8 @@ loaded from an upstream CDN.
 - RED first for each batch: add a focused route test, run it, then add records and views.
 - Run `make npm-lint npm-test npm-build` and `make dev-test` after every batch.
 - Run a full route sweep in the browser after all batches: the 17 V1-covered primary routes,
-  the 10 new primary routes, the four nested menu children, plus the unchanged catch-all
-  targets `/pages/notfound` and `/pages/source`.
+  the 10 new primary routes, the four nested menu children, plus `/pages/notfound` and the
+  V1.1-J source page.
 - For new routes, check zero console errors, axe-core and pa11y in light/dark themes, keyboard
   and focus behavior (including open Toast/ConfirmDialog/Menu/overlay states), and 320/768/1024/1440
   viewports.
@@ -176,7 +183,8 @@ loaded from an upstream CDN.
 - [x] All ten in-scope primary paths and four nested menu paths resolve to local records before
       the catch-all, with stable names and titles.
 - [x] All new primary routes have menu links; nested children are reachable from the Menu parent.
-- [x] `/pages/notfound` and `/pages/source` still resolve to the unchanged catch-all.
+- [x] `/pages/notfound` still resolves to the unchanged catch-all; `/pages/source` now resolves
+      to the local-only Source page added by V1.1-J.
 - [x] No new runtime dependencies, CI changes, env-file changes, or PrimeUI-key handling.
 - [x] Overlay-capable components retain explicit stable `append-to` targets.
 - [x] Full `make npm-lint npm-test npm-build` and `make dev-test` gates pass.
@@ -188,7 +196,8 @@ loaded from an upstream CDN.
 - Strict TypeScript conversion.
 - Auth, JWT, role guards, mail, observability, and multi-tenancy.
 - A committed browser/E2E runner; [`SPEC-v1.md`](SPEC-v1.md) defers browser/E2E testing.
-- `/pages/notfound` as a top-level named route and a real local `/pages/source` page.
+- `/pages/notfound` as a top-level named route; `/pages/source` was later added as a local-only
+  page by V1.1-J.
 - Copying the upstream asset tree or chart.js/datalabels dependencies.
 
 ## Open Questions
