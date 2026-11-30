@@ -98,7 +98,6 @@ function sanitizeNumberValue(event) {
                             append-to="#overlay-target"
                             :suggestions="filteredCountries"
                             option-label="name"
-                            placeholder="Search"
                             fluid
                             @complete="searchCountry"
                         />
@@ -119,7 +118,6 @@ function sanitizeNumberValue(event) {
                             append-to="#overlay-target"
                             aria-labelledby="fl-tags-label"
                             :pt="{ root: { role: 'group', 'aria-orientation': null } }"
-                            placeholder="Add a tag"
                             fluid
                         >
                             <template #chip="{ value, removeCallback }">
@@ -146,7 +144,6 @@ function sanitizeNumberValue(event) {
                             v-model="fields.mask"
                             v-mask="{ mask: '99/99/9999', slotChar: 'mm/dd/yyyy' }"
                             inputmode="numeric"
-                            placeholder="99/99/9999"
                             fluid
                         />
                         <label for="fl-mask">Mask</label>
@@ -184,7 +181,6 @@ function sanitizeNumberValue(event) {
                             append-to="#overlay-target"
                             :options="cities"
                             option-label="name"
-                            placeholder="Select One"
                             aria-labelledby="fl-select-label"
                             fluid
                         />
@@ -200,7 +196,6 @@ function sanitizeNumberValue(event) {
                             :options="cities"
                             option-label="name"
                             multiple
-                            placeholder="Select Cities"
                             aria-labelledby="fl-multiselect-label"
                             fluid
                         />

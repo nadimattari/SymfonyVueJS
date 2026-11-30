@@ -1575,3 +1575,43 @@ accessibility labels and fixtures.
 - `docs/stack/tasks/todo.md`
 
 **Scope:** S
+
+---
+
+### V1.1-I — Fix overlapping Float Label placeholders
+
+**Description:** The historical Sakai Float Label demo wraps each control with only a
+`<label>`; the local page also added `placeholder` text to five controls. PrimeVue's
+default `over` variant draws the label inside the field until focus/value, so those
+placeholders compete with the label (most visibly on Select and MultiSelect). Remove
+the placeholders so the floating label is the only prompt, as in upstream.
+
+**Acceptance criteria:**
+- [x] A focused guard proves the placeholder/label combination before the fix.
+- [x] All ten `FloatLabel` examples keep their `<label>` and no longer declare a
+      `placeholder`.
+- [x] Focusing a field moves its label clear of the input text area.
+
+**Verification:**
+- [x] Focused guards transition GREEN.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser check finds no placeholder text or label collisions at 1440/1024/768/375px,
+      with zero console errors and no horizontal overflow.
+- [x] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+
+---
+
+## Checkpoint V1.1-I — Float Label placeholders removed
+
+- [x] Float Label prompts are provided by labels alone, matching upstream Sakai.
+- [x] Labels move clear of their inputs on focus.
+- [x] Focused guards, full gates, and browser/a11y sweeps pass with zero console errors.
+
+**Dependencies:** V1.1-H (follow-up UI request)
+
+**Files likely touched:**
+- `assets/views/uikit/FloatLabel.vue`
+- `tests/frontend/float-label-placeholders.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
