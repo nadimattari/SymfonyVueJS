@@ -1488,3 +1488,39 @@ the choice is perceivable without relying on `aria-pressed` alone.
 - [x] Keyboard focus keeps its emerald outline at a separate offset.
 - [x] Focused guard, full gates, and browser/a11y sweeps pass with zero console errors.
 
+---
+
+### V1.1-G — Fix Sakai dashboard widget rendering
+
+**Description:** Repair the two dashboard widgets copied from upstream Sakai: broken
+Recent Sales images and the Revenue Stream widget that is rendered but not wired in.
+
+**Acceptance criteria:**
+- [x] Focused guards prove both rendering faults before the fix.
+- [x] Recent Sales thumbnails use CSP-safe inline SVG data URIs instead of a blocked
+      external image host, with meaningful alternative text.
+- [x] Revenue Stream uses the dependency-free SVG plus data-table pattern already used
+      by the starter, preserving the upstream quarterly values and theme tokens.
+- [x] `Dashboard.vue` imports the Revenue Stream widget it renders.
+- [ ] New overlay-capable widgets declare the stable overlay target and the full lint
+      gate is green.
+
+**Verification:**
+- [x] Focused guards transition GREEN.
+- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [ ] Browser check confirms four visible product thumbnails and the Revenue Stream
+      chart render with zero console errors.
+- [ ] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+
+**Dependencies:** V1.1-F (follow-up UI request)
+
+**Files likely touched:**
+- `assets/components/dashboard/RecentSalesWidget.vue`
+- `assets/components/dashboard/RevenueStreamWidget.vue`
+- `assets/views/Dashboard.vue`
+- `tests/frontend/recent-sales-images.test.js`
+- `tests/frontend/revenue-stream-widget.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S
+

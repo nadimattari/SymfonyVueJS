@@ -1,15 +1,23 @@
 <script setup>
 import { computed, onMounted, ref } from "vue";
 
+import BestSellingWidget   from '../components/dashboard/BestSellingWidget.vue';
+import NotificationsWidget from '../components/dashboard/NotificationsWidget.vue';
+import RecentSalesWidget   from '../components/dashboard/RecentSalesWidget.vue';
+import RevenueStreamWidget from '../components/dashboard/RevenueStreamWidget.vue';
+
+import StatsWidget from '../components/dashboard/StatsWidget.vue';
+
+
 import { getDemos } from "../service/api.js";
 
 // Vue 3.5 compiler macro: https://vuejs.org/api/sfc-script-setup.html#defineoptions
 defineOptions({ name: "SakaiDashboard" });
 
-const demos = ref([]);
-const total = ref(0);
+const demos   = ref([]);
+const total   = ref(0);
 const loading = ref(true);
-const error = ref("");
+const error   = ref("");
 
 const activeCount = computed(() => demos.value.filter((demo) => demo.active).length);
 
@@ -123,6 +131,19 @@ onMounted(loadDemos);
                     </li>
                 </ul>
             </section>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8">
+            <StatsWidget />
+
+            <div class="col-span-12 xl:col-span-6">
+                <RecentSalesWidget />
+                <BestSellingWidget />
+            </div>
+            <div class="col-span-12 xl:col-span-6">
+                <RevenueStreamWidget />
+                <NotificationsWidget />
+            </div>
         </div>
     </section>
 </template>
