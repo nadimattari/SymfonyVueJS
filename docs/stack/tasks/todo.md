@@ -1662,3 +1662,44 @@ large enough for pointer and touch input.
 - `docs/stack/tasks/todo.md`
 
 **Scope:** S
+
+---
+
+### V1.1-K — Document starter status and finalize menu grouping
+
+**Description:** The starter intentionally stops short of a one-for-one upstream Sakai port;
+several demos are simplified or omitted. Document that this is a stable, reviewable baseline
+while inviting future pull requests. Keep the side menu grouping consistent with the current
+PrimeFaces Sakai source by placing Timeline with the UI component demos and listing Icons
+before Blocks.
+
+**Acceptance criteria:**
+- [x] README states that the starter is not a complete upstream port, names representative
+      simplified or omitted demos, and invites focused pull requests.
+- [x] `AppMenu.vue` places Timeline in the UI Components group after Charts and before Misc.
+- [x] `AppMenu.vue` lists Icons before Blocks in the UI Components group.
+- [x] A focused guard proves the menu grouping before the change.
+
+**Verification:**
+- [x] Focused guard transitions RED → GREEN.
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser, axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+- [x] Internal Markdown links resolve and `make help` matches the README command table.
+
+---
+
+## Checkpoint V1.1-K — Starter closeout documented
+
+- [x] The README sets accurate expectations about upstream demo parity and contributions.
+- [x] The Sakai menu grouping reflects the final local layout.
+- [x] Focused guards, full gates, and browser/a11y sweeps pass with zero console errors.
+
+**Dependencies:** V1.1-J (follow-up UI request)
+
+**Files likely touched:**
+- `README.md`
+- `assets/layout/AppMenu.vue`
+- `tests/frontend/app-menu-groups.test.js`
+- `docs/stack/tasks/todo.md`
+
+**Scope:** S

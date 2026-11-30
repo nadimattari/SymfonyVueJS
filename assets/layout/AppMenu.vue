@@ -31,9 +31,10 @@ const groups = [
             { label: "Media",         icon: "pi pi-fw pi-image",              to: "/uikit/media" },
             { label: "Menu",          icon: "pi pi-fw pi-bars",               to: "/uikit/menu" },
             { label: "Charts",        icon: "pi pi-fw pi-chart-bar",          to: "/uikit/charts" },
+            { label: "Timeline",      icon: "pi pi-fw pi-calendar",           to: "/pages/timeline" },
             { label: "Misc",          icon: "pi pi-fw pi-th-large",           to: "/uikit/misc" },
-            { label: "Blocks",        icon: "pi pi-fw pi-box",                to: "/blocks" },
             { label: "Icons",         icon: "pi pi-fw pi-star",               to: "/utilities/icons" },
+            { label: "Blocks",        icon: "pi pi-fw pi-box",                to: "/blocks" },
         ],
     },
     {
@@ -41,7 +42,6 @@ const groups = [
         items: [
             { label: "Landing",   icon: "pi pi-fw pi-compass",            to: "/landing" },
             { label: "Crud",      icon: "pi pi-fw pi-pencil",             to: "/pages/crud" },
-            { label: "Timeline",  icon: "pi pi-fw pi-calendar",           to: "/pages/timeline" },
             { label: "Not Found", icon: "pi pi-fw pi-exclamation-circle", to: "/pages/notfound" },
             { label: "Empty",     icon: "pi pi-fw pi-circle-off",         to: "/pages/empty" },
         ],

@@ -2,11 +2,11 @@
 
 A greenfield starter for larger Symfony projects.
 
-The stack combines a Symfony 7.4 LTS API, PostgreSQL 19.0, FrankenPHP/Caddy with an embedded Mercure hub, and a Vue 3 SPA built with PrimeVue 5 and the full Sakai demo. The SPA shell is rendered by Twig and its assets are built by Symfony Reprise with Vite.
+The stack combines a Symfony 7.4 LTS API, PostgreSQL 19.0, FrankenPHP/Caddy with an embedded Mercure hub, and a Vue 3 SPA built with PrimeVue 5 and a working subset of the Sakai demo. The SPA shell is rendered by Twig and its assets are built by Symfony Reprise with Vite.
 
 ## Current state
 
-The V1 starter is implemented: foundation, API, Twig shell, full Sakai demo, quality gates, CI, and documentation are in place. Use [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md) for the authoritative checklist and final checkpoint status.
+The V1 starter is implemented: foundation, API, Twig shell, Sakai demo subset, quality gates, CI, and documentation are in place. Use [`docs/stack/tasks/todo.md`](docs/stack/tasks/todo.md) for the authoritative checklist and final checkpoint status.
 
 ## Quick start
 
@@ -37,7 +37,7 @@ make npm-lint npm-test npm-build
 | Database        | PostgreSQL 19.0                                                                                |
 | Runtime         | FrankenPHP with Caddy, embedded Mercure hub, worker mode in production                         |
 | Frontend assets | Node 22, Vite 8, Symfony Reprise, no Webpack Encore                                            |
-| UI              | Vue 3.5, PrimeVue 5.0.5 Community, `@primeuix/themes`, PrimeIcons, Tailwind 4, full Sakai demo |
+| UI              | Vue 3.5, PrimeVue 5.0.5 Community, `@primeuix/themes`, PrimeIcons, Tailwind 4, Sakai demo subset |
 | Language style  | JavaScript for V1; PHP and JS/Vue use 4-space indentation                                      |
 | Quality gates   | PHPUnit, PHPStan level 6, PHP-CS-Fixer, ESLint, Prettier config, `node:test`, GitHub Actions   |
 
@@ -147,7 +147,7 @@ Included:
 - Runtime foundation with Compose overlays and Makefile targets.
 - Symfony, API Platform, Doctrine, health endpoint, minimal demo entity, and fixtures.
 - OpenAPI-driven contracts and a JavaScript API client.
-- Twig shell with Reprise/Vite and the full Sakai demo.
+- Twig shell with Reprise/Vite and a working subset of the Sakai demo.
 - CI and quality gates.
 
 Deferred:
@@ -155,6 +155,19 @@ Deferred:
 - Strict TypeScript conversion.
 - Authentication behavior, mail, observability, multi-tenancy, and domain features. Static auth routes are demo UI only.
 - End-to-end browser tests and alternative bundlers.
+
+## Starter status and contributions
+
+This repository is a stable starter, not a complete one-for-one port of the upstream Sakai
+source. Several demos are simplified with local fixtures, static data, or accessible
+substitutes; examples include Overlay, Message, Media, Menu, Charts, Misc, and the Landing
+page, while some upstream variants are omitted. Where older scope notes say "full," they mean
+full local route coverage rather than upstream visual or behavioral parity.
+
+Work on this starter stops here so the baseline stays green and reviewable. The repository stays
+open to future improvements, additions, and contributions. If you want to restore or expand a
+demo, open a pull request with a focused change, a failing guard first for behavior changes, and
+the full gate suite passing.
 
 ## Decision records
 
