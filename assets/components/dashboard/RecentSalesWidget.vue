@@ -28,27 +28,36 @@ onMounted(() => {
 <template>
     <div class="card rounded-border border border-surface bg-surface-0 p-4 dark:bg-surface-900">
         <div class="font-semibold text-xl mb-4">Recent Sales</div>
-        <DataTable :value="products" :rows="5" :paginator="true" responsive-layout="scroll">
+        <DataTable :value="products || []" :rows="5" :paginator="true" responsive-layout="scroll">
             <Column style="width: 15%" header="Image">
                 <template #body="slotProps">
-                    <img
-                        :src="productImage(slotProps.data)"
-                        :alt="`Product image for ${slotProps.data.name}`"
-                        width="50"
-                        height="35"
-                        class="shadow"
-                    />
+                    <template v-if="slotProps.data">
+                        <img
+                            :src="productImage(slotProps.data)"
+                            :alt="`Product image for ${slotProps.data.name}`"
+                            width="50"
+                            height="35"
+                            class="shadow"
+                        />
+                    </template>
                 </template>
             </Column>
             <Column field="name" header="Name" :sortable="true" style="width: 35%"></Column>
             <Column field="price" header="Price" :sortable="true" style="width: 35%">
                 <template #body="slotProps">
-                    {{ formatCurrency(slotProps.data.price) }}
+                    <template v-if="slotProps.data">{{ formatCurrency(slotProps.data.price) }}</template>
                 </template>
             </Column>
             <Column style="width: 15%" header="View">
-                <template #body>
-                    <Button icon="pi pi-search" type="button" class="p-button-text"></Button>
+                <template #body="slotProps">
+                    <template v-if="slotProps.data">
+                        <Button
+                            icon="pi pi-search"
+                            type="button"
+                            :aria-label="`View ${slotProps.data.name}`"
+                            class="p-button-text"
+                        ></Button>
+                    </template>
                 </template>
             </Column>
         </DataTable>

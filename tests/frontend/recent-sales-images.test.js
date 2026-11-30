@@ -18,5 +18,6 @@ describe("Recent Sales widget images", () => {
         assert.match(source, /encodeURIComponent\(/);
         assert.match(source, /:src="[^"]*productImage\(slotProps\.data\)/);
         assert.match(source, /:alt="`Product image for \$\{slotProps\.data\.name\}`"/);
+        assert.match(source, /<template v-if="slotProps\.data">/);
     });
 });

@@ -198,7 +198,7 @@ function closeConfigurator() {
                 class="layout-main-container pt-14 transition-[margin] duration-200 motion-reduce:transition-none"
                 :class="menuCollapsed ? 'lg:ml-16' : 'lg:ml-64'"
             >
-                <main id="main-content" ref="main" class="layout-main p-4 lg:p-6" tabindex="-1">
+                <main id="main-content" ref="main" class="layout-main bg-gray-50 p-4 dark:bg-surface-900 lg:p-6" tabindex="-1">
                     <RouterView />
                     <!-- PrimeVue overlays share a persistent target so route unmounts
                          never remove Teleport anchors from this main landmark. -->

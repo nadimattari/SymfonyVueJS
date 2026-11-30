@@ -1502,15 +1502,26 @@ Recent Sales images and the Revenue Stream widget that is rendered but not wired
 - [x] Revenue Stream uses the dependency-free SVG plus data-table pattern already used
       by the starter, preserving the upstream quarterly values and theme tokens.
 - [x] `Dashboard.vue` imports the Revenue Stream widget it renders.
-- [ ] New overlay-capable widgets declare the stable overlay target and the full lint
+- [x] New overlay-capable widgets declare the stable overlay target and the full lint
       gate is green.
+- [x] Icon-only buttons have discernible names and accent text/chart labels meet
+      WCAG 2.2 AA contrast in light and dark themes.
 
 **Verification:**
 - [x] Focused guards transition GREEN.
-- [ ] `make npm-lint npm-test npm-build` and `make dev-test` pass.
-- [ ] Browser check confirms four visible product thumbnails and the Revenue Stream
+- [x] `make npm-lint npm-test npm-build` and `make dev-test` pass.
+- [x] Browser check confirms five visible product thumbnails and the Revenue Stream
       chart render with zero console errors.
-- [ ] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+- [x] Axe/pa11y, keyboard/focus, viewport, and route sweeps pass with zero console errors.
+
+---
+
+## Checkpoint V1.1-G — Sakai dashboard widgets render complete
+
+- [x] Recent Sales thumbnails render from CSP-safe inline SVG data URIs.
+- [x] Revenue Stream renders without a chart.js dependency and has a text alternative.
+- [x] Dashboard imports every widget it renders.
+- [x] Focused guards, full gates, and browser/a11y sweeps pass with zero console errors.
 
 **Dependencies:** V1.1-F (follow-up UI request)
 

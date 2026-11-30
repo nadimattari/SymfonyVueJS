@@ -75,12 +75,12 @@ const summary = quarters
                             :x="quarter.labelX"
                             :y="baseline + 18"
                             text-anchor="middle"
-                            class="fill-current text-xs"
+                            class="dashboard-chart-label text-xs"
                         >
                             {{ quarter.label }}
                         </text>
                     </g>
-                    <text x="40" y="16" class="fill-current text-xs">Revenue</text>
+                    <text x="40" y="16" class="dashboard-chart-label text-xs">Revenue</text>
                 </g>
             </svg>
             <figcaption class="mt-2 text-sm text-muted-color">

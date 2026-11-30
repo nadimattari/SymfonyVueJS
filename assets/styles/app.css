@@ -37,6 +37,16 @@ body {
     outline-color: var(--color-emerald-400) !important;
 }
 
+/* SVG text needs literal colors here: older HTML_CodeSniffer builds cannot resolve
+   Tailwind's oklch() fill values, which hides real contrast failures. */
+.dashboard-chart-label {
+    fill: #334155;
+}
+
+.p-dark .dashboard-chart-label {
+    fill: #e2e8f0;
+}
+
 /* Aura's success toast summary is below 4.5:1 on the tinted notice surface. */
 .p-toast-summary[data-p="success"] {
     color: #064e3b !important;
