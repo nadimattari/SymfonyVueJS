@@ -1,16 +1,16 @@
 services:
-    sf-php:
+    solved-php:
         ports:
             - "9180:9180"
         volumes:
             - ./:/app
         tty: true
 
-    sf-node:
+    solved-node:
         volumes:
             - ./:/app
 
-    sf-db:
+    solved-db:
         ports:
             # Local tooling only; never published by UAT or prod overlays.
             - "127.0.0.1:5432:5432"

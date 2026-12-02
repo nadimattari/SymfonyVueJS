@@ -9,30 +9,30 @@ import {
 
 describe("route accessibility helpers", () => {
     it("sets a descriptive document title for a named route", () => {
-        const documentLike = { title: "SymfonyVueJS" };
+        const documentLike = { title: "SolvEd" };
         const handleTitle = createRouteTitleHandler(documentLike);
 
         handleTitle({ meta: { title: "Page not found" } });
 
-        assert.equal(documentLike.title, "Page not found · SymfonyVueJS");
+        assert.equal(documentLike.title, "Page not found · SolvEd");
     });
 
     it("falls back to the brand title when a route has no title", () => {
-        const documentLike = { title: "Page not found · SymfonyVueJS" };
+        const documentLike = { title: "Page not found · SolvEd" };
         const handleTitle = createRouteTitleHandler(documentLike);
 
         handleTitle({ meta: {} });
 
-        assert.equal(documentLike.title, "SymfonyVueJS");
+        assert.equal(documentLike.title, "SolvEd");
     });
 
     it("announces the destination through the live region", () => {
         const messages = [];
         const announce = createRouteAnnouncer((message) => messages.push(message));
 
-        announce({ meta: { title: "Sakai shell ready" } });
+        announce({ meta: { title: "Dashboard" } });
 
-        assert.deepEqual(messages, ["Sakai shell ready"]);
+        assert.deepEqual(messages, ["Dashboard"]);
     });
 
     it("focuses the view heading after navigation", () => {

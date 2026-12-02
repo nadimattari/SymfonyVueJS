@@ -33,9 +33,7 @@ Intent → skill:
 
 ## Documentation layout
 
-Keep starter/stack documentation in `README`, `docs/stack/`, `docs/stack/plan/`,
-and `docs/stack/tasks/`. Applications built from this starter use `docs/app/`,
-`docs/app/plan/`, and `docs/app/tasks/`.
+Keep starter provenance in `docs/stack/README.md` and the historical starter overview in `README.starter.md`. SolvEd documentation belongs in `docs/app/`, `docs/app/plan/`, and `docs/app/tasks/`.
 
 ## Vendored files
 

@@ -4,10 +4,10 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import AppConfigurator from "./AppConfigurator.vue";
 
 const props = defineProps({
-    darkMode: { type: Boolean, required: true },
-    menuExpanded: { type: Boolean, required: true },
-    theme: { type: Object, required: true },
-    configuratorOpen: { type: Boolean, required: true },
+    darkMode        : { required: true, type: Boolean },
+    menuExpanded    : { required: true, type: Boolean },
+    configuratorOpen: { required: true, type: Boolean },
+    theme           : { required: true, type: Object  },
 });
 
 const emit = defineEmits([
@@ -19,10 +19,11 @@ const emit = defineEmits([
     "select-preset",
     "close-configurator",
 ]);
-const menuButton = ref(null);
-const topbarMenu = ref(null);
+
+const menuButton          = ref(null);
+const topbarMenu          = ref(null);
 const configuratorTrigger = ref(null);
-const configuratorRoot = ref(null);
+const configuratorRoot    = ref(null);
 
 function closeTopbarMenu() {
     topbarMenu.value?.removeAttribute("open");
@@ -51,19 +52,10 @@ defineExpose({
 });
 </script>
 
-<!-- Sakai topbar ported from https://github.com/nadimattari/symfony-frankenphp/tree/main/assets/layout -->
 <template>
     <header
         class="layout-topbar fixed inset-x-0 top-0 z-20 flex h-14 items-center gap-2 border-b border-surface bg-surface-0 px-4 dark:bg-surface-900"
     >
-        <RouterLink
-            to="/"
-            class="flex items-center gap-2 font-semibold text-link dark:text-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"
-        >
-            <span class="pi pi-prime" aria-hidden="true"></span>
-            <span>SAKAI</span>
-        </RouterLink>
-
         <button
             ref="menuButton"
             type="button"
@@ -76,7 +68,20 @@ defineExpose({
             <i class="pi pi-bars" aria-hidden="true"></i>
         </button>
 
-        <span class="hidden text-sm text-muted-color lg:inline">SymfonyVueJS</span>
+        <RouterLink
+            to="/"
+            class="flex items-center gap-2 font-semibold text-link dark:text-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"
+        >
+            <img
+                src="../images/beeman-tech-logo.svg"
+                alt="SolvEd by Beeman"
+                aria-hidden="true"
+                class="h-6 w-auto shrink-0"
+            />
+            <span>SolvEd</span>
+        </RouterLink>
+
+        <span class="hidden text-sm text-muted-color lg:inline">by Beeman Tech</span>
 
         <div class="ml-auto flex items-center gap-1">
             <div ref="configuratorRoot" class="relative" @keydown.esc="onConfiguratorEscape">

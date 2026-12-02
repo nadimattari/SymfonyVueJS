@@ -26,10 +26,10 @@ jobs:
               run: make dev-build
 
             - name: Install PHP dependencies
-              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-php composer install --no-interaction --prefer-dist --no-progress
+              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps solved-php composer install --no-interaction --prefer-dist --no-progress
 
             - name: Install frontend dependencies
-              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-node npm ci
+              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps solved-node npm ci
 
             - name: Start development stack
               run: make dev-up

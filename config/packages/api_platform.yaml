@@ -1,10 +1,10 @@
 api_platform:
-    title: SymfonyVueJS API
+    title: SolvEd API
     version: 1.0.0
     docs_formats:
+        json: ['application/json']
         jsonld: ['application/ld+json']
         jsonopenapi: ['application/vnd.openapi+json']
-        json: ['application/json']
         yamlopenapi: ['application/vnd.openapi+yaml']
         html: ['text/html']
     defaults:

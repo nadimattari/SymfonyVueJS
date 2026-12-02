@@ -90,15 +90,15 @@ final class SpaShellTest extends WebTestCase
     public function testApiRoutesAreNotCapturedByTheSpaFallback(): void
     {
         $client = static::createClient();
-        $client->request('GET', '/api/demos', [], [], [
-            'HTTP_ACCEPT' => 'application/ld+json',
+        $client->request('GET', '/api/docs.json', [], [], [
+            'HTTP_ACCEPT' => 'application/json',
         ]);
 
         self::assertResponseIsSuccessful();
 
         $contentType = $client->getResponse()->headers->get('Content-Type');
         self::assertIsString($contentType);
-        self::assertStringStartsWith('application/ld+json', $contentType);
+        self::assertStringStartsWith('application/json', $contentType);
 
         $body = $client->getResponse()->getContent();
         self::assertIsString($body);

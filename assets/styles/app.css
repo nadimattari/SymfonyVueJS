@@ -7,6 +7,19 @@ body {
     margin: 0;
 }
 
+/* Footer accent follows the configurator-selected primary palette. PrimeUIX exposes
+   palette shades as --p-primary-* custom properties; 700/300 keep this text above
+   4.5:1 on the light/dark footer surfaces.
+   Sources: https://github.com/primefaces/primeuix/tree/main/packages/styled
+            https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties */
+.layout-footer-accent {
+    color: var(--p-primary-700);
+}
+
+.p-dark .layout-footer-accent {
+    color: var(--p-primary-300);
+}
+
 /* Keep the project's emerald focus-ring pattern on PrimeVue controls (WCAG 2.4.7). */
 #main-content :is(a, button, input, textarea, select, [role="combobox"], [role="listbox"], [role="tree"], [tabindex]:not([tabindex="-1"])):focus-visible {
     outline: 2px solid var(--color-emerald-700) !important;

@@ -1,12 +1,12 @@
 <script setup>
 import { onUnmounted, ref } from "vue";
-import { useRouter } from "vue-router";
+import { useRouter }        from "vue-router";
 
 import { createRouteAnnouncer } from "./router/accessibility.js";
 
 const announcement = ref("");
-const router = useRouter();
-const announce = createRouteAnnouncer((message) => {
+const router       = useRouter();
+const announce     = createRouteAnnouncer((message) => {
     announcement.value = message;
 });
 const stopAnnouncing = router.afterEach(announce);

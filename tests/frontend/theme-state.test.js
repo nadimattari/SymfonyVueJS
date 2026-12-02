@@ -31,7 +31,7 @@ function fakeStorage(initial = {}) {
 
 describe("persisted theme state", () => {
     it("uses one versioned storage key and an Aura-baseline default", () => {
-        assert.equal(THEME_STORAGE_KEY, "symfonyvuejs:theme:v1");
+        assert.equal(THEME_STORAGE_KEY, "solved:theme:v1");
         assert.deepEqual(DEFAULT_THEME_STATE, {
             primary: "emerald",
             surface: "slate",
@@ -41,7 +41,7 @@ describe("persisted theme state", () => {
     });
 
     it("offers the upstream palettes and presets but no menu mode", () => {
-        assert.deepEqual(PRESET_NAMES, ["Aura", "Lara", "Nora"]);
+        assert.deepEqual(PRESET_NAMES, ["Aura", "Lara", "Material", "Nora"]);
         assert.equal(PRIMARY_COLORS.length, 17);
         assert.deepEqual(PRIMARY_COLORS.slice(0, 3).map((color) => color.name), [
             "noir",
@@ -62,6 +62,18 @@ describe("persisted theme state", () => {
         assert.ok(!PRIMARY_COLORS.some((color) => color.name === "menu mode"));
     });
 
+    it("accepts Material as a persisted preset", () => {
+        assert.deepEqual(
+            normalizeThemeState({
+                primary : "blue",
+                surface : "ocean",
+                preset  : "Material",
+                darkMode: true,
+            }),
+            { primary: "blue", surface: "ocean", preset: "Material", darkMode: true },
+        );
+    });
+
     it("normalizes unknown values field by field", () => {
         assert.deepEqual(
             normalizeThemeState({
@@ -76,7 +88,7 @@ describe("persisted theme state", () => {
             normalizeThemeState({
                 primary: "not-a-color",
                 surface: "not-a-surface",
-                preset: "Material",
+                preset: "NotAPreset",
                 darkMode: "yes",
             }),
             DEFAULT_THEME_STATE,

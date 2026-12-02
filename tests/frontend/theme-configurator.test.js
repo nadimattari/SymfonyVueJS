@@ -92,7 +92,7 @@ describe("topbar theme configurator", () => {
         assert.match(layoutSource, /readThemeState\(/);
         assert.match(layoutSource, /applyPrimeVueTheme\(/);
         assert.match(layoutSource, /writeThemeState\(/);
-        assert.match(layoutSource, /const darkMode = computed\(\(\) => theme\.value\.darkMode\)/);
+        assert.match(layoutSource, /const\s+darkMode\s*=\s*computed\(\(\)\s*=>\s*theme\.value\.darkMode\)/);
         assert.match(layoutSource, /configuratorOpen\.value = false/);
 
         for (const event of [
@@ -111,5 +111,26 @@ describe("topbar theme configurator", () => {
         assert.match(applySource, /colorScheme\.light\.surface = surface/);
         assert.match(applySource, /colorScheme\.dark\.surface = surfacePalette\("zinc"\)/);
         assert.doesNotMatch(applySource, /\.surfacePalette\(surface\)/);
+    });
+
+    it("loads every built-in PrimeUIX preset into the theme runtime", async () => {
+        const { THEME_PRESETS } = await import("../../assets/layout/theme-apply.js");
+        const { PRESET_NAMES } = await import("../../assets/layout/theme-state.js");
+
+        assert.deepEqual(Object.keys(THEME_PRESETS), PRESET_NAMES);
+
+        for (const preset of Object.values(THEME_PRESETS)) {
+            assert.ok(preset?.semantic, "preset is missing semantic tokens");
+            assert.ok(preset?.components, "preset is missing component tokens");
+        }
+    });
+
+    it("paints the footer accent with the active primary palette", () => {
+        const footerSource = readFileSync(join(layoutDir, "AppFooter.vue"), "utf8");
+        const cssSource = readFileSync(join(projectRoot, "assets/styles/app.css"), "utf8");
+
+        assert.match(footerSource, /<span class="[^"]*layout-footer-accent[^"]*">/);
+        assert.match(cssSource, /\.layout-footer-accent\s*\{[^}]*color:\s*var\(--p-primary-700\)/);
+        assert.match(cssSource, /\.p-dark\s+\.layout-footer-accent\s*\{[^}]*color:\s*var\(--p-primary-300\)/);
     });
 });

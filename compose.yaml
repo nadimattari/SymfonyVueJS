@@ -1,7 +1,7 @@
-name: symfonyvuejs
+name: solved
 
 services:
-    sf-php:
+    solved-php:
         build:
             context: .
             dockerfile: docker/php/Dockerfile
@@ -12,13 +12,13 @@ services:
         env_file:
             - .env
         depends_on:
-            sf-db:
+            solved-db:
                 condition: service_healthy
         volumes:
-            - caddy_data:/data
-            - caddy_config:/config
+            - solved_caddy_data:/data
+            - solved_caddy_config:/config
 
-    sf-node:
+    solved-node:
         build:
             context: .
             dockerfile: docker/node/Dockerfile
@@ -28,7 +28,7 @@ services:
         command: ["tail", "-f", "/dev/null"]
         tty: true
 
-    sf-db:
+    solved-db:
         image: postgres:19.0-trixie
         env_file:
             - .env
@@ -42,9 +42,9 @@ services:
             retries: 10
             start_period: 10s
         volumes:
-            - db_data:/var/lib/postgresql
+            - solved_db_data:/var/lib/postgresql
 
 volumes:
-    caddy_data:
-    caddy_config:
-    db_data:
+    solved_caddy_data:
+    solved_caddy_config:
+    solved_db_data:

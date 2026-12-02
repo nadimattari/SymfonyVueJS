@@ -20,7 +20,7 @@ final class OpenApiTest extends ApiTestCase
 
         static::assertArrayHasKey('openapi', $document);
         static::assertStringStartsWith('3.', $document['openapi']);
-        static::assertSame('SymfonyVueJS API', $document['info']['title'] ?? null);
+        static::assertSame('SolvEd API', $document['info']['title'] ?? null);
         static::assertArrayHasKey('paths', $document);
     }
 }

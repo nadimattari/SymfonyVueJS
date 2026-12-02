@@ -3,11 +3,10 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>{% block title %}SymfonyVueJS{% endblock %}</title>
+        <title>{% block title %}SolvEd by Beeman Tech{% endblock %}</title>
         {% block stylesheets %}
             {{ reprise_entry_link_tags('app', attributes={ nonce: csp_nonce }) }}
         {% endblock %}
-
         {% block javascripts %}
             <script nonce="{{ csp_nonce }}">window.PRIMEUI_LICENSE_KEY = {{ primeui_license_key|json_encode|raw }}; window.PRIMEVUE_CSP_NONCE = {{ csp_nonce|json_encode|raw }};</script>
             {{ reprise_entry_script_tags('app', attributes={ nonce: csp_nonce }) }}

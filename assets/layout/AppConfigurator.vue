@@ -2,8 +2,8 @@
 import { PRESET_NAMES, PRIMARY_COLORS, SURFACE_PALETTES } from "./theme-state.js";
 
 defineProps({
-    open: { type: Boolean, required: true },
-    theme: { type: Object, required: true },
+    open : { type: Boolean, required: true },
+    theme: { type: Object,  required: true },
 });
 
 const emit = defineEmits(["select-primary", "select-surface", "select-preset"]);

@@ -4,16 +4,15 @@ import { nextTick, ref, watch } from "vue";
 import AppMenu from "./AppMenu.vue";
 
 const props = defineProps({
-    collapsed: { type: Boolean, default: false },
+    collapsed : { type: Boolean, default: false },
     mobileOpen: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(["close"]);
+const emit    = defineEmits(["close"]);
 const sidebar = ref(null);
 
 function focusableElements() {
     const selector = "a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])";
-
     return Array.from(sidebar.value?.querySelectorAll(selector) ?? []);
 }
 
@@ -44,7 +43,8 @@ function onKeydown(event) {
     if (event.shiftKey && document.activeElement === first) {
         event.preventDefault();
         last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
+    }
+    else if (!event.shiftKey && document.activeElement === last) {
         event.preventDefault();
         first.focus();
     }
@@ -64,7 +64,6 @@ watch(
 );
 </script>
 
-<!-- Sakai sidebar ported from https://github.com/nadimattari/symfony-frankenphp/tree/main/assets/layout -->
 <template>
     <aside
         id="layout-sidebar"

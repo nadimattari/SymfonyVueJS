@@ -1,5 +1,5 @@
 services:
-    sf-php:
+    solved-php:
         build:
             args:
                 CADDYFILE: docker/caddy/Caddyfile.uat
@@ -12,13 +12,13 @@ services:
             - ./:/app
         restart: unless-stopped
 
-    sf-node:
+    solved-node:
         env_file:
             - .env.uat
         volumes:
             - ./:/app
 
-    sf-db:
+    solved-db:
         env_file:
             - .env.uat
         restart: unless-stopped

@@ -1,5 +1,5 @@
 services:
-    sf-php:
+    solved-php:
         build:
             target: prod
             args:
@@ -14,7 +14,7 @@ services:
             - public
             - internal
 
-    sf-node:
+    solved-node:
         env_file:
             - .env.prod
         profiles:
@@ -22,7 +22,7 @@ services:
         networks:
             - internal
 
-    sf-db:
+    solved-db:
         env_file:
             - .env.prod
         restart: unless-stopped
@@ -34,5 +34,5 @@ networks:
         name: internal-public-net
         external: true
     internal:
-        name: symfonyvuejs-internal
+        name: solved-internal
         driver: bridge

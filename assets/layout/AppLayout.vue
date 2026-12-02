@@ -9,6 +9,7 @@ import {
     nextMenuState,
     resetMenuState,
 } from "./layout-state.js";
+
 import { applyPrimeVueTheme } from "./theme-apply.js";
 import {
     browserStorage,
@@ -16,20 +17,21 @@ import {
     readThemeState,
     writeThemeState,
 } from "./theme-state.js";
-import AppFooter from "./AppFooter.vue";
-import AppSidebar from "./AppSidebar.vue";
-import AppTopbar from "./AppTopbar.vue";
 
-const main = ref(null);
-const topbar = ref(null);
-const route = useRoute();
-const storage = browserStorage();
-const theme = ref(readThemeState(storage));
-const darkMode = computed(() => theme.value.darkMode);
+import AppFooter  from "./AppFooter.vue";
+import AppSidebar from "./AppSidebar.vue";
+import AppTopbar  from "./AppTopbar.vue";
+
+const main             = ref(null);
+const topbar           = ref(null);
+const route            = useRoute();
+const storage          = browserStorage();
+const theme            = ref(readThemeState(storage));
+const darkMode         = computed(() => theme.value.darkMode);
 const configuratorOpen = ref(false);
-const menuCollapsed = ref(false);
-const mobileMenuOpen = ref(false);
-let restoreMenuFocus = false;
+const menuCollapsed    = ref(false);
+const mobileMenuOpen   = ref(false);
+let restoreMenuFocus   = false;
 
 // Apply before mount so the first paint uses the stored preset, palette, and dark preference.
 applyPrimeVueTheme(theme.value);
@@ -38,22 +40,21 @@ applyPrimeVueTheme(theme.value);
 // https://tailwindcss.com/docs/responsive-design
 // https://developer.mozilla.org/en-US/docs/Web/API/Window/matchMedia
 const desktopQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
-const desktop = ref(desktopQuery.matches);
+const desktop      = ref(desktopQuery.matches);
 const menuExpanded = computed(() =>
     isMenuExpanded({
-        desktop: desktop.value,
-        menuCollapsed: menuCollapsed.value,
+        desktop       : desktop.value,
+        menuCollapsed : menuCollapsed.value,
         mobileMenuOpen: mobileMenuOpen.value,
     }),
 );
 
 function onBreakpointChange(event) {
-    desktop.value = event.matches;
-
-    const next = resetMenuState();
-    menuCollapsed.value = next.menuCollapsed;
+    desktop.value        = event.matches;
+    const next           = resetMenuState();
+    menuCollapsed.value  = next.menuCollapsed;
     mobileMenuOpen.value = next.mobileMenuOpen;
-    restoreMenuFocus = false;
+    restoreMenuFocus     = false;
 }
 
 // https://developer.mozilla.org/en-US/docs/Web/API/MediaQueryList/change_event
@@ -74,8 +75,8 @@ watch(
     () => route.fullPath,
     async () => {
         // Route navigation owns focus, so it must not be stolen by the menu.
-        restoreMenuFocus = false;
-        mobileMenuOpen.value = false;
+        restoreMenuFocus       = false;
+        mobileMenuOpen.value   = false;
         configuratorOpen.value = false;
         // History navigation can close an inert dialog; focus only after the
         // DOM patch removes inert from the background.
@@ -102,12 +103,12 @@ watch(
 
 function toggleMenu() {
     const next = nextMenuState({
-        desktop: desktop.value,
-        menuCollapsed: menuCollapsed.value,
+        desktop       : desktop.value,
+        menuCollapsed : menuCollapsed.value,
         mobileMenuOpen: mobileMenuOpen.value,
     });
 
-    menuCollapsed.value = next.menuCollapsed;
+    menuCollapsed.value  = next.menuCollapsed;
     mobileMenuOpen.value = next.mobileMenuOpen;
 
     if (next.mobileMenuOpen) {
