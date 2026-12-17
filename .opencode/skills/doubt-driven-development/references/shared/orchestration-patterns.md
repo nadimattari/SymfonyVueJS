@@ -120,7 +120,7 @@ This catalog is harness-agnostic, but most readers will run it on Claude Code. H
 
 ### Where personas live
 
-In this repo, subagents live in [`.opencode/agents/`](https://github.com/nadimattari/SymfonyVueJS/tree/main/.opencode/agents). OpenCode auto-discovers [`.opencode/agents/code-reviewer.md`](https://github.com/nadimattari/SymfonyVueJS/blob/main/.opencode/agents/code-reviewer.md), [`.opencode/agents/security-auditor.md`](https://github.com/nadimattari/SymfonyVueJS/blob/main/.opencode/agents/security-auditor.md), and [`.opencode/agents/test-engineer.md`](https://github.com/nadimattari/SymfonyVueJS/blob/main/.opencode/agents/test-engineer.md) from that directory. No path configuration is needed. The upstream Claude Code plugin uses `agents/` at the plugin root instead.
+In this repo, subagents live in [`.opencode/agents/`](../../../../agents/). OpenCode auto-discovers [`.opencode/agents/code-reviewer.md`](../../../../agents/code-reviewer.md), [`.opencode/agents/security-auditor.md`](../../../../agents/security-auditor.md), and [`.opencode/agents/test-engineer.md`](../../../../agents/test-engineer.md) from that directory. No path configuration is needed. The upstream Claude Code plugin uses `agents/` at the plugin root instead.
 
 ### Subagents vs. Agent Teams
 
