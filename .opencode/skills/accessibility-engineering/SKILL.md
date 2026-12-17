@@ -23,7 +23,7 @@ Accessibility is not a polish step — it's a legal requirement in many jurisdic
 
 ### Phase 1: Route New UI Work
 
-For component construction, interaction patterns, and focus-management guidance, use [`../frontend-ui-engineering/SKILL.md`](../frontend-ui-engineering/SKILL.md). Do not restate that skill here. Return to this workflow once an interface exists and needs auditing or remediation.
+For component construction, interaction patterns, and focus-management guidance, use `../frontend-ui-engineering/SKILL.md`. Do not restate that skill here. Return to this workflow once an interface exists and needs auditing or remediation.
 
 ### Phase 2: Run Automated Audit
 
@@ -83,7 +83,7 @@ For each finding, apply the remediation in order:
 2. **Add ARIA as bridge** — If native HTML can't express the pattern, add ARIA attributes
 3. **Test the fix** — Re-run the automated check and manual verification
 
-Apply the accessibility checklist ([`references/shared/accessibility-checklist.md`](references/shared/accessibility-checklist.md)) as a minimal baseline.
+Apply the accessibility checklist (`references/shared/accessibility-checklist.md`) as a minimal baseline.
 
 ## Common Rationalizations
 
@@ -113,9 +113,9 @@ Apply the accessibility checklist ([`references/shared/accessibility-checklist.m
 
 ## See Also
 
-- [`references/shared/accessibility-checklist.md`](references/shared/accessibility-checklist.md) — Quick reference for WCAG 2.2 AA
-- [`../frontend-ui-engineering/SKILL.md`](../frontend-ui-engineering/SKILL.md) — Building accessible components from the start
-- [`../../agents/accessibility-auditor.md`](../../agents/accessibility-auditor.md) — Dedicated a11y audit persona for deep reviews
+- `references/shared/accessibility-checklist.md` — Quick reference for WCAG 2.2 AA
+- `../frontend-ui-engineering/SKILL.md` — Building accessible components from the start
+- `../../agents/accessibility-auditor.md` — Dedicated a11y audit persona for deep reviews
 
 ## Verification
 

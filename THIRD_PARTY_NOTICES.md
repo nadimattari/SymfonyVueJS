@@ -4,14 +4,14 @@
 
 This project vendors the skills and agent personas from
 [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills)
-at commit `e997ac5b9a74eab332d5e9793bb38a38c8cfdd74`.
+at commit `57d90c8b288b6d87787e6451f24af6e095ef4488`.
 
 Vendored paths:
 
-- `.opencode/skills/` — all 26 skills, including their local scripts and references
-- `.opencode/agents/` — all 5 review personas
+- `.opencode/skills/` — all 26 upstream SDLC skills, including their local scripts and references (project-owned skills use the `project-*` prefix so upstream syncs never overwrite them)
+- `.opencode/agents/` — all 5 upstream review personas (`accessibility-auditor`, `code-reviewer`, `security-auditor`, `test-engineer`, `web-performance-auditor`)
 - `.opencode/docs/agents.md` — upstream persona orchestration reference
-- `.opencode/references/` — shared checklists and orchestration reference
+- `.opencode/references/` — shared checklists and orchestration reference (including `agent-first-clis.md`)
 
 Local modifications:
 
@@ -24,3 +24,9 @@ Local modifications:
 
 License: MIT, Copyright (c) 2025 Addy Osmani. The full license text is in
 [`.opencode/AGENT-SKILLS-LICENSE`](.opencode/AGENT-SKILLS-LICENSE).
+
+## Les-Tilleuls.coop Symfony Agent Patterns
+
+Project-owned agent conventions, narrow subagents (`scout`, `fact-checker`, `backend-builder`, `frontend-builder`, `backend-auditor`, `frontend-auditor`), scoped `AGENTS.md` index files, coupling tables, custom commands (`/review`, `/create-plan`, `/implement-plan`), and `.claude/settings.json` permission defaults are adapted from the workflow described in
+[Sous-agents, MCP, commandes : organiser Claude Code sur un vrai projet Symfony](https://les-tilleuls.coop/blog/claude-code-symfony-sous-agents-mcp-commandes)
+(Les-Tilleuls.coop, December 2026). All files in this layer are project-owned and maintained in-repo; see [`docs/stack/agent-tooling.md`](docs/stack/agent-tooling.md) for the maintenance guide.
