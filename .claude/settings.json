@@ -1,0 +1,38 @@
+{
+    "$schema": "https://json.schemastore.org/claude-code-settings.json",
+    "permissions": {
+        "allow": [
+            "Bash(git status*)",
+            "Bash(git diff*)",
+            "Bash(git log*)",
+            "Bash(git branch*)",
+            "Bash(git show*)",
+            "Bash(make dev-config)",
+            "Bash(make dev-test)",
+            "Bash(make dev-sf *)",
+            "Bash(make dev-cc)",
+            "Bash(make npm-lint)",
+            "Bash(make npm-test)",
+            "Bash(make npm-build)",
+            "Bash(make uat-config)",
+            "Bash(make prod-config)",
+            "Bash(pico validate*)",
+            "Bash(composer validate*)"
+        ],
+        "ask": [
+            "Bash(git commit*)",
+            "Bash(git push*)",
+            "Bash(git merge*)",
+            "Bash(git rebase*)",
+            "Bash(gh pr create*)",
+            "Bash(gh pr merge*)",
+            "Bash(make prod-up*)",
+            "Bash(make prod-down*)"
+        ],
+        "deny": [
+            "Bash(git push --force*)",
+            "Bash(git push -f*)",
+            "Bash(rm -rf /*)"
+        ]
+    }
+}

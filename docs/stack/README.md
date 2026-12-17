@@ -17,6 +17,7 @@ This directory documents the SymfonyVueJS starter itself. Applications built fro
 - [API and client contracts](contracts.md)
 - [Sakai route inventory](sakai-inventory.md)
 - [Continuous integration](ci.md)
+- [Maintaining coding agent skills, subagents, and commands](agent-tooling.md)
 
 ## Runtime behavior
 
