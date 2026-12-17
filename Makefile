@@ -15,12 +15,13 @@ NODE_CONT = $(DEV_COMP) exec -T solved-node
 
 # Executables
 PHP      = $(PHP_CONT) php
+PICO     = $(PHP_CONT) pico
 COMPOSER = $(PHP_CONT) composer
 SYMFONY  = $(PHP) bin/console
 NPM      = $(NODE_CONT) npm
 
 .DEFAULT_GOAL = help
-.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-network prod-up prod-down prod-test prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
+.PHONY        : help dev-config dev-build dev-up dev-down dev-test dev-sh dev-pico dev-composer dev-sf dev-cc uat-config uat-build uat-up uat-down uat-test uat-sh prod-config prod-build prod-network prod-up prod-down prod-test prod-sh npm-install npm-ci npm-lint npm-test npm-build npm-watch
 
 ## —— 🎵 🐳 The SolvEd Makefile 🐳 🎵 ——————————————————————————————————
 help: ## Outputs this help screen
@@ -39,17 +40,21 @@ dev-up: ## Starts the development stack in detached mode
 dev-down: ## Stops the development stack
 	@$(DEV_COMP) down --remove-orphans
 
-dev-test: ## Runs PHPUnit, PHPStan, formatter check, and Composer validation in solved-php
+dev-test: ## Runs PHPUnit, Pico validation, PHPStan, and formatter check in solved-php
 	@$(DEV_COMP) exec -T solved-php php bin/console doctrine:database:create --env=test --if-not-exists
 	@$(DEV_COMP) exec -e APP_ENV=test -T solved-php vendor/bin/phpunit
-	@$(COMPOSER) validate --strict
+	@$(PICO) validate --strict
 	@$(PHP) vendor/bin/phpstan analyse --no-progress
 	@$(PHP) vendor/bin/php-cs-fixer fix --dry-run --diff
 
 dev-sh: ## Connects to the development FrankenPHP container
 	@$(DEV_COMP) exec solved-php sh
 
-dev-composer: ## Runs composer, example: make dev-composer c='req symfony/orm-pack'
+dev-pico: ## Runs pico, example: make dev-pico c='require symfony/orm-pack'
+	@$(eval c ?=)
+	@$(PICO) $(c)
+
+dev-composer: ## Runs composer (fallback), example: make dev-composer c='req symfony/orm-pack'
 	@$(eval c ?=)
 	@$(COMPOSER) $(c)
 

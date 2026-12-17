@@ -1,5 +1,7 @@
-# Editors / IDEs
+# Editors / IDEs / local agent overrides
 .idea/
+/.claude/settings.local.json
+/pico.auth.yaml
 
 # Dependencies
 /vendor/

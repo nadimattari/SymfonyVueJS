@@ -48,3 +48,4 @@ volumes:
     solved_caddy_data:
     solved_caddy_config:
     solved_db_data:
+    solved_pico_store:
