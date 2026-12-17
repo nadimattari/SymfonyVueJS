@@ -1,17 +1,17 @@
 services:
-    solved-php:
+    sf-php:
         ports:
             - "9180:9180"
         volumes:
             - ./:/app
-            - solved_pico_store:/root/.local/share/pico/store
+            - pico_store:/root/.local/share/pico/store
         tty: true
 
-    solved-node:
+    sf-node:
         volumes:
             - ./:/app
 
-    solved-db:
+    sf-db:
         ports:
             # Local tooling only; never published by UAT or prod overlays.
             - "127.0.0.1:5432:5432"

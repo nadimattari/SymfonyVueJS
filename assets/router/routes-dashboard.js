@@ -1,5 +1,5 @@
 /**
- * Dashboard route for the SolvEd shell.
+ * Dashboard route for the SymfonyVueJS shell.
  *
  * Vue Router lazy component loading: https://router.vuejs.org/guide/advanced/lazy-loading
  */

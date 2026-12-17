@@ -2,12 +2,11 @@
 
 ## Directory boundaries
 
-- `docs/stack/` — Starter provenance, infrastructure notes, and agent tooling
-  maintenance ([`docs/stack/agent-tooling.md`](stack/agent-tooling.md)).
+- `docs/stack/` — Starter documentation and agent tooling maintenance
+  ([`docs/stack/agent-tooling.md`](stack/agent-tooling.md)).
 - `docs/app/plan/` — Application specifications, capability maps, and draft /
   approved feature plans.
 - `docs/app/tasks/` — Implementation task trackers and wave execution logs.
-- `README.starter.md` — Historical starter overview (kept for reference).
 
 ## Plan approval gate
 

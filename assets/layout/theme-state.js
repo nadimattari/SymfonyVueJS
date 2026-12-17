@@ -9,7 +9,7 @@
  * - https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
  */
 
-export const THEME_STORAGE_KEY = "solved:theme:v1";
+export const THEME_STORAGE_KEY = "symfonyvuejs:theme:v1";
 
 export const PRESET_NAMES = ["Aura", "Lara", "Material", "Nora"];
 

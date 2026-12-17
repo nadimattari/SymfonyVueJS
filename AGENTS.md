@@ -96,9 +96,9 @@ Intent → skill / command:
 
 ## Documentation layout
 
-Keep starter provenance and agent maintenance docs in `docs/stack/` and the
-historical starter overview in `README.starter.md`. Application documentation
-belongs in `docs/app/`, `docs/app/plan/`, and `docs/app/tasks/`.
+Keep starter docs, ADRs, and agent maintenance guides in `docs/stack/`.
+Application documentation belongs in `docs/app/`, `docs/app/plan/`, and
+`docs/app/tasks/`.
 
 ## Vendored files
 

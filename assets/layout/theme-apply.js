@@ -11,7 +11,7 @@
  * for dark surfaces. The Surface control therefore changes light surfaces while dark mode keeps
  * its accessible token scale.
  *
- * PrimeUIX 3.1.1 ships four built-in presets; Sakai exposes only three, so SolvEd also exposes
+ * PrimeUIX 3.1.1 ships four built-in presets; Sakai exposes only three, so SymfonyVueJS also exposes
  * Material.
  * Sources:
  * - https://github.com/primefaces/primeuix/tree/main/packages/themes

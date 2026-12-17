@@ -31,7 +31,7 @@ function fakeStorage(initial = {}) {
 
 describe("persisted theme state", () => {
     it("uses one versioned storage key and an Aura-baseline default", () => {
-        assert.equal(THEME_STORAGE_KEY, "solved:theme:v1");
+        assert.equal(THEME_STORAGE_KEY, "symfonyvuejs:theme:v1");
         assert.deepEqual(DEFAULT_THEME_STATE, {
             primary: "emerald",
             surface: "slate",

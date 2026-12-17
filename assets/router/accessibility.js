@@ -5,7 +5,7 @@
  * @param {string} [brandTitle]
  * @returns {(to: import("vue-router").RouteLocationNormalized) => void}
  */
-export function createRouteTitleHandler(documentLike, brandTitle = "SolvEd") {
+export function createRouteTitleHandler(documentLike, brandTitle = "SymfonyVueJS") {
     return (to) => {
         documentLike.title = to.meta?.title ? `${to.meta.title} · ${brandTitle}` : brandTitle;
     };

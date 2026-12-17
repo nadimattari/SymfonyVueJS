@@ -16,7 +16,7 @@ const groups = [
 </script>
 
 <template>
-    <nav class="layout-menu" aria-label="SolvEd main menu">
+    <nav class="layout-menu" aria-label="SymfonyVueJS main menu">
         <ul class="m-0 list-none p-0">
             <li v-for="(group, index) in groups" :key="group.label" class="mb-4">
                 <h2

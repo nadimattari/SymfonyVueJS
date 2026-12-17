@@ -12,7 +12,7 @@ export default defineConfig([
         "public/build/**",
     ]),
     {
-        name: "solved/javascript",
+        name: "symfonyvuejs/javascript",
         files: ["assets/**/*.js", "tests/frontend/**/*.js", "vite.config.js", "eslint.config.mjs"],
         plugins: {
             js,
@@ -27,7 +27,7 @@ export default defineConfig([
         },
     },
     {
-        name: "solved/vue",
+        name: "symfonyvuejs/vue",
         files: ["assets/**/*.vue"],
         // Source: https://eslint.vuejs.org/user-guide/#applying-the-configs-to-a-subset-of-files
         extends: [pluginVue.configs["flat/recommended"]],

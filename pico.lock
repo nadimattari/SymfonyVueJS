@@ -1,8 +1,8 @@
 # pico.lock: written by Pico. Do not edit.
 format: 2
-hash: f641bcb1c9f4acb8af5f785b13c49c93
-composer-lock: sha256-L6NLUSX8dHt3ezEUGzoobkZgTBNusD3HE0veNLOuDB8=
-composer-json: sha256-ateLm+kgRpuq2BmbN9DqVTuPd7XNh76ICXL4/s3lRWo=
+hash: b124a933e7fa9a404a948b0acdae58ec
+composer-lock: sha256-jZTh6AaqfJVagHvarZ3ntLhN39zp8Q2aUKGAvKUZt5k=
+composer-json: sha256-rET8o4JlV121XpksnS+1lU2WuQeM74MNnuFThjpPTbs=
 
 packages:
   api-platform/core:

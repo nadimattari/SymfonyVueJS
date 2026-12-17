@@ -9,21 +9,21 @@ import {
 
 describe("route accessibility helpers", () => {
     it("sets a descriptive document title for a named route", () => {
-        const documentLike = { title: "SolvEd" };
+        const documentLike = { title: "SymfonyVueJS" };
         const handleTitle = createRouteTitleHandler(documentLike);
 
         handleTitle({ meta: { title: "Page not found" } });
 
-        assert.equal(documentLike.title, "Page not found · SolvEd");
+        assert.equal(documentLike.title, "Page not found · SymfonyVueJS");
     });
 
     it("falls back to the brand title when a route has no title", () => {
-        const documentLike = { title: "Page not found · SolvEd" };
+        const documentLike = { title: "Page not found · SymfonyVueJS" };
         const handleTitle = createRouteTitleHandler(documentLike);
 
         handleTitle({ meta: {} });
 
-        assert.equal(documentLike.title, "SolvEd");
+        assert.equal(documentLike.title, "SymfonyVueJS");
     });
 
     it("announces the destination through the live region", () => {

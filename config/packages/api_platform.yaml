@@ -1,5 +1,5 @@
 api_platform:
-    title: SolvEd API
+    title: SymfonyVueJS API
     version: 1.0.0
     docs_formats:
         json: ['application/json']

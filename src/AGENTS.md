@@ -10,9 +10,9 @@ For detailed stack patterns, load the `project-symfony-backend` skill
 ## Commands
 
 - Run all backend gates: `make dev-test`
-- Run targeted PHPUnit tests: `docker compose -f compose.yaml -f compose.dev.yaml exec -e APP_ENV=test -T solved-php vendor/bin/phpunit <path>`
-- Static analysis: `docker compose -f compose.yaml -f compose.dev.yaml exec -T solved-php vendor/bin/phpstan analyse --no-progress`
-- Style check: `docker compose -f compose.yaml -f compose.dev.yaml exec -T solved-php vendor/bin/php-cs-fixer fix --dry-run --diff`
+- Run targeted PHPUnit tests: `docker compose -f compose.yaml -f compose.dev.yaml exec -e APP_ENV=test -T sf-php vendor/bin/phpunit <path>`
+- Static analysis: `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-php vendor/bin/phpstan analyse --no-progress`
+- Style check: `docker compose -f compose.yaml -f compose.dev.yaml exec -T sf-php vendor/bin/php-cs-fixer fix --dry-run --diff`
 - Symfony console inspection: `make dev-sf c='debug:router'`, `make dev-sf c='debug:container'`, `make dev-sf c='debug:autowiring'`
 - Package management: `make dev-pico c='...'` (edits `pico.yaml` and syncs `composer.json` / `pico.lock` / `composer.lock`)
 

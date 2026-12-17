@@ -1,6 +1,6 @@
 <script setup>
 // Vue 3.5 compiler macro: https://vuejs.org/api/sfc-script-setup.html#defineoptions
-defineOptions({ name: "SolvEdDashboard" });
+defineOptions({ name: "DashboardView" });
 </script>
 
 <template>
@@ -8,7 +8,7 @@ defineOptions({ name: "SolvEdDashboard" });
         <header>
             <h1 id="dashboard-heading" tabindex="-1" class="text-2xl font-semibold">Dashboard</h1>
             <p class="mt-1 text-muted-color">
-                Welcome to SolvEd
+                Welcome to SymfonyVueJS
             </p>
         </header>
         <div class="grid grid-cols-12 gap-8">

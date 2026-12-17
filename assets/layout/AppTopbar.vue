@@ -72,16 +72,8 @@ defineExpose({
             to="/"
             class="flex items-center gap-2 font-semibold text-link dark:text-emerald-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 dark:focus-visible:outline-emerald-300"
         >
-            <img
-                src="../images/beeman-tech-logo.svg"
-                alt="SolvEd by Beeman"
-                aria-hidden="true"
-                class="h-6 w-auto shrink-0"
-            />
-            <span>SolvEd</span>
+            <span>SymfonyVueJS</span>
         </RouterLink>
-
-        <span class="hidden text-sm text-muted-color lg:inline">by Beeman Tech</span>
 
         <div class="ml-auto flex items-center gap-1">
             <div ref="configuratorRoot" class="relative" @keydown.esc="onConfiguratorEscape">

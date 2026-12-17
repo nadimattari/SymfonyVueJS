@@ -9,7 +9,7 @@ Keep this skill short and anchored to the repository's live configuration.
 
 ## Topology
 
-- `compose.yaml` — base services (`solved-php`, `solved-node`, `solved-db`)
+- `compose.yaml` — base services (`sf-php`, `sf-node`, `sf-db`)
 - `compose.dev.yaml` — dev bind-mounts (`./:/app`), port `9180`, local Postgres port `127.0.0.1:5432`
 - `compose.uat.yaml` / `compose.prod.yaml` — UAT (RPi) and production overlays
 - `docker/php/Dockerfile` — multi-stage FrankenPHP (PHP 8.4) image with both
