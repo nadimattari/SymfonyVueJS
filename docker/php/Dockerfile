@@ -2,6 +2,7 @@ FROM dunglas/frankenphp:1-php8.4-bookworm AS base
 
 ARG CADDYFILE=docker/caddy/Caddyfile
 ARG PHP_INI=development
+ARG PICO_VERSION=v0.1.0
 
 # FrankenPHP images include docker-php-extension-installer:
 # https://frankenphp.dev/docs/docker/#how-to-install-more-php-extensions
@@ -14,6 +15,7 @@ RUN install-php-extensions \
 
 COPY ${CADDYFILE} /etc/frankenphp/Caddyfile
 COPY --from=composer:2 /usr/bin/composer /usr/local/bin/composer
+RUN curl -fsSL https://picophp.dev/install | INSTALL_DIR=/usr/local/bin sh -s "${PICO_VERSION}"
 
 WORKDIR /app
 
@@ -36,7 +38,8 @@ ENV APP_ENV=prod \
 
 COPY --from=frontend-assets /app/public/build ./public/build
 COPY . .
-RUN composer install \
+RUN pico install \
+        --frozen \
         --no-dev \
         --prefer-dist \
         --no-interaction \

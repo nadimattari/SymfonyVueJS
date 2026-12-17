@@ -26,7 +26,7 @@ jobs:
               run: make dev-build
 
             - name: Install PHP dependencies
-              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-php composer install --no-interaction --prefer-dist --no-progress
+              run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-php pico install --frozen --no-interaction --prefer-dist --no-progress
 
             - name: Install frontend dependencies
               run: docker compose -f compose.yaml -f compose.dev.yaml run --rm --no-deps sf-node npm ci
@@ -37,7 +37,7 @@ jobs:
             - name: Build frontend assets before the Twig shell is tested
               run: make npm-build
 
-            - name: PHP gates (Composer, PHPUnit, PHPStan, formatter)
+            - name: PHP gates (Pico, PHPUnit, PHPStan, formatter)
               run: make dev-test
 
             - name: Frontend gates (ESLint, node:test)

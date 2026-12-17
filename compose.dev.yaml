@@ -4,6 +4,7 @@ services:
             - "9180:9180"
         volumes:
             - ./:/app
+            - pico_store:/root/.local/share/pico/store
         tty: true
 
     sf-node:
