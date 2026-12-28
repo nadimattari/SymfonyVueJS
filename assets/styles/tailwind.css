@@ -1,7 +1,10 @@
 /* PrimeVue 5 + Tailwind CSS 4 integration: https://primevue.org/tailwind/ */
-@import "tailwindcss";
+@import "tailwindcss" source(none);
 @import "tailwindcss-primeui";
 @import "primeicons/primeicons.css";
+
+@source "../";
+@source "../../templates";
 
 /* Tailwind theme variables: https://tailwindcss.com/docs/theme */
 @theme {
